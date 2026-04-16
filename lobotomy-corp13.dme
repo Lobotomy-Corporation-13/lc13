@@ -4567,6 +4567,8 @@
 #include "ModularLobotomy\ego_weapons\melee\city\thumb_odin_eye.dm"
 #include "ModularLobotomy\ego_weapons\melee\city\thumb_spider.dm"
 #include "ModularLobotomy\ego_weapons\melee\city\tingtang.dm"
+#include "ModularLobotomy\ego_weapons\melee\city\thumb_odin_eye.dm"
+#include "ModularLobotomy\ego_weapons\melee\city\thumb_spider.dm"
 #include "ModularLobotomy\ego_weapons\melee\city\udjat_limbus.dm"
 #include "ModularLobotomy\ego_weapons\melee\city\wcorp.dm"
 #include "ModularLobotomy\ego_weapons\melee\city\wcorp_cleanup.dm"
