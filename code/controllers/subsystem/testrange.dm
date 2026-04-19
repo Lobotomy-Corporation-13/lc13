@@ -75,7 +75,7 @@ SUBSYSTEM_DEF(testrange)
 				ego_datums |= ED
 				ego_datum_paths |= ED.dispense_path || ED.item_path
 				ego_datums_by_path[ED.item_path] = ED
-				GenerateEgoPreviewIcon(use_path)
+				GenerateEgoPreviewIcon(ED.item_path)
 			else
 				qdel(ED)
 
