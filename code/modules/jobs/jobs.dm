@@ -356,6 +356,10 @@ GLOBAL_LIST_INIT(city_antagonist_positions, list(
 
 	"Insurgence Nightwatch Agent",
 	"Insurgence Transport Agent",
+
+	"Corporist Maestro",
+	"Ex Thumb Sottocapo",
+	"Middle Ex-Great Brother",
 ))
 
 
