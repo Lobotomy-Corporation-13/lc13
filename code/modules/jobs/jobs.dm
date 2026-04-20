@@ -360,7 +360,7 @@ GLOBAL_LIST_INIT(city_antagonist_positions, list(
 	"Oracle Proxy",
 	"Corporist Maestro",
 	"Ex Thumb Sottocapo",
-	"Ex Great Brother",
+	"Middle Ex-Great Brother",
 ))
 
 
