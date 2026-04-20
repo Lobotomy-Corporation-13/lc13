@@ -2552,6 +2552,7 @@
 #include "code\modules\jobs\job_types\trusted_players\oracles_proxy.dm"
 #include "code\modules\jobs\job_types\trusted_players\representative.dm"
 #include "code\modules\jobs\job_types\trusted_players\sephirah.dm"
+#include "code\modules\jobs\job_types\trusted_players\middle_nursefather.dm"
 #include "code\modules\jobs\job_types\trusted_players\thumb_nursefather.dm"
 #include "code\modules\jobs\job_types\trusted_players\association\col_association.dm"
 #include "code\modules\jobs\job_types\trusted_players\association\mixedmap_association.dm"
