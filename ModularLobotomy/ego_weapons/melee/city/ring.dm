@@ -377,9 +377,10 @@
 		if(L.stat < DEAD)
 			L.apply_lc_bleed(8)
 
-// Fascia - Phase 1 weapon (Defensive phase)
+// Fascia
 // Summoned from Iron Maiden armor. Heavy greatsword that inflicts bleed on hit.
 // Use in hand to activate Iron Curtain - massively boosts armor's reflect damage.
+// Has two phases. Armour handles transitioning it between them.
 /obj/item/ego_weapon/city/ring/fascia
 	name = "Fascia"
 	desc = "A white and yellow greatsword carried by Corporist apprentices. A removable panel on its side conceals a dark, skeletal frame with an interior made of viscera and ribs."
@@ -423,6 +424,25 @@
 	/// Reference to the planted sword visual
 	var/obj/structure/fascia_planted/planted_visual
 
+	// Phase 2 Vars
+	var/unleashed = FALSE
+	var/phase2_name = "Fascia Unleashed"
+	var/phase2_iconstate = "fascia_unleashed"
+	var/phase2_desc = "The Fascia's panel has been torn away, revealing the dark skeletal frame beneath. Viscera and ribs pulse with violent energy, freed from their confines."
+	var/phase2_special = "Phase 2 (Offensive). Triggers when the Iron Maiden wearer drops below 50% HP. Armor becomes invisible, grants +1.25 speed. \
+		Click at range to Leap up to 7 tiles, dealing 15 RED to all adjacent targets on landing (1.5s CD). Missed leaps inflict a slowdown (10s CD). \
+		Heartbeat Surge: plant blade, dash up to 5 tiles, perform an 8-hit slash combo on the first target hit (15s CD). \
+		A ghost can possess this weapon for Empower Strike (+30 RED) and Compel Dash (forced 5-tile dash) abilities. \
+		Use Reforge Iron Maiden (5s channel, 30s CD) to return to Phase 1."
+	/// Whether the user is currently mid-leap
+	var/is_leaping = FALSE
+	/// Leap cooldown tracker (world.time)
+	var/leap_cooldown
+	/// Maximum leap range in tiles
+	var/leap_range = 7
+	/// Timer ID for slowdown removal on missed leap
+	var/leap_slowdown_timer_id
+
 /obj/item/ego_weapon/city/ring/fascia/Initialize(mapload)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, "ring_fascia")
@@ -435,6 +455,8 @@
 		if(!linked_armor)
 			QDEL_NULL(bound_spirit)
 		bound_spirit = null
+	if(leap_slowdown_timer_id)
+		deltimer(leap_slowdown_timer_id)
 	if(linked_armor)
 		linked_armor.phase1_weapon = null
 	ClearArmor()
@@ -653,145 +675,7 @@
 // Summoned when the Iron Maiden armor transitions to phase 2 at 50% HP.
 // Click at range to leap to a target turf. Deals damage to adjacent mobs on landing.
 /obj/item/ego_weapon/city/ring/fascia_unleashed
-	name = "Fascia Unleashed"
-	desc = "The Fascia's panel has been torn away, revealing the dark skeletal frame beneath. Viscera and ribs pulse with violent energy, freed from their confines."
-	icon_state = "fascia_unleashed"
-	inhand_icon_state = "fascia_unleashed"
-	force = 90
-	damtype = RED_DAMAGE
-	attack_speed = 1.4
-	swingstyle = WEAPONSWING_LARGESWEEP
-	attack_verb_continuous = list("rends", "tears", "rips")
-	attack_verb_simple = list("rend", "tear", "rip")
-	hitsound = 'sound/weapons/bladeslice.ogg'
-	attribute_requirements = list()
-	actions_types = list(/datum/action/item_action/fascia_heartbeat_surge)
-	special = "Phase 2 (Offensive). Triggers when the Iron Maiden wearer drops below 50% HP. Armor becomes invisible, grants +1.25 speed. \
-		Click at range to Leap up to 7 tiles, dealing 15 RED to all adjacent targets on landing (1.5s CD). Missed leaps inflict a slowdown (10s CD). \
-		Heartbeat Surge: plant blade, dash up to 5 tiles, perform an 8-hit slash combo on the first target hit (15s CD). \
-		A ghost can possess this weapon for Empower Strike (+30 RED) and Compel Dash (forced 5-tile dash) abilities. \
-		Use Reforge Iron Maiden (5s channel, 30s CD) to return to Phase 1."
 
-	/// Linked armor reference
-	var/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/linked_armor
-	/// Whether the user is currently mid-leap
-	var/is_leaping = FALSE
-	/// Leap cooldown tracker (world.time)
-	var/leap_cooldown
-	/// Maximum leap range in tiles
-	var/leap_range = 7
-	/// Timer ID for slowdown removal on missed leap
-	var/leap_slowdown_timer_id
-	/// Whether a ghost spirit inhabits this weapon
-	var/possessed = FALSE
-	/// The spirit mob inhabiting this weapon
-	var/mob/living/simple_animal/fascia_spirit/bound_spirit
-	/// Whether the next attack is empowered by the spirit
-	var/empowered = FALSE
-	/// Bonus RED damage dealt on empowered strike
-	var/empower_bonus = 30
-	/// Timer ID for empower expiry
-	var/empower_timer_id
-	/// Heartbeat Surge cooldown tracker (world.time)
-	var/heartbeat_surge_cooldown
-	/// Whether Heartbeat Surge targeting is active
-	var/special_ability_targeting = FALSE
-	/// Whether a surge is currently in progress
-	var/is_surging = FALSE
-	/// Reference to the planted sword visual
-	var/obj/structure/fascia_planted/planted_visual
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/Initialize(mapload)
-	. = ..()
-	ADD_TRAIT(src, TRAIT_NODROP, "ring_fascia")
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/Destroy()
-	if(empower_timer_id)
-		deltimer(empower_timer_id)
-	if(bound_spirit)
-		// Spirit is qdel'd only if armor can't shelter it (armor handles transfer via shelter_spirit_from_weapon)
-		if(!linked_armor)
-			QDEL_NULL(bound_spirit)
-		bound_spirit = null
-	if(leap_slowdown_timer_id)
-		deltimer(leap_slowdown_timer_id)
-	if(linked_armor)
-		linked_armor.phase2_weapon = null
-	ClearArmor()
-	return ..()
-
-/// Stores the armor that summoned us and follows it if it is deleted
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/LinkArmor(obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/armor)
-	linked_armor = armor
-	RegisterSignal(armor, COMSIG_PARENT_QDELETING, PROC_REF(on_armor_deleted))
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/ClearArmor()
-	if(!linked_armor)
-		return
-	UnregisterSignal(linked_armor, COMSIG_PARENT_QDELETING)
-	linked_armor = null
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/on_armor_deleted(datum/source)
-	SIGNAL_HANDLER
-	linked_armor = null
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/relaymove(mob/living/user, direction)
-	return //stops buckled message spam for the spirit
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/AllowDrop()
-	return FALSE
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/equip_to_best_slot(mob/M, check_hand = TRUE)
-	to_chat(M, span_warning("The Fascia refuses to leave your grasp!"))
-	return FALSE
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/mob_can_equip(mob/living/M, mob/living/equipper, slot, disable_warning = FALSE, bypass_equip_delay_self = FALSE)
-	if(slot != ITEM_SLOT_HANDS)
-		to_chat(M, span_warning("The Fascia refuses to leave your grasp!"))
-		return FALSE
-	return ..()
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/canStrip(mob/who)
-	return FALSE
-
-/obj/item/ego_weapon/city/ring/fascia_unleashed/attack(mob/living/target, mob/living/user)
-	if(is_surging)
-		return FALSE
-	// Apply hunger damage multiplier from spirit
-	var/original_force = force
-	if(possessed && bound_spirit)
-		force = round(force * bound_spirit.get_damage_multiplier())
-	. = ..()
-	force = original_force
-	// Inflict 3 bleed stacks on hit
-	if(target && !QDELETED(target) && target.stat != DEAD)
-		target.apply_lc_bleed(3)
-	// Empowered strike from spirit
-	if(empowered && target && !QDELETED(target) && target.stat != DEAD)
-		var/modified_empower = empower_bonus
-		if(possessed && bound_spirit)
-			modified_empower = round(empower_bonus * bound_spirit.get_damage_multiplier())
-		target.deal_damage(modified_empower, RED_DAMAGE)
-		to_chat(user, span_nicegreen("The Fascia's empowered strike lands! (+[modified_empower] RED)"))
-		if(bound_spirit)
-			to_chat(bound_spirit, span_nicegreen("Your empowered strike lands!"))
-		empowered = FALSE
-		remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, "#FFD700")
-		if(empower_timer_id)
-			deltimer(empower_timer_id)
-			empower_timer_id = null
-
-/// Clears the empower state
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/clear_empower()
-	empowered = FALSE
-	empower_timer_id = null
-	remove_atom_colour(TEMPORARY_COLOUR_PRIORITY, "#FFD700")
-
-/// Returns the mob currently wielding this weapon
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/get_wielder()
-	if(ismob(loc))
-		return loc
-	return null
 
 /// Leap attack or Heartbeat Surge - click at range
 /obj/item/ego_weapon/city/ring/fascia_unleashed/afterattack(atom/target, mob/living/user, proximity_flag, params)

@@ -83,6 +83,7 @@
 /obj/item/apprentice_recruitment/ring_corporist
 	name = "corporist apprenticeship contract"
 	desc = "An ornate contract that allows you to recruit an apprentice into the Corporist school of the Ring."
+	allowed_user_role = "Corporist Maestro"
 
 /obj/item/apprentice_recruitment/ring_corporist/get_offer_text(mob/living/user)
 	return "[user] is offering to make you their Corporist Apprentice. Do you accept?"

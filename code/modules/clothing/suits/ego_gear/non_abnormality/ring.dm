@@ -49,10 +49,8 @@
 
 	/// Current armor phase (1 = defensive, 2 = offensive)
 	var/phase = 1
-	/// Phase 1 weapon reference
+	/// Weapon reference
 	var/obj/item/ego_weapon/city/ring/fascia/phase1_weapon
-	/// Phase 2 weapon reference
-	var/obj/item/ego_weapon/city/ring/fascia_unleashed/phase2_weapon
 	/// Current wearer
 	var/mob/living/carbon/human/armor_wearer
 	/// Whether Iron Curtain mode is active (multiplies reflect damage)
