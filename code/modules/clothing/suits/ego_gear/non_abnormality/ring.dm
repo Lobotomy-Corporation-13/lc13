@@ -50,7 +50,7 @@
 	/// Current armor phase (1 = defensive, 2 = offensive)
 	var/phase = 1
 	/// Weapon reference
-	var/obj/item/ego_weapon/city/ring/fascia/phase1_weapon
+	var/obj/item/ego_weapon/city/ring/fascia/fascia_weapon
 	/// Current wearer
 	var/mob/living/carbon/human/armor_wearer
 	/// Whether Iron Curtain mode is active (multiplies reflect damage)
@@ -73,8 +73,7 @@
 	A.SetItem(src)
 
 /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/Destroy()
-	remove_phase1_weapon()
-	remove_phase2_weapon()
+	remove_fascia_weapon()
 	remove_reforge_action()
 	if(iron_curtain)
 		deactivate_iron_curtain()
@@ -107,14 +106,13 @@
 /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/dropped(mob/user)
 	. = ..()
 	if(armor_wearer)
-		remove_phase1_weapon()
-		remove_phase2_weapon()
+		remove_fascia_weapon()
 		if(iron_curtain)
 			deactivate_iron_curtain()
 		if(phase == 2)
 			armor_wearer.remove_movespeed_modifier(/datum/movespeed_modifier/iron_maiden_fractured)
 		remove_reforge_action()
-		// Spirit is already sheltered by remove_phase1/2_weapon - keep it safe in the armor
+		// Spirit is already sheltered by remove_fascia_weapon - keep it safe in the armor
 		if(bound_spirit)
 			to_chat(bound_spirit, span_notice("The armor is removed. You remain sheltered within, waiting..."))
 		ClearWearer()
@@ -183,18 +181,8 @@
 		armor_wearer.add_movespeed_modifier(/datum/movespeed_modifier/iron_maiden_fractured)
 
 	// Transform weapon from phase 1 to phase 2
-	// remove_phase1_weapon() shelters any spirit into armor automatically
-	remove_phase1_weapon()
-	if(armor_wearer && !phase2_weapon)
-		phase2_weapon = new /obj/item/ego_weapon/city/ring/fascia_unleashed
-		phase2_weapon.LinkArmor(src)
-		if(!armor_wearer.put_in_hands(phase2_weapon))
-			QDEL_NULL(phase2_weapon)
-			to_chat(armor_wearer, span_warning("You need a free hand for the transformation!"))
-			return
-		// grant_spirit_to_weapon transfers spirit from armor to new weapon
-		if(bound_spirit)
-			grant_spirit_to_weapon(phase2_weapon)
+	WeaponPhaseChange()
+	remove_fascia_weapon()
 
 	// Grant the Reforge action
 	if(armor_wearer)
@@ -209,61 +197,47 @@
 
 /// Grants the appropriate weapon based on current phase
 /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/grant_weapon(mob/living/carbon/human/user)
-	if(phase1_weapon || phase2_weapon)
+	if(fascia_weapon)
 		return FALSE
 
-	if(phase == 2)
-		phase2_weapon = new /obj/item/ego_weapon/city/ring/fascia_unleashed
-		phase2_weapon.LinkArmor(src)
-		if(!user.put_in_hands(phase2_weapon))
-			QDEL_NULL(phase2_weapon)
-			to_chat(user, span_warning("You need a free hand to summon the weapon!"))
-			return FALSE
-		// Transfer sheltered spirit to new weapon
-		if(bound_spirit)
-			grant_spirit_to_weapon(phase2_weapon)
-	else
-		phase1_weapon = new /obj/item/ego_weapon/city/ring/fascia
-		phase1_weapon.LinkArmor(src)
-		if(!user.put_in_hands(phase1_weapon))
-			QDEL_NULL(phase1_weapon)
-			to_chat(user, span_warning("You need a free hand to summon the weapon!"))
-			return FALSE
-		// Transfer sheltered spirit to new weapon
-		if(bound_spirit)
-			grant_spirit_to_weapon(phase1_weapon)
+	fascia_weapon = new /obj/item/ego_weapon/city/ring/fascia
+	fascia_weapon.LinkArmor(src)
+	if(!user.put_in_hands(fascia_weapon))
+		QDEL_NULL(fascia_weapon)
+		to_chat(user, span_warning("You need a free hand to summon the weapon!"))
+		return FALSE
+	// Transfer sheltered spirit to new weapon
+	if(bound_spirit)
+		grant_spirit_to_weapon(fascia_weapon)
 
+	WeaponPhaseChange()
 	to_chat(user, span_userdanger("The Fascia manifests in your hands!"))
 	playsound(get_turf(user), 'sound/abnormalities/onesin/bless.ogg', 50, 0, 4)
 	return TRUE
 
-/// Removes the phase 1 weapon
-/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/remove_phase1_weapon()
-	if(phase1_weapon)
+/// Removes the weapon
+/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/remove_fascia_weapon()
+	if(fascia_weapon)
 		// Shelter spirit in armor before destroying weapon
-		shelter_spirit_from_weapon(phase1_weapon)
-		REMOVE_TRAIT(phase1_weapon, TRAIT_NODROP, "ring_fascia")
-		var/mob/living/holder = phase1_weapon.loc
+		shelter_spirit_from_weapon(fascia_weapon)
+		REMOVE_TRAIT(fascia_weapon, TRAIT_NODROP, "ring_fascia")
+		var/mob/living/holder = fascia_weapon.loc
 		if(istype(holder))
-			holder.dropItemToGround(phase1_weapon, force = TRUE, silent = TRUE)
-		QDEL_NULL(phase1_weapon)
+			holder.dropItemToGround(fascia_weapon, force = TRUE, silent = TRUE)
+		QDEL_NULL(fascia_weapon)
 
-/// Removes the phase 2 weapon
-/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/remove_phase2_weapon()
-	if(phase2_weapon)
-		// Shelter spirit in armor before destroying weapon
-		shelter_spirit_from_weapon(phase2_weapon)
-		REMOVE_TRAIT(phase2_weapon, TRAIT_NODROP, "ring_fascia")
-		var/mob/living/holder = phase2_weapon.loc
-		if(istype(holder))
-			holder.dropItemToGround(phase2_weapon, force = TRUE, silent = TRUE)
-		QDEL_NULL(phase2_weapon)
+/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/WeaponPhaseChange()
+	if(!fascia_weapon)
+		return
+	if(phase == 2)
+		fascia_weapon.SetPhase(TRUE)
+	else
+		fascia_weapon.SetPhase(FALSE)
 
 /// Moves a spirit from a weapon into the armor for safekeeping
 /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/shelter_spirit_from_weapon(obj/item/weapon)
 	var/mob/living/simple_animal/fascia_spirit/spirit
 	var/obj/item/ego_weapon/city/ring/fascia/F1 = weapon
-	var/obj/item/ego_weapon/city/ring/fascia_unleashed/F2 = weapon
 	if(istype(F1) && F1.bound_spirit)
 		spirit = F1.bound_spirit
 		F1.bound_spirit = null
@@ -272,14 +246,6 @@
 		if(F1.empower_timer_id)
 			deltimer(F1.empower_timer_id)
 			F1.empower_timer_id = null
-	else if(istype(F2) && F2.bound_spirit)
-		spirit = F2.bound_spirit
-		F2.bound_spirit = null
-		F2.possessed = FALSE
-		F2.empowered = FALSE
-		if(F2.empower_timer_id)
-			deltimer(F2.empower_timer_id)
-			F2.empower_timer_id = null
 
 	if(!spirit)
 		return
@@ -313,13 +279,9 @@
 
 	// Set refs on weapon
 	var/obj/item/ego_weapon/city/ring/fascia/F1 = weapon
-	var/obj/item/ego_weapon/city/ring/fascia_unleashed/F2 = weapon
 	if(istype(F1))
 		F1.bound_spirit = spirit
 		F1.possessed = TRUE
-	else if(istype(F2))
-		F2.bound_spirit = spirit
-		F2.possessed = TRUE
 
 	// Clear armor refs
 	bound_spirit = null
@@ -386,16 +348,7 @@
 		armor_wearer.update_inv_wear_suit()
 
 	// Transform weapon back to phase 1
-	// remove_phase2_weapon() shelters any spirit into armor automatically
-	remove_phase2_weapon()
-	if(armor_wearer && !phase1_weapon)
-		phase1_weapon = new /obj/item/ego_weapon/city/ring/fascia
-		phase1_weapon.LinkArmor(src)
-		if(!armor_wearer.put_in_hands(phase1_weapon))
-			QDEL_NULL(phase1_weapon)
-			to_chat(armor_wearer, span_warning("You need a free hand to reform the weapon!"))
-		else if(bound_spirit)
-			grant_spirit_to_weapon(phase1_weapon)
+	WeaponPhaseChange()
 
 	// Remove the reforge action
 	remove_reforge_action()
@@ -445,12 +398,8 @@
 		return ..()
 
 	// Toggle weapon - dismiss if exists, summon if not
-	if(armor.phase1_weapon)
-		armor.remove_phase1_weapon()
-		to_chat(user, span_notice("The Fascia dissipates."))
-		playsound(get_turf(user), 'sound/abnormalities/onesin/bless.ogg', 50, 0, 4)
-	else if(armor.phase2_weapon)
-		armor.remove_phase2_weapon()
+	if(armor.fascia_weapon)
+		armor.remove_fascia_weapon()
 		to_chat(user, span_notice("The Fascia dissipates."))
 		playsound(get_turf(user), 'sound/abnormalities/onesin/bless.ogg', 50, 0, 4)
 	else

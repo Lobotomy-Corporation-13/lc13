@@ -425,6 +425,7 @@
 	var/obj/structure/fascia_planted/planted_visual
 
 	// Phase 2 Vars
+	// We'd also have to store Phase 1 vars if you want to VV this thing in any meaningful way. But I don't want to, so we just use initial() to revert.
 	var/unleashed = FALSE
 	var/phase2_name = "Fascia Unleashed"
 	var/phase2_iconstate = "fascia_unleashed"
@@ -458,9 +459,21 @@
 	if(leap_slowdown_timer_id)
 		deltimer(leap_slowdown_timer_id)
 	if(linked_armor)
-		linked_armor.phase1_weapon = null
+		linked_armor.fascia_weapon = null
 	ClearArmor()
 	return ..()
+
+/obj/item/ego_weapon/city/ring/fascia/proc/SetPhase(unleashed = FALSE)
+	if(unleashed)
+		name = phase2_name
+		desc = phase2_desc
+		icon_state = phase2_iconstate
+		special = phase2_special
+	else
+		name = initial(name)
+		desc = initial(desc)
+		icon_state = initial(icon_state)
+		special = initial(special)
 
 /// Stores the armor that summoned us and follows it if it is deleted
 /obj/item/ego_weapon/city/ring/fascia/proc/LinkArmor(obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/armor)
@@ -649,48 +662,17 @@
 		special_ability_targeting = FALSE
 		INVOKE_ASYNC(src, PROC_REF(perform_heartbeat_surge), user, get_dir(user, target))
 		return
-	return ..()
-
-/// Iron Curtain activation - use in hand to enter defensive stance
-/obj/item/ego_weapon/city/ring/fascia/attack_self(mob/user)
 	. = ..()
-	if(!linked_armor)
-		to_chat(user, span_warning("The weapon has no linked armor!"))
-		return
-
-	if(iron_curtain_cooldown > world.time)
-		var/remaining = round((iron_curtain_cooldown - world.time) / 10)
-		to_chat(user, span_warning("Iron Curtain is recharging! ([remaining] seconds remaining)"))
-		return
-
-	if(linked_armor.iron_curtain)
-		to_chat(user, span_warning("Iron Curtain is already active!"))
-		return
-
-	// Set cooldown (5s duration + 20s CD = 25s between activations)
-	iron_curtain_cooldown = world.time + 25 SECONDS
-	linked_armor.activate_iron_curtain()
-
-// Fascia Unleashed - Phase 2 weapon (Offensive phase)
-// Summoned when the Iron Maiden armor transitions to phase 2 at 50% HP.
-// Click at range to leap to a target turf. Deals damage to adjacent mobs on landing.
-/obj/item/ego_weapon/city/ring/fascia_unleashed
-
-
-/// Leap attack or Heartbeat Surge - click at range
-/obj/item/ego_weapon/city/ring/fascia_unleashed/afterattack(atom/target, mob/living/user, proximity_flag, params)
-	// Heartbeat Surge targeting takes priority
-	if(special_ability_targeting && !proximity_flag && isliving(user))
-		special_ability_targeting = FALSE
-		INVOKE_ASYNC(src, PROC_REF(perform_heartbeat_surge), user, get_dir(user, target))
-		return
-	. = ..()
-	if(proximity_flag)
+	if(!unleashed || proximity_flag)
 		return
 	if(is_leaping || is_surging)
 		return
 	if(!isliving(user))
 		return
+	// There was a ton of code here so I bundled it into a proc. Not async since the original wasn't -Destrok
+	LeapAttack(target, user)
+
+/obj/item/ego_weapon/city/ring/fascia/proc/LeapAttack(atom/target, mob/living/user)
 	if(leap_cooldown > world.time)
 		var/remaining = round((leap_cooldown - world.time) / 10)
 		to_chat(user, span_warning("Your leap is still recharging! ([remaining] seconds remaining)"))
@@ -765,22 +747,44 @@
 		leap_cooldown = world.time + 10 SECONDS
 		to_chat(user, span_warning("You land but find no target nearby..."))
 
+/// Iron Curtain activation - use in hand to enter defensive stance
+/obj/item/ego_weapon/city/ring/fascia/attack_self(mob/user)
+	. = ..()
+	if(unleashed)
+		return
+	if(!linked_armor)
+		to_chat(user, span_warning("The weapon has no linked armor!"))
+		return
+
+	if(iron_curtain_cooldown > world.time)
+		var/remaining = round((iron_curtain_cooldown - world.time) / 10)
+		to_chat(user, span_warning("Iron Curtain is recharging! ([remaining] seconds remaining)"))
+		return
+
+	if(linked_armor.iron_curtain)
+		to_chat(user, span_warning("Iron Curtain is already active!"))
+		return
+
+	// Set cooldown (5s duration + 20s CD = 25s between activations)
+	iron_curtain_cooldown = world.time + 25 SECONDS
+	linked_armor.activate_iron_curtain()
+
+
 /// Applies temporary slowdown after a missed leap (no adjacent enemies)
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/apply_leap_slowdown(mob/living/user)
+/obj/item/ego_weapon/city/ring/fascia/proc/apply_leap_slowdown(mob/living/user)
 	if(leap_slowdown_timer_id)
 		deltimer(leap_slowdown_timer_id)
 	user.add_movespeed_modifier(/datum/movespeed_modifier/fascia_leap_miss)
 	leap_slowdown_timer_id = addtimer(CALLBACK(src, PROC_REF(remove_leap_slowdown), user), 2.5 SECONDS, TIMER_STOPPABLE)
 
 /// Removes the leap miss slowdown
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/remove_leap_slowdown(mob/living/user)
+/obj/item/ego_weapon/city/ring/fascia/proc/remove_leap_slowdown(mob/living/user)
 	leap_slowdown_timer_id = null
 	if(user && !QDELETED(user))
 		user.remove_movespeed_modifier(/datum/movespeed_modifier/fascia_leap_miss)
 
 // FASCIA SPIRIT
 // Ghost mob that lives inside the Fascia weapon. Speaks privately to the wielder.
-
 /mob/living/simple_animal/fascia_spirit
 	name = "Fascia Spirit"
 	real_name = "Fascia Spirit"
@@ -884,14 +888,10 @@
 /mob/living/simple_animal/fascia_spirit/Destroy()
 	// Clear refs on whatever contains us
 	if(bound_weapon)
-		var/obj/item/ego_weapon/city/ring/fascia/F1 = bound_weapon
-		var/obj/item/ego_weapon/city/ring/fascia_unleashed/F2 = bound_weapon
+		var/obj/item/ego_weapon/city/ring/fascia/F1
 		if(istype(F1))
 			F1.bound_spirit = null
 			F1.possessed = FALSE
-		else if(istype(F2))
-			F2.bound_spirit = null
-			F2.possessed = FALSE
 		bound_weapon = null
 	var/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/armor = loc
 	if(istype(armor))
@@ -930,21 +930,14 @@
 		to_chat(owner, span_warning("The blade has no wielder!"))
 		return FALSE
 
-	// Set empower on the weapon (works for both fascia types)
+	// Set empower on the weapon
 	var/obj/item/ego_weapon/city/ring/fascia/F1 = weapon
-	var/obj/item/ego_weapon/city/ring/fascia_unleashed/F2 = weapon
 	if(istype(F1))
 		F1.empowered = TRUE
 		F1.add_atom_colour("#FFD700", TEMPORARY_COLOUR_PRIORITY)
 		if(F1.empower_timer_id)
 			deltimer(F1.empower_timer_id)
 		F1.empower_timer_id = addtimer(CALLBACK(F1, TYPE_PROC_REF(/obj/item/ego_weapon/city/ring/fascia, clear_empower)), 1.5 SECONDS, TIMER_STOPPABLE)
-	else if(istype(F2))
-		F2.empowered = TRUE
-		F2.add_atom_colour("#FFD700", TEMPORARY_COLOUR_PRIORITY)
-		if(F2.empower_timer_id)
-			deltimer(F2.empower_timer_id)
-		F2.empower_timer_id = addtimer(CALLBACK(F2, TYPE_PROC_REF(/obj/item/ego_weapon/city/ring/fascia_unleashed, clear_empower)), 1.5 SECONDS, TIMER_STOPPABLE)
 	else
 		return FALSE
 
@@ -1074,7 +1067,6 @@
 
 /datum/action/item_action/fascia_heartbeat_surge/Trigger()
 	var/obj/item/ego_weapon/city/ring/fascia/F1 = owner.get_active_held_item()
-	var/obj/item/ego_weapon/city/ring/fascia_unleashed/F2 = owner.get_active_held_item()
 	if(istype(F1))
 		if(F1.is_surging)
 			return
@@ -1087,22 +1079,10 @@
 			to_chat(owner, span_colossus("Let the cadence of your heartbeat surge, Fascia..."))
 		else
 			to_chat(owner, span_notice("You lower your stance."))
-	else if(istype(F2))
-		if(F2.is_surging)
-			return
-		if(F2.heartbeat_surge_cooldown > world.time)
-			var/remaining = round((F2.heartbeat_surge_cooldown - world.time) / 10)
-			to_chat(owner, span_warning("Heartbeat Surge is recharging! ([remaining] seconds remaining)"))
-			return
-		F2.special_ability_targeting = !F2.special_ability_targeting
-		if(F2.special_ability_targeting)
-			to_chat(owner, span_colossus("Let the cadence of your heartbeat surge, Fascia..."))
-		else
-			to_chat(owner, span_notice("You lower your stance."))
 
-// HEARTBEAT SURGE PROCS (Phase 1)
+// HEARTBEAT SURGE PROCS
 
-/// Performs the full Heartbeat Surge sequence for Phase 1 Fascia
+/// Performs the full Heartbeat Surge sequence
 /obj/item/ego_weapon/city/ring/fascia/proc/perform_heartbeat_surge(mob/living/user, dash_dir)
 	if(is_surging || QDELETED(user) || user.stat == DEAD)
 		return
@@ -1299,199 +1279,6 @@
 		QDEL_NULL(planted_visual)
 	is_surging = FALSE
 
-// HEARTBEAT SURGE PROCS (Phase 2)
-
-/// Performs the full Heartbeat Surge sequence for Phase 2 Fascia
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/perform_heartbeat_surge(mob/living/user, dash_dir)
-	if(is_surging || QDELETED(user) || user.stat == DEAD)
-		return
-	is_surging = TRUE
-	heartbeat_surge_cooldown = world.time + 15 SECONDS
-
-	var/turf/sword_turf = get_turf(user)
-	var/saved_inhand = inhand_icon_state
-	var/saved_lefthand = lefthand_file
-	var/saved_righthand = righthand_file
-
-	// Plant the sword visual
-	planted_visual = new /obj/structure/fascia_planted(sword_turf)
-	planted_visual.icon_state = "planted_fascia_unleashed"
-
-	// Hide the weapon's inhand sprite
-	inhand_icon_state = null
-	lefthand_file = null
-	righthand_file = null
-	user.update_inv_hands()
-
-	playsound(user, 'sound/abnormalities/ichthys/jump.ogg', 50, FALSE, -1)
-
-	// Backflip - lift higher and spin 360 degrees
-	var/lift_amount = 20
-	var/mutable_appearance/shadow_overlay = mutable_appearance('ModularLobotomy/_Lobotomyicons/ring_icons.dmi', "shadow")
-	shadow_overlay.pixel_y = -lift_amount
-	shadow_overlay.alpha = 125
-	user.add_overlay(shadow_overlay)
-	animate(user, pixel_y = user.base_pixel_y + lift_amount, time = 3, easing = QUAD_EASING)
-	user.SpinAnimation(speed = 5, loops = 1)
-	sleep(5)
-
-	// Dash tile-by-tile, stopping one tile before the first living mob
-	var/mob/living/victim
-	for(var/i = 1 to 5)
-		if(QDELETED(user) || user.stat == DEAD)
-			break
-		var/turf/next_turf = get_step(user, dash_dir)
-		if(!next_turf || isclosedturf(next_turf))
-			break
-		if(locate(/obj/structure/window) in next_turf.contents)
-			break
-		if(locate(/obj/structure/table) in next_turf.contents)
-			break
-		if(locate(/obj/structure/railing) in next_turf.contents)
-			break
-		var/door_blocked = FALSE
-		for(var/obj/machinery/door/D in next_turf.contents)
-			if(D.density)
-				door_blocked = TRUE
-				break
-		if(door_blocked)
-			break
-
-		// Check for a living mob on the next tile before moving there
-		for(var/mob/living/L in next_turf)
-			if(L == user || L.stat == DEAD)
-				continue
-			victim = L
-			break
-		if(victim)
-			break
-
-		sleep(1)
-		user.forceMove(next_turf)
-		playsound(next_turf, 'sound/abnormalities/doomsdaycalendar/Lor_Slash_Generic.ogg', 20, 0, 4)
-
-	// Remove shadow and lower user back to ground
-	user.cut_overlay(shadow_overlay)
-	animate(user, pixel_y = user.base_pixel_y, time = 3, easing = QUAD_EASING)
-	sleep(3)
-
-	if(victim && !QDELETED(victim) && victim.stat != DEAD)
-		perform_claw_combo(user, victim, sword_turf, saved_inhand, saved_lefthand, saved_righthand, dash_dir)
-	else
-		// No target hit - walk back to sword
-		return_to_sword(user, sword_turf)
-		cleanup_surge(user, sword_turf, saved_inhand, saved_lefthand, saved_righthand)
-
-/// Performs the 8-hit slash combo with pixel pushback for Phase 2
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/perform_claw_combo(mob/living/user, mob/living/target, turf/sword_turf, saved_inhand, saved_lefthand, saved_righthand, direction)
-	var/dx = 0
-	var/dy = 0
-	if(direction & EAST)
-		dx = 1
-	if(direction & WEST)
-		dx = -1
-	if(direction & NORTH)
-		dy = 1
-	if(direction & SOUTH)
-		dy = -1
-
-	// Lock both in place
-	var/combo_duration = 2.5 SECONDS
-	user.Immobilize(combo_duration)
-	user.changeNext_move(combo_duration)
-	target.Immobilize(combo_duration)
-
-	// Handle simple mobs
-	var/mob/living/simple_animal/hostile/simple_target
-	if(istype(target, /mob/living/simple_animal/hostile))
-		simple_target = target
-		simple_target.toggle_ai(AI_OFF)
-
-	// Justice scaling for damage against simple mobs
-	var/hit_damage = 10
-	if(simple_target)
-		var/justice_mod = 1 + (get_modified_attribute_level(user, JUSTICE_ATTRIBUTE) / 100)
-		hit_damage = round(hit_damage * justice_mod)
-
-	var/accumulated_px = 0
-
-	for(var/i = 1 to 8)
-		if(QDELETED(target) || target.stat == DEAD || QDELETED(user) || user.stat == DEAD)
-			break
-		user.do_attack_animation(target, ATTACK_EFFECT_SLASH)
-		playsound(user, 'sound/weapons/slice.ogg', 50, TRUE)
-		target.deal_damage(hit_damage, RED_DAMAGE, user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
-
-		// Pixel nudge - push target back 12px, user follows
-		accumulated_px += 12
-		animate(target, pixel_x = target.base_pixel_x + (dx * accumulated_px), pixel_y = target.base_pixel_y + (dy * accumulated_px), time = 1, easing = QUAD_EASING)
-		animate(user, pixel_x = user.base_pixel_x + (dx * accumulated_px), pixel_y = user.base_pixel_y + (dy * accumulated_px), time = 1, easing = QUAD_EASING)
-
-		// Step to next tile when accumulated pushback crosses a tile boundary
-		if(accumulated_px >= 32)
-			var/turf/next = get_step(target, direction)
-			if(next && !isclosedturf(next))
-				target.forceMove(next)
-				user.forceMove(get_turf(target))
-			accumulated_px -= 32
-			target.pixel_x = target.base_pixel_x + (dx * accumulated_px)
-			target.pixel_y = target.base_pixel_y + (dy * accumulated_px)
-			user.pixel_x = user.base_pixel_x + (dx * accumulated_px)
-			user.pixel_y = user.base_pixel_y + (dy * accumulated_px)
-
-		sleep(2)
-
-	// Reset pixel offsets
-	if(!QDELETED(target))
-		animate(target, pixel_x = target.base_pixel_x, pixel_y = target.base_pixel_y, time = 2)
-	if(!QDELETED(user))
-		animate(user, pixel_x = user.base_pixel_x, pixel_y = user.base_pixel_y, time = 2)
-
-	// Reactivate simple mob AI
-	if(simple_target && !QDELETED(simple_target))
-		simple_target.toggle_ai(AI_ON)
-
-	sleep(3)
-	// Walk back to sword
-	return_to_sword(user, sword_turf)
-	// Restore weapon and feed spirit
-	cleanup_surge(user, sword_turf, saved_inhand, saved_lefthand, saved_righthand)
-	if(possessed && bound_spirit)
-		bound_spirit.hunger = clamp(bound_spirit.hunger + 15, 0, bound_spirit.max_hunger)
-		to_chat(user, span_notice("The Fascia hungrily consumes the blood from your claws."))
-		to_chat(bound_spirit, span_nicegreen("You feast on the blood... Hunger: [round(bound_spirit.hunger)]/[bound_spirit.max_hunger]"))
-
-/// Walks the user back to the sword tile-by-tile
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/return_to_sword(mob/living/user, turf/sword_turf)
-	if(QDELETED(user) || !sword_turf)
-		return
-	// Face toward the sword
-	var/return_dir = get_dir(user, sword_turf)
-	if(return_dir)
-		user.setDir(return_dir)
-	// Walk back tile-by-tile
-	for(var/i = 1 to 7)
-		if(QDELETED(user) || get_turf(user) == sword_turf)
-			break
-		step_towards(user, sword_turf)
-		sleep(2)
-	// Ensure we end up on the sword turf
-	if(!QDELETED(user) && get_turf(user) != sword_turf)
-		user.forceMove(sword_turf)
-
-/// Cleans up the surge state for Phase 2
-/obj/item/ego_weapon/city/ring/fascia_unleashed/proc/cleanup_surge(mob/living/user, turf/sword_turf, saved_inhand, saved_lefthand, saved_righthand)
-	if(!QDELETED(user))
-		user.pixel_x = user.base_pixel_x
-		user.pixel_y = user.base_pixel_y
-	inhand_icon_state = saved_inhand
-	lefthand_file = saved_lefthand
-	righthand_file = saved_righthand
-	if(!QDELETED(user))
-		user.update_inv_hands()
-	if(planted_visual)
-		QDEL_NULL(planted_visual)
-	is_surging = FALSE
 
 // RING EGO DATUMS
 // Placed here rather than in _cityweapons_datums.dm / _cityarmor_datums.dm
@@ -1514,13 +1301,6 @@
 /datum/ego_datum/armor/city/ring_maestro
 	item_path = /obj/item/clothing/suit/armor/ego_gear/city/ring_maestro
 	cost = 100
-
-/// Fascia Unleashed (Phase 2 - also dispenses Iron Maiden armor)
-/datum/ego_datum/weapon/city/ring_fascia_unleashed
-	item_path = /obj/item/ego_weapon/city/ring/fascia_unleashed
-	dispense_path = /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice
-	cost = 90
-	ego_tags = list(EGO_TAG_MOBILITY, EGO_TAG_DOT)
 
 /// Iron Maiden Armour (Apprentice)
 /datum/ego_datum/armor/city/ring_apprentice
