@@ -182,14 +182,11 @@
 
 	// Transform weapon from phase 1 to phase 2
 	WeaponPhaseChange()
-	remove_fascia_weapon()
 
 	// Grant the Reforge action
 	if(armor_wearer)
 		grant_reforge_action()
-
-	// Heal 15% max HP on fracture
-	if(armor_wearer)
+		// Heal 15% max HP on fracture
 		var/heal_amount = round(armor_wearer.maxHealth * 0.15)
 		armor_wearer.adjustBruteLoss(-heal_amount)
 		to_chat(armor_wearer, span_userdanger("The Iron Maiden fractures! The Fascia transforms, revealing its true form! (+[heal_amount] HP)"))
@@ -227,12 +224,24 @@
 		QDEL_NULL(fascia_weapon)
 
 /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/WeaponPhaseChange()
-	if(!fascia_weapon)
+	if(!fascia_weapon || !armor_wearer)
 		return
 	if(phase == 2)
 		fascia_weapon.SetPhase(TRUE)
+		ADD_TRAIT(src, TRAIT_NODROP, src)
+		RegisterSignal(armor_wearer, COMSIG_LIVING_DEATH, PROC_REF(RevertNoDrop))
 	else
 		fascia_weapon.SetPhase(FALSE)
+		REMOVE_TRAIT(src, TRAIT_NODROP, src)
+		UnregisterSignal(armor_wearer, COMSIG_LIVING_DEATH)
+	armor_wearer.regenerate_icons()
+
+/obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/RevertNoDrop()
+	SIGNAL_HANDLER
+	if(!fascia_weapon)
+		return
+	REMOVE_TRAIT(src, TRAIT_NODROP, src)
+	UnregisterSignal(armor_wearer, COMSIG_LIVING_DEATH)
 
 /// Moves a spirit from a weapon into the armor for safekeeping
 /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice/proc/shelter_spirit_from_weapon(obj/item/weapon)
