@@ -120,6 +120,11 @@
 	template_id = "wedge_office"
 	custom_access = list("wedge")
 
+/obj/item/structurecapsule/fixer/kcorp
+	name = "Kcorp Office Capsule"
+	template_id = "kcorp_office"
+	custom_access = list("kcorp")
+
 //Minor Templates
 /datum/map_template/shelter/bladelin
 	name = "Blade Lineage base"
@@ -174,3 +179,9 @@
 	shelter_id = "wedge_office"
 	description = "A small capsule containing an office for the fixers of the Wedge office."
 	mappath = "_maps/templates/city_factions/minor/wedge.dmm"
+
+/datum/map_template/shelter/kcorp
+	name = "Kcorp Filmographers Base"
+	shelter_id = "kcorp_office"
+	description = "A small capsule containing an office for Kcorp film studio"
+	mappath = "_maps/templates/city_factions/minor/kcorp.dmm"
