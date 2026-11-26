@@ -2,7 +2,7 @@
 /obj/item/ego_weapon/city/dawn
 	name = "dawn office template"
 	desc = "A template for dawn office weapons."
-	special = "Has a stigma workshop igniter, which can be activated to buff the weapon at the cost of a constant sanity drain."
+	special = "Hit one enemy, then the other to unleash a weak aoe attack."
 	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/dawn.dmi'
 	icon_state = "philip"
 	inhand_icon_state = "philip"
@@ -25,9 +25,6 @@
 /obj/item/ego_weapon/city/dawn/dropped(mob/user)
 	.=..()
 	activated = FALSE
-	if(rangeup)
-		reach = 1
-		stuntime = 0
 	icon_state = initial(icon_state)
 
 /obj/item/ego_weapon/city/dawn/proc/ActiveLoop(mob/living/carbon/human/user)
@@ -66,8 +63,6 @@
 
 
 /obj/item/ego_weapon/city/dawn/attack(mob/living/target, mob/living/user)
-	var/userjust = (get_modified_attribute_level(user, JUSTICE_ATTRIBUTE))
-	var/justicemod = 1 + userjust/100
 	//Happens before the attack so you need to do another attack.
 	if(ishuman(target))
 		var/mob/living/carbon/human/H = target
@@ -75,10 +70,10 @@
 			H.death()
 	..()
 	if(activated == TRUE)
-		target.deal_damage(force * justicemod, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
+		target.deal_damage(force, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
 		DawnAttack(target, user)
 	else
-		target.deal_damage(force*0.4, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
+		target.deal_damage(force*0.5, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
 
 
 /obj/item/ego_weapon/city/dawn/proc/DawnAttack(mob/living/target, mob/living/carbon/human/user)
@@ -88,7 +83,6 @@
 /obj/item/ego_weapon/city/dawn/sword
 	name = "dawn office sword"
 	desc = "A plain sword. Oddly enough, there's a semi functional heating mechanism in the hilt."
-	special = "Use in hand to activate the stigma workshop igniter, draining sanity over time to deal increased white damage, further increased as you lose sanity."
 	icon_state = "philip"
 	inhand_icon_state = "philip"
 	force = 30
@@ -104,7 +98,6 @@
 /obj/item/ego_weapon/city/dawn/cello
 	name = "dawn office cello case"
 	desc = "A cello case custom-made for a fixer of the Dawn Office. The inside is filled with extendable blades..."
-	special = "Use in hand to activate the stigma workshop igniter, draining sanity over time to deal increased white damage and unleash AOE hits."
 	icon_state = "yuna"
 	inhand_icon_state = "yuna"
 	activestate = "yuna_burn"
@@ -127,11 +120,10 @@
 /obj/item/ego_weapon/city/dawn/zwei
 	name = "dawn office zweihander"
 	desc = "A zweihander fitted with a heating mechanism. The blade burns your enemy."
-	special = "Use in hand to activate the stigma workshop igniter, draining sanity over time to deal increased white damage, give yourself protection and the enemy feeble on hit and enable thrusting attacks."
 	icon_state = "salvador"
 	inhand_icon_state = "salvador"
 	activestate = "salvador_burn"
-	force = 45		//Bigger range, less force
+	force = 50		//Bigger range, less force
 	attack_speed = 2
 	reach = 1
 	rangeup = TRUE
@@ -142,8 +134,7 @@
 /obj/item/ego_weapon/city/dawn/zwei/DawnAttack(mob/living/target, mob/living/carbon/human/user)
 	target.apply_lc_feeble(2)
 	user.apply_lc_protection(2)
-	if(get_dist(target, user) >= 2)
-		swingstyle = WEAPONSWING_THRUST
+	if(get_dist(target, user) >= 2)]
+		swingstyle = WEAPONSWING_STAB
 	else
 		swingstyle = initial(swingstyle)
-
