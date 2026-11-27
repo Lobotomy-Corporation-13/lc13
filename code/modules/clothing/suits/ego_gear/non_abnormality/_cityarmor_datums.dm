@@ -591,10 +591,18 @@ Evilpeople organizations and smaller groups of people, including lesser ones, ra
 	item_path = /obj/item/clothing/suit/armor/ego_gear/city/middle_big/big_sister
 
 /* ------------------ The Ring ------------------*/
-/*
-????????
-(We have no Ring armour sprites)
-*/
+
+// | Ring Corporists |
+/// Corporist Maestro Garb
+/datum/ego_datum/armor/city/ring_maestro
+	item_path = /obj/item/clothing/suit/armor/ego_gear/city/ring_maestro
+	cost = 100
+/// Iron Maiden Armour (Apprentice)
+// Comes with Fascia.
+/datum/ego_datum/armor/city/ring_apprentice
+	item_path = /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice
+	cost = 90
+	ego_tags = list(EGO_TAG_MOBILITY)
 
 /* ------------------ The Pinky ------------------*/
 /*
