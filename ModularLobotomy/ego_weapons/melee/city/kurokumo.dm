@@ -152,9 +152,9 @@
 
 	var/gloom_time = cloud*5
 
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
+	var/turf/user_turf = get_turf(user)
+	for(var/i in 1 to 3)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(user_turf, pick(GLOB.alldirs))
 
 	target.add_movespeed_modifier(/datum/movespeed_modifier/gloomcloud)
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/gloomcloud), gloom_time, TIMER_UNIQUE | TIMER_OVERRIDE)
@@ -212,12 +212,12 @@
 	//Visual stuff to give you better feedback
 	new /obj/effect/temp_visual/weapon_stun(get_turf(user))
 
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
+	var/turf/user_turf = get_turf(user)
+	for(var/i in 1 to 3)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(user_turf, pick(GLOB.alldirs))
 
 	var/damage = force*0.2 + cloud * 2
-	var/attack_no = 1 + round(cloud*0.2)
+	var/attack_no = 1 + floor(cloud * 0.2)
 
 	sleep(0.2 SECONDS)
 	for(var/i = 1 to attack_no)
@@ -255,5 +255,4 @@
 	if(attack_type == MELEE_ATTACK && counter)
 		if(!isliving(hitby))
 			return
-		var/mob/living/L = hitby
-		attack(L, owner)
+		attack(hitby, owner)
