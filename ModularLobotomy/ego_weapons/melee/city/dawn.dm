@@ -25,6 +25,9 @@
 /obj/item/ego_weapon/city/dawn/dropped(mob/user)
 	.=..()
 	activated = FALSE
+	if(rangeup)
+		reach = 1
+		stuntime = 0
 	icon_state = initial(icon_state)
 
 /obj/item/ego_weapon/city/dawn/proc/ActiveLoop(mob/living/carbon/human/user)
@@ -125,7 +128,7 @@
 	icon_state = "salvador"
 	inhand_icon_state = "salvador"
 	activestate = "salvador_burn"
-	force = 50		//Bigger range, less force
+	force = 45		//Bigger range, less force
 	attack_speed = 2
 	reach = 1
 	rangeup = TRUE
