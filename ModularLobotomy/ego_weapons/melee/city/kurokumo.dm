@@ -212,9 +212,9 @@
 	//Visual stuff to give you better feedback
 	new /obj/effect/temp_visual/weapon_stun(get_turf(user))
 
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
+	var/turf/user_turf = get_turf(user)
+	for(var/i in 1 to 3)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(user_turf, pick(GLOB.alldirs))
 
 	var/damage = force*0.2 + cloud * 2
 	var/attack_no = 1 + floor(cloud * 0.2)
