@@ -47,7 +47,7 @@
 		addtimer(CALLBACK(owner, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/mars), 1 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 /datum/movespeed_modifier/mars
-	multiplicative_slowdown = -0.1
+	multiplicative_slowdown = -0.2
 
 /obj/item/ego_weapon/city/streetlight_bat
 	name = "streetlight office bat"
@@ -123,7 +123,7 @@
 	var/list/buffed_people = list()
 
 
-/obj/item/ego_weapon/city/zweibaton/attack(mob/living/target, mob/living/carbon/human/user)
+/obj/item/ego_weapon/city/streetlight_baton/attack(mob/living/target, mob/living/carbon/human/user)
 	..()
 	if(!ishuman(target))
 		return
