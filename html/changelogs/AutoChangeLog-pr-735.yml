@@ -1,0 +1,4 @@
+author: "Destrok171"
+delete-after: True
+changes:
+  - bugfix: "Apocalypse Bird will no longer trigger from Test Range abnormalities"
