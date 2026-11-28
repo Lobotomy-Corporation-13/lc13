@@ -18,13 +18,14 @@
 	departments = DEPARTMENT_CITY_ANTAGONIST
 	paycheck = 200
 	maptype = list("city")
-	job_important = "As leader of the K corp faction it is your responsibility to \
-		record moments of carnage for use by your benefactors. Every human that \
-		dies within 9 tiles of you grants you 350 ahn that you can dispense for your \
-		subordinates. To prevent footage damage we have reduced the range of your \
-		flash to 1 tile."
 
 /datum/job/kcorpdrone/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, latejoin = FALSE, datum/outfit/outfit_override = null, client/preference_source)
 	if(!H)
-		return
-	return H.change_mob_type(/mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder,get_turf(H),"Director [H.real_name]",TRUE)
+		return FALSE
+	var/mob/living/L = H.change_mob_type(/mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder,H.loc,"Director [H.real_name]",TRUE)
+	L.job = title
+	return L
+
+/datum/job/cyborg/after_spawn(mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder/recorder, mob/M, latejoin = FALSE)
+	RegisterJobRadioChannel("Kcorp", COLOR_VERY_PALE_LIME_GREEN)
+	return ..()

@@ -1,14 +1,14 @@
 // K-Corp Drone
 /mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder
 	name = "K-Corp recorder drone"
-	desc = "Medium sized drone suspensed in the air, humming as it flies."
+	desc = "Medium sized drone suspended in the air, humming as it flies."
 	icon = 'ModularLobotomy/_Lobotomyicons/tegumobs.dmi'
 	icon_state = "kcorp_drone_ded"
 	icon_living = "kcorp_drone_idle"
 	icon_dead = "kcorp_drone_ded"
 	faction = list("neutral", "kcorp")
-	maxHealth = 1000
-	health = 1000
+	maxHealth = 3000
+	health = 3000
 	//Simply a shell for a player
 	AIStatus = AI_OFF
 	pass_flags = PASSTABLE
@@ -24,11 +24,16 @@
 	death_message = "Smashes on the ground."
 	loot = list(/obj/effect/decal/cleanable/robot_debris)
 	flash_cooldown_time = 30 SECONDS
-	flash_range = 1
+
+	//Living flashlight for our viewers
+	light_range = 4
+	light_power = 1
 
 	var/scan_cooldown = 0
 	//You must witness a entity go from living to dead within this time limit
 	var/scan_delay = 0.6 SECONDS
+	//How much each entity gives in ahn, x10 for humans.
+	var/base_mob_value = 50
 
 	//Who did we last see alive
 	var/list/scan_buffer = list()
@@ -68,7 +73,6 @@
 	place_action.Grant(src)
 	var/datum/action/cooldown/dispense_monies/attack_action = new
 	attack_action.Grant(src)
-	RegisterJobRadioChannel("Kcorp", COLOR_VERY_PALE_LIME_GREEN)
 	/*
 	* Sorry about this overly complicated
 	* rework of a slime internal radio. -IP
@@ -77,7 +81,6 @@
 	imp.implant(src, null, TRUE, TRUE)
 	var/obj/item/radio/R = imp.radio
 	R.freerange = TRUE
-	RegisterJobRadioChannel("Kcorp", COLOR_VERY_PALE_LIME_GREEN)
 	R.SetJobChannel("Kcorp")
 	R.freqlock = TRUE
 	R.command = TRUE
@@ -99,6 +102,10 @@
 	if(!. || !client)
 		return FALSE
 	update_icon()
+	to_chat(src, "As leader of the K corp faction it is your responsibility to \
+		record moments of carnage for use by your benefactors. Every entity that \
+		dies within 9 tiles of you grants you [base_mob_value] ahn, \
+		[base_mob_value * 10] if a human, that you can dispense for your subordinates.")
 
 /mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder/Destroy()
 	UnregisterAll()
@@ -206,7 +213,7 @@
 	//If more than 20 entities are on the screen it becomes difficult to record them
 	var/max_scans = 20
 	var/current_scans = 0
-	for(var/mob/living/carbon/L in oview(src, 9))
+	for(var/mob/living/L in oview(src, 9))
 		if(current_scans >= max_scans)
 			break
 		if(L.stat != DEAD)
@@ -216,7 +223,8 @@
 //Make sure you watch them die or they die within the time delay
 /mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder/proc/MobDeath(mob/living/L)
 	playsound(loc, 'sound/items/timer.ogg', 50, 3, 3)
-	monies += 350
+	var/payout = base_mob_value * (ishuman(L) ? 10 : 1)
+	monies += payout
 	UnregisterMob(L)
 
 /mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder/proc/RegisterMob(mob/living/L)
