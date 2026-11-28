@@ -152,9 +152,9 @@
 
 	var/gloom_time = cloud*5
 
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
-	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
+	var/turf/user_turf = get_turf(user)
+	for(var/i in 1 to 3)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(user_turf, pick(GLOB.alldirs))
 
 	target.add_movespeed_modifier(/datum/movespeed_modifier/gloomcloud)
 	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/gloomcloud), gloom_time, TIMER_UNIQUE | TIMER_OVERRIDE)
