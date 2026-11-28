@@ -217,7 +217,7 @@
 	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
 
 	var/damage = force*0.2 + cloud * 2
-	var/attack_no = 1 + round(cloud*0.2)
+	var/attack_no = 1 + floor(cloud * 0.2)
 
 	sleep(0.2 SECONDS)
 	for(var/i = 1 to attack_no)
