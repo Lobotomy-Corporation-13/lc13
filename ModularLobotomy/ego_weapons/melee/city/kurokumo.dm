@@ -255,5 +255,4 @@
 	if(attack_type == MELEE_ATTACK && counter)
 		if(!isliving(hitby))
 			return
-		var/mob/living/L = hitby
-		attack(L, owner)
+		attack(hitby, owner)
