@@ -78,7 +78,7 @@
 		target.deal_damage(force * justicemod, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
 		DawnAttack(target, user)
 	else
-		target.deal_damage(force*0.5, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
+		target.deal_damage(force*0.4, WHITE_DAMAGE, flags = (DAMAGE_FORCED))
 
 
 /obj/item/ego_weapon/city/dawn/proc/DawnAttack(mob/living/target, mob/living/carbon/human/user)
