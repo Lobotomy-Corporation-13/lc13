@@ -1,6 +1,7 @@
 /obj/item/ego_weapon/city/kcorp
 	name = "K corp baton"
 	desc = "A green baton used by K corp employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kcorp.dmi'
 	icon_state = "kbatong"
 	inhand_icon_state = "kbatong"
@@ -43,6 +44,7 @@
 /obj/item/ego_weapon/city/kcorp/axe
 	name = "K corp axe"
 	desc = "A green axe used by K corp employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon_state = "kaxe"
 	inhand_icon_state = "kaxe"
 	force = 50
@@ -59,6 +61,7 @@
 /obj/item/ego_weapon/city/kcorp/spear
 	name = "K corp spear"
 	desc = "A green spear used by K corp Code 3 employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon_state = "kspear"
 	inhand_icon_state = "kspear"
 	lefthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_left_64x64.dmi'
@@ -85,6 +88,7 @@
 /obj/item/ego_weapon/city/kcorp/dspear
 	name = "K corp blast spear"
 	desc = "A double bladed spear used by K corp Code 3 employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon_state = "kdualspear"
 	inhand_icon_state = "kdualspear"
 	lefthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_left_64x64.dmi'

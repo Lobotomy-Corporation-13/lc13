@@ -117,6 +117,25 @@
 	},
 /turf/open/floor/wood,
 /area/city/bar)
+"bG" = (
+/obj/effect/turf_decal/tile/blue{
+	color = "#3234B9";
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/blue{
+	color = "#3234B9";
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/blue{
+	color = "#3234B9"
+	},
+/obj/effect/turf_decal/tile/blue{
+	color = "#3234B9";
+	dir = 8
+	},
+/obj/effect/landmark/cityspawner,
+/turf/open/floor/mineral/silver,
+/area/city/alleyway_room)
 "bH" = (
 /obj/effect/turf_decal/road/kerb{
 	dir = 8
@@ -512,6 +531,11 @@
 /obj/effect/landmark/syndicatebase,
 /turf/open/floor/city/industrial/steelplate,
 /area/city/antag_base)
+"fx" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/effect/landmark/cityspawner,
+/turf/open/floor/plating/grass,
+/area/city)
 "fB" = (
 /obj/structure/table/wood/bar,
 /turf/open/floor/holofloor/dark,
@@ -1918,7 +1942,7 @@
 /area/space)
 "uP" = (
 /obj/machinery/door/city/wood{
-	name = "general store"
+	name = "General store"
 	},
 /turf/open/floor/city/industrial/factory_tile,
 /area/city/shop)
@@ -1990,6 +2014,10 @@
 /obj/effect/landmark/cityloot,
 /turf/open/floor/carpet,
 /area/city/alleyway_room)
+"vI" = (
+/obj/effect/landmark/cityspawner,
+/turf/open/floor/plating/beach/sand,
+/area/city)
 "vP" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
@@ -2171,6 +2199,10 @@
 "xc" = (
 /turf/closed/indestructible/city/concrete,
 /area/city/alleyway_room)
+"xi" = (
+/obj/effect/landmark/cityspawner,
+/turf/open/floor/carpet/black,
+/area/city/bar)
 "xq" = (
 /obj/machinery/door/city/old{
 	name = "storage";
@@ -4391,6 +4423,10 @@
 /obj/effect/turf_decal/road/kerb/box,
 /turf/open/floor/city/road,
 /area/city)
+"Ve" = (
+/obj/effect/landmark/cityspawner,
+/turf/open/floor/city/concrete,
+/area/city/alleyways)
 "Vl" = (
 /turf/closed/indestructible/city/sootbrick,
 /area/city/lake)
@@ -15149,7 +15185,7 @@ ct
 UO
 UO
 UO
-UO
+vI
 UO
 UO
 UO
@@ -18958,7 +18994,7 @@ km
 SI
 SI
 SI
-LK
+bG
 yH
 Ng
 xc
@@ -26683,7 +26719,7 @@ iL
 ly
 vo
 ly
-wg
+fx
 vo
 ww
 np
@@ -29736,7 +29772,7 @@ lV
 lV
 jY
 wz
-wz
+Ve
 Xk
 wz
 jY
@@ -30768,7 +30804,7 @@ lV
 lV
 lV
 jY
-LP
+gf
 fJ
 fJ
 fJ
@@ -35660,7 +35696,7 @@ Uv
 lV
 Gf
 Lg
-Lg
+xi
 AT
 Ak
 Ak
@@ -40583,7 +40619,7 @@ Uv
 AV
 AV
 AV
-AV
+NW
 AV
 AV
 AV
@@ -43156,7 +43192,7 @@ AV
 AV
 AV
 AV
-AV
+NW
 AV
 AV
 AV

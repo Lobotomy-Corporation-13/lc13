@@ -1,6 +1,7 @@
 /obj/item/ego_weapon/city/fixerblade
 	name = "fixer blade"
 	desc = "A common fixer blade, mass-produced and easy to use."
+	special = "Use in hand to ready a flurry of blows, greatly increasing attack speed for a sanity cost."
 	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/misc_fixers.dmi'
 	icon_state = "fixer_blade"
 	force = 20
@@ -62,6 +63,7 @@
 /obj/item/ego_weapon/city/fixerhammer
 	name = "fixer hammer"
 	desc = "A poorly balanced hammer used by many fixers."
+	special = "use in hand to brace the hammer, conveying protection for a sanity cost."
 	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/misc_fixers.dmi'
 	icon_state = "fixer_hammer"
 	force = 32
