@@ -2,7 +2,7 @@
 /obj/item/ego_weapon/city/dawn
 	name = "dawn office template"
 	desc = "A template for dawn office weapons."
-	special = "Hit one enemy, then the other to unleash a weak aoe attack."
+	special = "Has a stigma workshop igniter, which can be activated to buff the weapon at the cost of a constant sanity drain."
 	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/dawn.dmi'
 	icon_state = "philip"
 	inhand_icon_state = "philip"
@@ -66,9 +66,9 @@
 
 
 /obj/item/ego_weapon/city/dawn/attack(mob/living/target, mob/living/user)
-	//Happens before the attack so you need to do another attack.
 	var/userjust = (get_modified_attribute_level(user, JUSTICE_ATTRIBUTE))
 	var/justicemod = 1 + userjust/100
+	//Happens before the attack so you need to do another attack.
 	if(ishuman(target))
 		var/mob/living/carbon/human/H = target
 		if(H.sanity_lost)
@@ -88,6 +88,7 @@
 /obj/item/ego_weapon/city/dawn/sword
 	name = "dawn office sword"
 	desc = "A plain sword. Oddly enough, there's a semi functional heating mechanism in the hilt."
+	special = "Use in hand to activate the stigma workshop igniter, draining sanity over time to deal increased white damage, further increased as you lose sanity."
 	icon_state = "philip"
 	inhand_icon_state = "philip"
 	force = 30
@@ -103,6 +104,7 @@
 /obj/item/ego_weapon/city/dawn/cello
 	name = "dawn office cello case"
 	desc = "A cello case custom-made for a fixer of the Dawn Office. The inside is filled with extendable blades..."
+	special = "Use in hand to activate the stigma workshop igniter, draining sanity over time to deal increased white damage and unleash AOE hits."
 	icon_state = "yuna"
 	inhand_icon_state = "yuna"
 	activestate = "yuna_burn"
@@ -125,6 +127,7 @@
 /obj/item/ego_weapon/city/dawn/zwei
 	name = "dawn office zweihander"
 	desc = "A zweihander fitted with a heating mechanism. The blade burns your enemy."
+	special = "Use in hand to activate the stigma workshop igniter, draining sanity over time to deal increased white damage, give yourself protection and the enemy feeble on hit and enable thrusting attacks."
 	icon_state = "salvador"
 	inhand_icon_state = "salvador"
 	activestate = "salvador_burn"
