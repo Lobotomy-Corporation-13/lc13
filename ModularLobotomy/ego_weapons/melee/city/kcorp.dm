@@ -129,6 +129,7 @@
 	inhand_icon_state = "ksmg"
 	force = 17
 	fire_sound = 'sound/weapons/gun/smg/mp7.ogg'
+	weapon_weight = WEAPON_MEDIUM
 	autofire = 0.08 SECONDS
 	fire_delay = 1
 	shotsleft = 40
@@ -152,6 +153,7 @@
 	shotsleft = 6
 	reloadtime = 1.8 SECONDS
 	fire_sound = 'sound/weapons/gun/general/grenade_launch.ogg'
+	weapon_weight = WEAPON_MEDIUM
 	fire_sound_volume = 70
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 80,
