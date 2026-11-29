@@ -125,7 +125,7 @@ GLOBAL_VAR_INIT(wcorp_enemy_faction, "") //decides which faction WCorp will be u
 		if(hooman.stat != DEAD && hooman.ckey && !istype(hooman, /mob/living/carbon/human/species/rca_pinocchio))
 			return
 
-	if(SSticker.force_ending == TRUE || SSmaptype.maptype == "enkephalin_rush") // they lost another way before we could do it, how rude. Or they are rushing their enk
+	if(SSticker.force_ending == TRUE) // they lost another way before we could do it, how rude.
 		return
 
 	SSticker.force_ending = TRUE
