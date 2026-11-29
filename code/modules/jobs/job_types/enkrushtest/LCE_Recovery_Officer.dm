@@ -10,13 +10,13 @@
 	exp_type = EXP_TYPE_CREW
 	minimal_player_age = 5
 
-	outfit = /datum/outfit/job/command/LCERecoveryO
+	outfit = /datum/outfit/job/command/lce_recovery_o
 
 	access = list(ACCESS_COMMAND, ACCESS_SECURITY) // LC13:To-Do
 	minimal_access = list(ACCESS_COMMAND, ACCESS_SECURITY)
 	departments = DEPARTMENT_COMMAND
+	maptype = "enkephalin_rush"
 
-	mapexclude = list("mini")
 	job_important = "You are the Recovery Officer. Your job is to manage the expansion of the Departments, E.G.O. Equipment, and it's Distribution. Ultimately, your goal is to Repair the former Lobotomy Corporation branch."
 
 	job_abbreviation = "LCE-RO"

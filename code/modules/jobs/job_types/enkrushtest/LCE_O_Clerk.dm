@@ -1,5 +1,5 @@
-/datum/job/assistant/enkrush_recover_clerk
-	title = "LCE Recovery Clerk"
+/datum/job/assistant/enkrush_operations_clerk
+	title = "LCE Operations Clerk"
 	faction = "Station"
 	total_positions = -1
 	spawn_positions = -1
@@ -10,14 +10,14 @@
 	outfit = /datum/outfit/job/assistant
 	antag_rep = 7
 	display_order = JOB_DISPLAY_ORDER_CLERK
+	maptype = "enkephalin_rush"
 
 	liver_traits = list(TRAIT_GREYTIDE_METABOLISM)
 
 	allow_bureaucratic_error = FALSE
 	departments = DEPARTMENT_SERVICE
-//	loadalways = TRUE
-	job_important = "You are a Recovery Clerk. You are unable to do work, but are expected to assist in repairing the damaged Lobotomy Corporation Branch. You also have tools in your belt to help Researchers."
+	job_important = "You are a Operations Clerk. You are unable to do work, but are expected to assist Researchers in any way that you can. In your belt are various tools to assist them."
 
-	job_abbreviation = "R-CLK"
+	job_abbreviation = "O-CLK"
 
-	clerk_belts = /obj/item/storage/belt/clerk/facility
+	clerk_belts = /obj/item/storage/belt/clerk/agent

@@ -13,6 +13,7 @@
 
 	outfit = /datum/outfit/job/agent
 	display_order = JOB_DISPLAY_ORDER_AGENT
+	maptype = "enkephalin_rush"
 
 	access = list() // LC13:To-Do
 	minimal_access = list()

@@ -13,7 +13,7 @@
 	exp_requirements = 6000
 	exp_type = EXP_TYPE_CREW
 	exp_type_department = EXP_TYPE_SECURITY
-	mapexclude = list("wonderlabs", "mini", "branch12")
+	maptype = "enkephalin_rush"
 	job_important = "You are a Lead Researcher. You are in charge of your respective branch, either Researching Abnormalities, or Repairing the Lobotomy Corporation Branch."
 
 	job_abbreviation = "CPT"
