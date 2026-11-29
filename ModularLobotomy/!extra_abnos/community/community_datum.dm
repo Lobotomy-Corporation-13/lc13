@@ -45,7 +45,7 @@
 	cost = 35
 
 /datum/ego_datum/armor/allergen
-	item_path = /obj/item/clothing/suit/armor/ego_gear/he/allergen
+	item_path = /obj/item/clothing/suit/armor/ego_gear/community/allergen
 	cost = 35
 
 
