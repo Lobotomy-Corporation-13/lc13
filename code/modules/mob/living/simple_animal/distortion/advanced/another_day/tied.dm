@@ -1,0 +1,145 @@
+// The tied people of Another Day at Work: the boss (red), coworker (blue) and friend (yellow), wrapped in their ties.
+// They wander its territory during the gimmick stage, and come out in a group when one of their names is said.
+// They hurt sanity instead of health, and when they die they are hanged and pulled up out of sight.
+
+/mob/living/simple_animal/hostile/another_day_tied
+	name = "tied figure"
+	desc = "Someone wrapped head to toe in ties. You can't tell whose face is underneath."
+	icon = 'ModularLobotomy/_Lobotomyicons/another_day_rats.dmi'
+	icon_state = "rat_tied_red"
+	icon_living = "rat_tied_red"
+	icon_dead = "rat_tied_red"
+	maxHealth = 250
+	health = 250
+	damage_coeff = list(RED_DAMAGE = 1, WHITE_DAMAGE = 1, BLACK_DAMAGE = 1, PALE_DAMAGE = 1)
+	melee_damage_lower = 0
+	melee_damage_upper = 0
+	obj_damage = 0
+	environment_smash = ENVIRONMENT_SMASH_NONE
+	ranged = TRUE
+	ranged_cooldown_time = 5 SECONDS
+	minimum_distance = 2
+	move_to_delay = 4
+	del_on_death = FALSE
+	speak_emote = list("mutters")
+	var/tie_color = "red"
+	var/mob/living/simple_animal/hostile/distortion/advanced/another_day/owner
+	var/list/base_sprites = list("rat", "rat_knife", "rat_hammer")
+	var/fade_in_time = 1 SECONDS
+	var/list/lines = list()
+	var/chat_span = "warning"
+	var/sp_damage = 10
+	var/sanity_floor = 0.1
+	var/obj/effect/another_day_noose/noose
+	var/lift_time = 1 SECONDS
+	var/lift_height = 24
+	var/hang_pause = 2 SECONDS
+	var/pull_time = 2 SECONDS
+	var/pull_height = 480
+
+/mob/living/simple_animal/hostile/another_day_tied/Initialize(mapload, mob/living/simple_animal/hostile/distortion/advanced/another_day/new_owner)
+	. = ..()
+	if(istype(new_owner))
+		owner = new_owner
+	icon_living = "[pick(base_sprites)]_tied_[tie_color]"
+	icon_state = icon_living
+	icon_dead = icon_living
+	alpha = 0
+	animate(src, alpha = 255, time = fade_in_time)
+
+/mob/living/simple_animal/hostile/another_day_tied/Destroy()
+	owner = null
+	QDEL_NULL(noose)
+	return ..()
+
+/mob/living/simple_animal/hostile/another_day_tied/CanAttack(atom/the_target)
+	if(!ishuman(the_target))
+		return FALSE
+	return ..()
+
+/mob/living/simple_animal/hostile/another_day_tied/OpenFire(atom/A)
+	if(stat == DEAD || !ishuman(target))
+		return
+	ranged_cooldown = world.time + ranged_cooldown_time
+	face_atom(target)
+	Speak(target)
+
+/mob/living/simple_animal/hostile/another_day_tied/AttackingTarget(atom/attacked_target)
+	if(ranged_cooldown <= world.time)
+		OpenFire(attacked_target)
+
+/mob/living/simple_animal/hostile/another_day_tied/proc/Speak(mob/living/carbon/human/H)
+	Address(list(H), replacetext(pick(lines), "%NAME%", H.real_name))
+	Hurt(H, sp_damage)
+
+// Fun flavor lines
+/mob/living/simple_animal/hostile/another_day_tied/proc/Address(list/listeners, line)
+	for(var/mob/living/carbon/human/H in listeners)
+		to_chat(H, "<span class='[chat_span]'><b>[src]</b> [pick(speak_emote)], \"<i>[line]</i>\"</span>")
+
+// We deal direct SP damage to the target, which making it reduceable or increaseable by WHITE armor/physiology
+/mob/living/simple_animal/hostile/another_day_tied/proc/Hurt(mob/living/carbon/human/H, amount)
+	new /obj/effect/temp_visual/damage_effect/white(get_turf(H))
+	var/drain = max(0, amount * (1 - H.getarmor(null, WHITE_DAMAGE) / 100) * H.physiology.white_mod)
+	if(owner)
+		// We use the Another Day's WearDown, the rest is a back up if they don't have a owner.
+		owner.WearDown(H, drain)
+		return
+	var/floor_sanity = H.maxSanity * sanity_floor
+	if(H.sanityhealth <= floor_sanity)
+		return
+	H.adjustSanityLoss(min(drain, H.sanityhealth - floor_sanity))
+
+// We have a small death animation for these mobs, which resues the noose from the main distortion.
+/mob/living/simple_animal/hostile/another_day_tied/death(gibbed)
+	. = ..()
+	if(gibbed)
+		return
+	noose = new(get_turf(src), tie_color)
+	visible_message(span_warning("A tie drops out of the air and loops around [src]'s neck."))
+	addtimer(CALLBACK(src, PROC_REF(Lift)), noose.fall_time)
+
+/mob/living/simple_animal/hostile/another_day_tied/proc/Lift()
+	noose.Tighten()
+	animate(src, pixel_z = lift_height, time = lift_time, easing = SINE_EASING | EASE_OUT)
+	animate(noose, pixel_y = lift_height, time = lift_time, easing = SINE_EASING | EASE_OUT)
+	addtimer(CALLBACK(src, PROC_REF(PullUp)), lift_time + hang_pause)
+
+/mob/living/simple_animal/hostile/another_day_tied/proc/PullUp()
+	animate(src, pixel_z = pull_height, alpha = 0, time = pull_time, easing = QUAD_EASING | EASE_IN)
+	animate(noose, pixel_y = pull_height, alpha = 0, time = pull_time, easing = QUAD_EASING | EASE_IN)
+	QDEL_IN(src, pull_time)
+
+/obj/effect/another_day_noose
+	name = "long tie"
+	desc = "A tie that reaches up past where the ceiling should be."
+	icon = 'ModularLobotomy/_Lobotomyicons/48x96.dmi'
+	icon_state = "work_rope_red"
+	pixel_x = -8
+	base_pixel_x = -8
+	pixel_y = 96
+	alpha = 0
+	layer = BELOW_MOB_LAYER
+	anchored = TRUE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	var/tie_color = "red"
+	var/mutable_appearance/tie_part
+	var/fall_time = 1 SECONDS
+
+/obj/effect/another_day_noose/Initialize(mapload, new_tie_color)
+	. = ..()
+	if(new_tie_color)
+		tie_color = new_tie_color
+	icon_state = "work_rope_[tie_color]"
+	SetTieLayer(BELOW_MOB_LAYER)
+	animate(src, pixel_y = 0, alpha = 255, time = fall_time, easing = QUAD_EASING | EASE_IN)
+
+/obj/effect/another_day_noose/proc/Tighten()
+	playsound(src, 'sound/abnormalities/judgementbird/hang.ogg', 50, TRUE)
+	SetTieLayer(ABOVE_MOB_LAYER)
+
+/obj/effect/another_day_noose/proc/SetTieLayer(new_layer)
+	if(tie_part)
+		cut_overlay(tie_part)
+	tie_part = mutable_appearance(icon, "work_tie_[tie_color]", new_layer)
+	add_overlay(tie_part)
