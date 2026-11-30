@@ -65,6 +65,8 @@
 	Speak(target)
 
 /mob/living/simple_animal/hostile/another_day_tied/AttackingTarget(atom/attacked_target)
+	if(!ranged)
+		return ..()
 	if(ranged_cooldown <= world.time)
 		OpenFire(attacked_target)
 
@@ -109,6 +111,56 @@
 	animate(src, pixel_z = pull_height, alpha = 0, time = pull_time, easing = QUAD_EASING | EASE_IN)
 	animate(noose, pixel_y = pull_height, alpha = 0, time = pull_time, easing = QUAD_EASING | EASE_IN)
 	QDEL_IN(src, pull_time)
+
+/mob/living/simple_animal/hostile/another_day_tied/red
+	name = "tied superior"
+	tie_color = "red"
+	ranged = FALSE
+	minimum_distance = 1
+	attack_sound = 'sound/weapons/punch4.ogg'
+	melee_damage_lower = 5
+	melee_damage_upper = 5
+	melee_damage_type = RED_DAMAGE
+	lines = list(
+		"You're late, %NAME%.",
+		"%NAME%. Do better.",
+		"Pathetic, %NAME%.",
+		"%NAME%, my office.",
+		"Disappointing work, %NAME%.",
+	)
+	var/counter_damage = 5
+	var/counter_cooldown = 0
+	var/counter_cooldown_time = 1 SECONDS
+	var/line_cooldown = 0
+	var/line_cooldown_time = 5 SECONDS
+	var/list/counter_lines = list(
+		"How dare you, %NAME%.",
+		"Insubordination, %NAME%.",
+		"Back to work, %NAME%.",
+	)
+
+/mob/living/simple_animal/hostile/another_day_tied/red/AttackingTarget(atom/attacked_target)
+	. = ..()
+	if(!. || !ishuman(attacked_target))
+		return
+	var/mob/living/carbon/human/H = attacked_target
+	Scold(H, lines, sp_damage)
+
+/mob/living/simple_animal/hostile/another_day_tied/red/PostDamageReaction(damage_amount, damage_type, source, attack_type)
+	. = ..()
+	if(!ishuman(source))
+		return
+	if(stat == DEAD || counter_cooldown > world.time)
+		return
+	counter_cooldown = world.time + counter_cooldown_time
+	Scold(source, counter_lines, counter_damage)
+
+/mob/living/simple_animal/hostile/another_day_tied/red/proc/Scold(mob/living/carbon/human/H, list/from_lines, amount)
+	Hurt(H, amount)
+	if(line_cooldown > world.time)
+		return
+	line_cooldown = world.time + line_cooldown_time
+	Address(list(H), replacetext(pick(from_lines), "%NAME%", H.real_name))
 
 /obj/effect/another_day_noose
 	name = "long tie"
