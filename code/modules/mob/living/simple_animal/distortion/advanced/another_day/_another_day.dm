@@ -115,6 +115,15 @@ TERRAIN: 394 - the stuff it spawns in it's territory.
 		"coworker" = /obj/item/paper/distortion/clue/coworker,
 		"friend" = /obj/item/paper/distortion/clue/friend,
 	)
+	var/list/tied_types = list(
+		"red" = /mob/living/simple_animal/hostile/another_day_tied/red,
+		"blue" = /mob/living/simple_animal/hostile/another_day_tied/blue,
+		"yellow" = /mob/living/simple_animal/hostile/another_day_tied/yellow,
+	)
+	var/tied_cap = 6
+	var/tied_spawn_interval = 30 SECONDS
+	var/next_tied_spawn = 0
+	var/tied_group_size = 3
 
 /*
 OVERRIDES
@@ -201,6 +210,7 @@ Along with the procs that handle what happens when a stage changes.
 			next_taboo -= attacker
 	PassiveEffects(inside)
 	TryHang(inside)
+	TiedTick()
 	if(!name_tie)
 		SpawnNameTie()
 
@@ -296,6 +306,7 @@ Procs related to handling speech within the territory, such as registering names
 	drain_overlays[tie_color] = MA
 	add_overlay(MA)
 	ApplyColor(tie_color, FALSE)
+	SpawnTiedGroup(tie_color)
 
 /mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/RestoreColor(tie_color)
 	if(!(tie_color in drained))

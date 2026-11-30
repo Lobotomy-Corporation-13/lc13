@@ -26,6 +26,7 @@
 	var/mob/living/simple_animal/hostile/distortion/advanced/another_day/owner
 	var/list/base_sprites = list("rat", "rat_knife", "rat_hammer")
 	var/fade_in_time = 1 SECONDS
+	var/roaming = FALSE
 	var/list/lines = list()
 	var/chat_span = "warning"
 	var/sp_damage = 10
@@ -243,3 +244,52 @@
 		cut_overlay(tie_part)
 	tie_part = mutable_appearance(icon, "work_tie_[tie_color]", new_layer)
 	add_overlay(tie_part)
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/TiedTick()
+	if(territory.stage < gimmick_stage || !PresenceActive() || world.time < next_tied_spawn)
+		return
+	next_tied_spawn = world.time + tied_spawn_interval
+	if(TiedCount() >= tied_cap)
+		return
+	for(var/i in 1 to 5)
+		var/turf/T = territory.RandomTurf()
+		if(T.is_blocked_turf(TRUE) || !territory.PlayerNear(T))
+			continue
+		var/mob/living/simple_animal/hostile/another_day_tied/M = SpawnTied(pick(color_roles), T)
+		M.roaming = TRUE
+		return
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/SpawnTiedGroup(tie_color)
+	var/free = MakeTiedRoom(tied_group_size)
+	var/list/spots = list()
+	for(var/turf/open/T in range(2, src))
+		if(T != get_turf(src) && !T.is_blocked_turf(TRUE))
+			spots += T
+	for(var/i in 1 to min(tied_group_size, free))
+		if(!spots.len)
+			return
+		SpawnTied(tie_color, pick_n_take(spots))
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/MakeTiedRoom(needed)
+	var/free = tied_cap - TiedCount()
+	for(var/mob/living/simple_animal/hostile/another_day_tied/M in owned)
+		if(free >= needed)
+			break
+		if(M.stat == DEAD || !M.roaming)
+			continue
+		M.death()
+		free++
+	return free
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/SpawnTied(tie_color, turf/T)
+	var/path = tied_types[tie_color]
+	var/mob/living/simple_animal/hostile/another_day_tied/M = new path(T, src)
+	Own(M)
+	return M
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/TiedCount()
+	var/count = 0
+	for(var/mob/living/simple_animal/hostile/another_day_tied/M in owned)
+		if(M.stat != DEAD)
+			count++
+	return count
