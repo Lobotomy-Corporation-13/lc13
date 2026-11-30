@@ -30,6 +30,7 @@
 	var/chat_span = "warning"
 	var/sp_damage = 10
 	var/sanity_floor = 0.1
+	var/voice_range = 7
 	var/obj/effect/another_day_noose/noose
 	var/lift_time = 1 SECONDS
 	var/lift_height = 24
@@ -71,6 +72,8 @@
 		OpenFire(attacked_target)
 
 /mob/living/simple_animal/hostile/another_day_tied/proc/Speak(mob/living/carbon/human/H)
+	if(!H.can_hear())
+		return
 	Address(list(H), replacetext(pick(lines), "%NAME%", H.real_name))
 	Hurt(H, sp_damage)
 
@@ -161,6 +164,51 @@
 		return
 	line_cooldown = world.time + line_cooldown_time
 	Address(list(H), replacetext(pick(from_lines), "%NAME%", H.real_name))
+
+/mob/living/simple_animal/hostile/another_day_tied/blue
+	name = "tied coworker"
+	tie_color = "blue"
+	lines = list(
+		"Go away, %NAME%.",
+		"Not you again, %NAME%.",
+		"I'm so tired, %NAME%.",
+		"Leave me alone, %NAME%.",
+		"All of you, %NAME%.",
+	)
+
+/mob/living/simple_animal/hostile/another_day_tied/blue/Speak(mob/living/carbon/human/H)
+	new /obj/effect/temp_visual/screech(get_turf(src))
+	var/line = replacetext(pick(lines), "%NAME%", H.real_name)
+	for(var/mob/living/carbon/human/listener in hearers(voice_range, src))
+		if(listener.stat == DEAD || !listener.can_hear())
+			continue
+		Address(list(listener), line)
+		Hurt(listener, sp_damage)
+
+/mob/living/simple_animal/hostile/another_day_tied/yellow
+	name = "tied friend"
+	tie_color = "yellow"
+	chat_span = "nicegreen"
+	lines = list(
+		"Take a break, %NAME%.",
+		"You did well, %NAME%.",
+		"Rest now, %NAME%.",
+		"I missed you, %NAME%.",
+		"Call me, %NAME%.",
+	)
+	var/heal_amount = 2
+	var/fragile_stacks = 5
+
+/mob/living/simple_animal/hostile/another_day_tied/yellow/Speak(mob/living/carbon/human/H)
+	new /obj/effect/temp_visual/screech(get_turf(src))
+	var/line = replacetext(pick(lines), "%NAME%", H.real_name)
+	for(var/mob/living/carbon/human/listener in hearers(voice_range, src))
+		if(listener.stat == DEAD || !listener.can_hear())
+			continue
+		Address(list(listener), line)
+		listener.adjustSanityLoss(-heal_amount)
+		listener.apply_lc_white_fragile(fragile_stacks)
+		new /obj/effect/temp_visual/heal(get_turf(listener), "#FFF1B8")
 
 /obj/effect/another_day_noose
 	name = "long tie"
