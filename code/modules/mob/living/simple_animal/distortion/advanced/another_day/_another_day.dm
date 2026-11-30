@@ -55,7 +55,7 @@ TERRAIN: 394 - the stuff it spawns in it's territory.
 	//Colors that are currently drained and their remaining duration.
 	var/list/drained = list()
 	var/list/drain_overlays = list()
-	var/drain_duration = 60 SECONDS
+	var/drain_duration = 180 SECONDS
 	var/undistort_timer
 	var/undistort_time = 30 SECONDS
 	var/gives_workload = TRUE
@@ -124,6 +124,8 @@ TERRAIN: 394 - the stuff it spawns in it's territory.
 	var/tied_spawn_interval = 30 SECONDS
 	var/next_tied_spawn = 0
 	var/tied_group_size = 3
+	var/name_range = 5
+	var/tied_watch_range = 7
 
 /*
 OVERRIDES
@@ -267,11 +269,7 @@ Procs related to handling speech within the territory, such as registering names
 		return
 	if(!message)
 		return
-	for(var/tie_color in color_roles)
-		if(findtext(message, people[color_roles[tie_color]]))
-			DrainColor(tie_color, speaker)
-	if(findtext(message, people["self"]))
-		HearOwnName(speaker)
+	HearNames(speaker, message)
 	// If the cap on territory has been reached and the presence is active, force the speaker to whisper.
 	if(territory.Size() < territory.cap || !PresenceActive())
 		return
@@ -280,6 +278,26 @@ Procs related to handling speech within the territory, such as registering names
 	forced_whisper_text = message
 	INVOKE_ASYNC(speaker, TYPE_PROC_REF(/atom/movable, say), "#[message]", null, null, FALSE, speech_args[SPEECH_LANGUAGE])
 	forced_whisper_text = null
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/HearNames(mob/living/carbon/human/speaker, message)
+	var/list/said_colors = list()
+	for(var/tie_color in color_roles)
+		if(findtext(message, people[color_roles[tie_color]]))
+			said_colors += tie_color
+	var/said_self = findtext(message, people["self"])
+	if(!said_colors.len && !said_self)
+		return
+	if(!(speaker in view(name_range, src)))
+		to_chat(speaker, span_notice("Your words don't carry. You would need to say that where he can see you."))
+		return
+	var/mob/living/simple_animal/hostile/another_day_tied/watcher = WatchingTied()
+	if(watcher)
+		INVOKE_ASYNC(watcher, TYPE_PROC_REF(/mob/living/simple_animal/hostile/another_day_tied, Dismiss), speaker)
+		return
+	for(var/tie_color in said_colors)
+		DrainColor(tie_color, speaker)
+	if(said_self)
+		HearOwnName(speaker)
 
 /mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/HearOwnName(mob/living/carbon/human/speaker)
 	if(undistort_timer)

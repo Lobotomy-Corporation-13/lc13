@@ -28,6 +28,7 @@
 	var/fade_in_time = 1 SECONDS
 	var/roaming = FALSE
 	var/list/lines = list()
+	var/list/dismiss_lines = list()
 	var/chat_span = "warning"
 	var/sp_damage = 10
 	var/sanity_floor = 0.1
@@ -83,6 +84,10 @@
 	for(var/mob/living/carbon/human/H in listeners)
 		to_chat(H, "<span class='[chat_span]'><b>[src]</b> [pick(speak_emote)], \"<i>[line]</i>\"</span>")
 
+/mob/living/simple_animal/hostile/another_day_tied/proc/Dismiss(mob/living/carbon/human/speaker)
+	face_atom(speaker)
+	say(replacetext(pick(dismiss_lines), "%NAME%", owner.people["self"]))
+
 // We deal direct SP damage to the target, which making it reduceable or increaseable by WHITE armor/physiology
 /mob/living/simple_animal/hostile/another_day_tied/proc/Hurt(mob/living/carbon/human/H, amount)
 	new /obj/effect/temp_visual/damage_effect/white(get_turf(H))
@@ -132,6 +137,11 @@
 		"%NAME%, my office.",
 		"Disappointing work, %NAME%.",
 	)
+	dismiss_lines = list(
+		"Stop chattering, %NAME%. Focus on your work.",
+		"Names won't finish that report, %NAME%. Get back to work.",
+		"Did I say you could stop working, %NAME%?",
+	)
 	var/counter_damage = 5
 	var/counter_cooldown = 0
 	var/counter_cooldown_time = 1 SECONDS
@@ -169,12 +179,18 @@
 /mob/living/simple_animal/hostile/another_day_tied/blue
 	name = "tied coworker"
 	tie_color = "blue"
+	sp_damage = 5
 	lines = list(
 		"Go away, %NAME%.",
 		"Not you again, %NAME%.",
 		"I'm so tired, %NAME%.",
 		"Leave me alone, %NAME%.",
 		"All of you, %NAME%.",
+	)
+	dismiss_lines = list(
+		"Forget that, %NAME%. Can you help me with this assignment?",
+		"Hey, %NAME%, before that, could you help me finish this assignment?",
+		"Don't bother with that, %NAME%. I need help with an assignment.",
 	)
 
 /mob/living/simple_animal/hostile/another_day_tied/blue/Speak(mob/living/carbon/human/H)
@@ -196,6 +212,11 @@
 		"Rest now, %NAME%.",
 		"I missed you, %NAME%.",
 		"Call me, %NAME%.",
+	)
+	dismiss_lines = list(
+		"Shh, %NAME%. Just relax, don't worry about any of that.",
+		"It's fine, %NAME%. You don't have to worry about it.",
+		"Let it go for tonight, %NAME%. Just relax.",
 	)
 	var/heal_amount = 2
 	var/fragile_stacks = 5
@@ -286,6 +307,12 @@
 	var/mob/living/simple_animal/hostile/another_day_tied/M = new path(T, src)
 	Own(M)
 	return M
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/WatchingTied()
+	for(var/mob/living/simple_animal/hostile/another_day_tied/M in view(tied_watch_range, src))
+		if(M.stat == DEAD || M.owner != src)
+			continue
+		return M
 
 /mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/TiedCount()
 	var/count = 0
