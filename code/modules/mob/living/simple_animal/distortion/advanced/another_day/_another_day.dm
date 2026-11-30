@@ -11,7 +11,7 @@ TERRAIN: 394 - the stuff it spawns in it's territory.
 */
 
 /mob/living/simple_animal/hostile/distortion/advanced/another_day
-	name = "Another Day at Work"
+	name = "???"
 	desc = "A man covered in... ties?"
 	icon = 'ModularLobotomy/_Lobotomyicons/48x96.dmi'
 	icon_state = "work"
