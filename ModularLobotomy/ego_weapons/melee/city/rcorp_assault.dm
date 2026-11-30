@@ -16,7 +16,7 @@
 	pin = /obj/item/firing_pin
 	//None of these fucking guys can use Rcorp guns
 	var/list/banned_roles = list("Reindeer Squad Captain",
-		"R-Corp Berserker Reindeer","R-Corp Medical Reindeer","R-Corp Gunner Rhino","R-Corp Hammer Rhino","R-Corp Scout Raven","R-Corp Support Raven",,
+		"R-Corp Berserker Reindeer","R-Corp Medical Reindeer","R-Corp Gunner Rhino","R-Corp Hammer Rhino","R-Corp Scout Raven","R-Corp Support Raven",
 		"R-Corp Roadrunner", "Roadrunner Squad Leader")
 
 /obj/item/gun/energy/e_gun/rabbitdash/process_fire(atom/target, mob/living/user, message, params, zone_override, bonus_spread)
@@ -129,7 +129,7 @@
 
 /obj/item/gun/energy/e_gun/rabbitdash/shotgun
 	name = "R-Corporation R-2300 'Chungid'"
-	desc = "An energy gun mass-produced by R corporation for the bulk of their force. This slightly updated model can fire a shogun spread of red damage."
+	desc = "An energy gun mass-produced by R corporation for the bulk of their force. This slightly updated model can fire a shotgun spread of red damage."
 	icon_state = "rabbitshotgun"
 	fire_delay = 10
 	ammo_type = list(
@@ -138,17 +138,94 @@
 
 /obj/item/gun/energy/e_gun/rabbitdash/shotgun/white
 	name = "R-Corporation R-2330 'Fatty'"
-	desc = "An energy gun mass-produced by R corporation for the bulk of their force. This slightly updated model can fire a shogun spread of white damage."
+	desc = "An energy gun mass-produced by R corporation for the bulk of their force. This slightly updated model can fire a shotgun spread of white damage."
 	ammo_type = list(
 		/obj/item/ammo_casing/energy/laser/white/shotgun,
 		)
 
 /obj/item/gun/energy/e_gun/rabbitdash/shotgun/black
 	name = "R-Corporation R-2430 'Moz'"
-	desc = "An energy gun mass-produced by R corporation for the bulk of their force. This slightly updated model can fire a shogun spread of black damage."
+	desc = "An energy gun mass-produced by R corporation for the bulk of their force. This slightly updated model can fire a shotgun spread of black damage."
 	ammo_type = list(
 		/obj/item/ammo_casing/energy/laser/black/shotgun,
 		)
+
+/obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy
+	name = "R-Corporation X-14 Heavy Shotgun"
+	desc =	"A heavy shotgun used by R-Corp breacher units. Fires slower and has a significantly greater spread of projectiles. \
+			The inspiration for the X-15 model and developed as a test of low range firepower dispersion, despite this the weapon itself has a poor track record, \
+			while the firepower increase was there the recoil and spread on top of it's heavy weight within close quarters made it a failure."
+	icon_state = "rabbitshotgun" //placeholder unless you want to see a codersprite
+	ammo_type = list(
+		/obj/item/ammo_casing/energy/laser/red/shotgun/heavy,
+		)
+	recoil = 1 //this is a lot more than it looks
+	item_flags = SLOWS_WHILE_IN_HAND
+	fire_delay = 18
+	drag_slowdown = 3
+	slowdown = 0.85
+
+//the code for the underbarrel is mostly copy pasted from the actual grenade launcher
+/obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade
+	name = "R-Corporation X-14-2 'Knocka'"
+	desc = "A modified heavy shotgun used by R-Corp breacher units. Equipped with a underbarrel grenade launcher. \
+			Despite the failure of the X-14 prototype the model would still find popularity within specialist units for the sheer damage it could cause, \
+			this led to many adopting the neglected prototype and modifying it to best suit their own needs"
+	fire_delay = 2 //Use the grenades...
+	var/loading = FALSE
+	var/loading_time = 10
+	var/list/grenades = new/list()
+	var/max_grenades = 1
+
+/obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade/attack_self(mob/user)
+	if(!grenades.len)
+		return
+	if(!loading)
+		loading = TRUE
+		var/obj/item/grenade/F = grenades[1] //Now with less copypasta!
+		to_chat(user, span_notice("You start unloading the [F] from the underbarrel."))
+		if(!do_after(user, loading_time))
+			loading = FALSE
+			return
+		grenades -= F
+		F.forceMove(user.loc)
+		user.put_in_hands(F)
+		loading = FALSE
+		to_chat(user, span_notice("You unload the [F] and now have [grenades.len] grenades loaded."))
+
+/obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade/attackby(obj/item/I, mob/user, params)
+	if((istype(I, /obj/item/grenade)))
+		if(grenades.len < max_grenades)
+			to_chat(user, span_notice("You start loading the [I] into the underbarrel."))
+			if(!do_after(user, loading_time))
+				loading = FALSE
+				return
+			if(!user.transferItemToLoc(I, src))
+				return
+			grenades += I
+			loading = FALSE
+			to_chat(user, span_notice("You load the [I] and now have [grenades.len] grenades loaded."))
+		else
+			to_chat(usr, span_warning("The underbarrel cannot hold any more grenades!"))
+
+/obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
+	if(grenades.len)
+		user.visible_message(span_danger("[user] fired a grenade!"), \
+						span_danger("You fire the underbarrel grenade launcher!"))
+		var/obj/item/grenade/F = grenades[1] //Now with more copypasta!
+		grenades -= F
+		F.forceMove(user.loc)
+		F.throw_at(target, 30, 2, user)
+		message_admins("[ADMIN_LOOKUPFLW(user)] fired a grenade ([F.name]) from a underbarrel grenade launcher ([src]) from [AREACOORD(user)] at [target] [AREACOORD(target)].")
+		log_game("[key_name(user)] fired a grenade ([F.name]) with a underbarrel grenade launcher ([src]) from [AREACOORD(user)] at [target] [AREACOORD(target)].")
+		F.active = 1
+		F.icon_state = initial(F.icon_state) + "_active"
+		playsound(user.loc, 'sound/weapons/gun/general/grenade_launch.ogg', 100, TRUE, -3)
+		playsound(user.loc, 'sound/weapons/armbomb.ogg', 75, TRUE, -3)
+		addtimer(CALLBACK(F, TYPE_PROC_REF(/obj/item/grenade, detonate)), 15)
+		return
+	..()
+
 
 /obj/item/gun/energy/e_gun/rabbitdash/black
 	name = "R-Corporation R-2400 'Black Rifle'"
@@ -206,9 +283,9 @@
 	zoomable = TRUE
 	zoom_amt = 10 //Long range, enough to see in front of you, but no tiles behind you.
 	zoom_out_amt = 5
-	projectile_damage_multiplier = 3
+	projectile_damage_multiplier = 5
 	ammo_type = list(
-		/obj/item/ammo_casing/energy/laser/red/iff,
+		/obj/item/ammo_casing/energy/laser/red/iff/sniper,
 		)
 
 

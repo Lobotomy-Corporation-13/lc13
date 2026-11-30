@@ -1,5 +1,5 @@
 /datum/job/rooster
-	title = "R-Corp Rooster"
+	title = "R-Corp Overwatch Rooster"
 	faction = "Station"
 	department_head = list("Rooster Squad Leader", "Commander")
 	total_positions = 4
@@ -30,6 +30,22 @@
 	. = ..()
 	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
 
+/datum/job/rooster/breacher
+	title = "R-Corp Breaching Rooster"
+	total_positions = 2
+	spawn_positions = 2
+	outfit = /datum/outfit/job/rooster/breacher
+	display_order = 14.5
+	job_important = "You take the role of heavy cqc infantry."
+	job_notice = "You are a Rooster armed with a heavy shotgun and grenades. You push defences and break stalemates."
+
+	//Slower than the average but tankier than the average
+	roundstart_attributes = list(
+								FORTITUDE_ATTRIBUTE = 130,
+								PRUDENCE_ATTRIBUTE = 130,
+								TEMPERANCE_ATTRIBUTE = 40,
+								JUSTICE_ATTRIBUTE = 40
+								)
 
 /datum/job/rcorp_captain/rooster
 	title = "Rooster Squad Leader"
@@ -62,9 +78,8 @@
 	//job_notice = "Visit your bunks in the command tent to gather your one-handed rabbit gun and multiphase blade."
 
 
-// Mostly uneditted outfit datums for gear that doesn't exist yet. Both need Multiphase LMG.
 /datum/outfit/job/rooster
-	name = "R-Corp Rooster"
+	name = "R-Corp Overwatch Rooster"
 	jobtype = /datum/job/rooster
 
 	ears = /obj/item/radio/headset/headset_discipline
@@ -76,14 +91,23 @@
 	gloves = /obj/item/clothing/gloves/color/black
 	implants = list(/obj/item/organ/cyberimp/eyes/hud/security)
 	head = null //I have nothing lol
-	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk
+	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
 	l_pocket = /obj/item/flashlight/rooster
 	r_pocket = /obj/item/pinpointer/nuke/rcorp
+
+/datum/outfit/job/rooster/breacher
+	name = "R-Corp Breaching Rooster"
+	jobtype = /datum/job/rooster/breacher
+	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
+	suit_store = /obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade
+	backpack_contents = list(
+		/obj/item/storage/box/impactgrenades,
+		)
 
 /datum/outfit/job/rooster/leader
 	name = "Rooster Squad Leader"
 	jobtype = /datum/job/rcorp_captain/rooster
-	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk
+	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
 	belt = /obj/item/ego_weapon/city/rabbit_blade
 	head = /obj/item/clothing/head/beret/tegu/rcorpofficer
 	mask = /obj/item/clothing/mask/gas/sechailer

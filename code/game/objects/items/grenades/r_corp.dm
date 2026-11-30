@@ -1,6 +1,6 @@
 /obj/item/grenade/r_corp
 	name = "r-corp red grenade"
-	desc = "An anti-abnormality grenade, this weapon excels at damaging abnormality using the tech from L-Corp. It deals 90% less damage to humans."
+	desc = "An anti-abnormality grenade, this weapon excels at damaging abnormalities using the tech from L-Corp. It deals 90% less damage to humans."
 	icon_state = "r_corp"
 	var/explosion_damage_type = RED_DAMAGE
 	var/explosion_damage = 200
@@ -166,6 +166,54 @@
 		/obj/item/grenade/lobotomy/pale = 2)
 	generate_items_inside(items_inside,src)
 
+
+//rcorp impact grenades, need to hit something to detonate and cannot be detonated by hand "normally"
+/obj/item/grenade/r_corp/impact
+	name = "r-corp red impact grenade"
+	desc = "R-Corp's 'improved' heavy version of the standard L-Corp design, cutting down on multiple safety features for instant detonation in the heat of combat."
+	icon_state = "impactred"
+	throw_range = 2 //You can throw it manually
+	carbon_damagemod = 1 //But youll take full damage
+
+/obj/item/grenade/r_corp/impact/attack_self(mob/user)
+	return FALSE
+
+/obj/item/grenade/r_corp/impact/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+	..()
+	// Track grenade priming for RCE leaderboard
+	if(SSgamedirector.rce_leaderboard)
+		SSgamedirector.rce_leaderboard.RecordGrenadePrimed()
+	detonate()
+
+/obj/item/grenade/r_corp/impact/white
+	name = "r-corp white impact grenade"
+	icon_state = "impactwhite"
+	explosion_damage_type = WHITE_DAMAGE
+
+/obj/item/grenade/r_corp/impact/black
+	name = "r-corp black impact grenade"
+	icon_state = "impactblack"
+	explosion_damage_type = BLACK_DAMAGE
+
+/obj/item/grenade/r_corp/impact/pale
+	name = "r-corp pale impact grenade"
+	desc = "R-Corp's 'improved' heavy version of the standard L-Corp design, cutting down on multiple safety features for instant detonation in the heat of combat. \
+	While rare pale impact grenades are considered highly dangerous in the field and responsible for multiple friendly fire catastrophes."
+	icon_state = "timeg"
+	explosion_damage = 150
+	explosion_damage_type = PALE_DAMAGE
+
+/obj/item/storage/box/impactgrenades
+	name = "box of impact grenades"
+	desc = "A box, it has a small logo on the back which combines the halves of the Lobotomy corporation and R corporation logos."
+
+/obj/item/storage/box/impactgrenades/PopulateContents()
+	var/static/items_inside = list(
+		/obj/item/grenade/r_corp/impact = 2,
+		/obj/item/grenade/r_corp/impact/white = 2,
+		/obj/item/grenade/r_corp/impact/black = 2,
+		/obj/item/grenade/r_corp/impact/pale = 1)
+	generate_items_inside(items_inside,src)
 
 //rcorp smokes, not a subtype of the smoke grenade because of initialize code
 /obj/item/grenade/qliphothsmoke
