@@ -36,7 +36,7 @@ TERRAIN: 394 - the stuff it spawns in it's territory.
 	territory_cap = 1500
 	territory_stages = list(75, 300, 750)
 	//This will make it so the territory grows quickly at first, then slows down.
-	territory_growth_rate = 1250
+	territory_growth_rate = 2500
 	gimmick_stage = 3
 	oddities = list(
 		/obj/effect/temp_visual/distortion_oddity/paper_drift = 4,

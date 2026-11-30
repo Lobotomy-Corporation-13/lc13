@@ -187,12 +187,16 @@ from side to side once they are dead after taking OXY damage repeatedly.
 	if(!tie_colors.len)
 		return
 	for(var/mob/living/carbon/human/H in inside)
-		if(H.buckled || H.sanityhealth > H.maxSanity * hang_threshold)
+		if(H.buckled || TieOn(H) || H.sanityhealth > H.maxSanity * hang_threshold)
 			continue
 		var/obj/structure/another_day_tie/tie = new(get_turf(H), src, pick(tie_colors))
 		ties += tie
-		tie.Drop(H)
-		territory.Grow()
+		tie.Warn(H)
+
+/mob/living/simple_animal/hostile/distortion/advanced/another_day/proc/TieOn(mob/living/carbon/human/H)
+	for(var/obj/structure/another_day_tie/tie in ties)
+		if(tie.victim == H)
+			return tie
 
 /obj/structure/another_day_tie
 	name = "long tie"
@@ -216,6 +220,10 @@ from side to side once they are dead after taking OXY damage repeatedly.
 	var/mob/living/carbon/human/victim
 	var/obj/effect/another_day_shadow/shadow
 	var/fall_time = 1 SECONDS
+	var/warn_time = 15 SECONDS
+	var/warn_start = 0
+	var/warn_timer
+	var/fade_time = 0.5 SECONDS
 	var/lift_time = 1 SECONDS
 	var/lift_height = 48
 	var/oxy_per_tick = 30
@@ -238,8 +246,38 @@ from side to side once they are dead after taking OXY damage repeatedly.
 	QDEL_NULL(shadow)
 	return ..()
 
-/obj/structure/another_day_tie/proc/Drop(mob/living/carbon/human/H)
+/obj/structure/another_day_tie/proc/Warn(mob/living/carbon/human/H)
 	victim = H
+	warn_start = world.time
+	RegisterSignal(H, COMSIG_MOVABLE_MOVED, PROC_REF(OnVictimMoved))
+	H.visible_message(span_warning("Something long and dark starts lowering out of the air above [H]."), span_userdanger("Something starts lowering out of the air above you. Get out of here!"))
+	animate(src, pixel_y = 0, time = warn_time)
+	animate(src, alpha = 255, time = 1 SECONDS, flags = ANIMATION_PARALLEL)
+	warn_timer = addtimer(CALLBACK(src, PROC_REF(Drop), H), warn_time, TIMER_STOPPABLE)
+
+/obj/structure/another_day_tie/proc/OnVictimMoved(datum/source)
+	SIGNAL_HANDLER
+	if(!owner?.territory.Contains(victim.loc))
+		StopWarning()
+		return
+	set_glide_size(victim.glide_size)
+	forceMove(get_turf(victim))
+
+/obj/structure/another_day_tie/proc/StopWarning()
+	var/progress = min(1, (world.time - warn_start) / warn_time)
+	Release()
+	pixel_y = round(initial(pixel_y) * (1 - progress))
+	animate(src, alpha = 0, time = fade_time)
+	QDEL_IN(src, fade_time)
+
+/obj/structure/another_day_tie/proc/Drop(mob/living/carbon/human/H)
+	warn_timer = null
+	UnregisterSignal(H, COMSIG_MOVABLE_MOVED)
+	if(QDELETED(H) || H.buckled)
+		qdel(src)
+		return
+	forceMove(get_turf(H))
+	owner?.territory.Grow()
 	H.Stun(fall_time + lift_time + 2 SECONDS, TRUE)
 	ADD_TRAIT(H, TRAIT_IMMOBILIZED, hold_source)
 	ADD_TRAIT(H, TRAIT_HANDS_BLOCKED, hold_source)
@@ -248,9 +286,7 @@ from side to side once they are dead after taking OXY damage repeatedly.
 	//Just incase they are panicing, disable their AI so it doesn't mess with things.
 	H.ai_controller?.set_ai_status(AI_STATUS_OFF)
 	H.setDir(SOUTH)
-	H.visible_message(span_warning("Something long and dark drops out of the air above [H]."), span_userdanger("Something drops out of the air above you."))
-	animate(src, pixel_y = 0, alpha = 255, time = fall_time, easing = QUAD_EASING | EASE_IN)
-	addtimer(CALLBACK(src, PROC_REF(Tighten)), fall_time)
+	Tighten()
 
 /obj/structure/another_day_tie/proc/Tighten()
 	if(QDELETED(victim) || victim.buckled != src)
@@ -328,6 +364,11 @@ from side to side once they are dead after taking OXY damage repeatedly.
 		return
 	var/mob/living/carbon/human/H = victim
 	victim = null
+	if(warn_timer)
+		deltimer(warn_timer)
+		warn_timer = null
+		UnregisterSignal(H, COMSIG_MOVABLE_MOVED)
+		return
 	if(choke_timer)
 		deltimer(choke_timer)
 		choke_timer = null

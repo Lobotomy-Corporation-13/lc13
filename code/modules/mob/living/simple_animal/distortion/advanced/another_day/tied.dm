@@ -127,8 +127,8 @@
 	ranged = FALSE
 	minimum_distance = 1
 	attack_sound = 'sound/weapons/punch4.ogg'
-	melee_damage_lower = 5
-	melee_damage_upper = 5
+	melee_damage_lower = 1
+	melee_damage_upper = 1
 	melee_damage_type = RED_DAMAGE
 	lines = list(
 		"You're late, %NAME%.",
