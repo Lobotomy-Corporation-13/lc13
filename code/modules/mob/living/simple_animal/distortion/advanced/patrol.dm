@@ -139,7 +139,14 @@
 
 /mob/living/simple_animal/hostile/distortion/advanced/proc/OnProvokerDeleted(datum/source)
 	SIGNAL_HANDLER
+	UnregisterSignal(source, COMSIG_PARENT_QDELETING)
 	provoked_by -= source
+
+// Unregisters from every provoker and empties the list. Like in code\modules\mob\living\simple_animal\abnormality\he\drifting_fox.dm, line 240
+/mob/living/simple_animal/hostile/distortion/advanced/proc/UnregisterAll()
+	for(var/mob/living/provoker in provoked_by)
+		OnProvokerDeleted(provoker)
+	provoked_by.Cut()
 
 /mob/living/simple_animal/hostile/distortion/advanced/PostDamageReaction(damage_amount, damage_type, source, attack_type)
 	. = ..()

@@ -102,6 +102,7 @@
 	Teardown()
 	return ..()
 
+// Teardown also contains UnregisterAll, so it will remove all of the registered signals.
 /mob/living/simple_animal/hostile/distortion/advanced/Destroy()
 	Teardown()
 	return ..()
@@ -124,7 +125,7 @@
 	for(var/atom/thing in owned)
 		qdel(thing)
 	owned.Cut()
-	provoked_by.Cut()
+	UnregisterAll()
 	QDEL_NULL(access_card)
 
 //Marks an object as owned by the distortion.
