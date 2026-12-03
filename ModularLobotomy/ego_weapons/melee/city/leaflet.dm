@@ -87,7 +87,7 @@
 /obj/item/ego_weapon/ranged/city/leaflet
 	name = "leaflet smoke gun"
 	desc = "A gun used by the leaflet workshop."
-	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kcorp.dmi'
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/leaflet.dmi'
 	icon_state = "leaflet_gun"
 	inhand_icon_state = "leaflet_gun"
 	force = 14
@@ -123,6 +123,6 @@
 /obj/item/ego_mag/leaflet
 	name = "leaflet magazine"
 	desc = "Load into the leaflet smoke gun."
-	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kcorp.dmi'
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/leaflet.dmi'
 	icon_state = "leaflet_magazine"
 

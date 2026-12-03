@@ -89,6 +89,7 @@
 	force = 17
 	attack_speed = 0.5
 	projectile_path = /obj/projectile/ego_bullet/fullstop_deagle
+	weapon_weight = WEAPON_MEDIUM
 	fire_sound = 'sound/weapons/gun/rifle/shot_alt.ogg'
 	shotsleft = 9
 	reloadtime = 1 SECONDS
