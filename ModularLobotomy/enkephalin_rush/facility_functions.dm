@@ -14,7 +14,7 @@
 //	var/required_item
 
 
-//Checks if a certain department was fixed. If it was, return TRUE, if not. Return FALSE.
+//Checks if a certain department was fixed. If it was, return FALSE, if not. Return TRUE.
 /proc/func_check(department)
 	if(SSmaptype.maptype == "enkephalin_rush" && SSlobotomy_corp.fixed_departments[department] == FALSE)
 		return TRUE
@@ -64,14 +64,16 @@
 /obj/machinery/enkrush_func/control/fix_department()
 	..()
 	for(var/client/C in GLOB.clients)
-		C.mob:attributes["Fortitude"].level_buff -= ENKRUSH_DEBUFF
-		C.mob:attributes["Prudence"].level_buff -= ENKRUSH_DEBUFF
+		if(istype(C.mob, /mob/living/carbon))
+			C.mob:attributes["Fortitude"].level_buff -= ENKRUSH_DEBUFF
+			C.mob:attributes["Prudence"].level_buff -= ENKRUSH_DEBUFF
 
 
 /obj/machinery/enkrush_func/training/fix_department()
 	..()
 	for(var/client/C in GLOB.clients)
-		C.mob:attributes["Temperance"].level_buff -= ENKRUSH_DEBUFF
+		if(istype(C.mob, /mob/living/carbon))
+			C.mob:attributes["Temperance"].level_buff -= ENKRUSH_DEBUFF
 
 /obj/machinery/door/poddoor/ert/enkrush
 	desc = "A heavy duty blast door. It seems that it won't open until all the departments are fixed."
