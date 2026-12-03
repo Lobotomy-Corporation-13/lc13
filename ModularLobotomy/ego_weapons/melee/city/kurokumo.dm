@@ -93,6 +93,7 @@
 	new /obj/effect/temp_visual/dir_setting/bloodsplatter(get_turf(user), pick(GLOB.alldirs))
 
 
+
 /obj/item/ego_weapon/city/kurokumo/ink
 	name = "kurokumo blade - ink over"
 	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the ink over a technique."
@@ -135,3 +136,123 @@
 	to_chat(user, span_notice("Your defense buff has expired!"))
 	ability_lock = FALSE
 
+
+
+/obj/item/ego_weapon/city/kurokumo/gloom
+	name = "kurokumo blade - gloomcloud"
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses gloomcloud a technique."
+	special = "Gloomcloud - Applies a slowdown to the target and Fragile to the user. Slowdown Scales with Dark Cloud."
+	icon_state = "kurokumo_gloom"
+	inhand_icon_state = "kurokumo_sheathed"
+	skill_name = "Gloomcloud"
+
+
+/obj/item/ego_weapon/city/kurokumo/gloom/KuroAttack(mob/living/target, mob/living/carbon/human/user)
+	user.apply_lc_fragile(2)
+
+	var/gloom_time = cloud*5
+
+	var/turf/user_turf = get_turf(user)
+	for(var/i in 1 to 3)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(user_turf, pick(GLOB.alldirs))
+
+	target.add_movespeed_modifier(/datum/movespeed_modifier/gloomcloud)
+	addtimer(CALLBACK(target, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/gloomcloud), gloom_time, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+/datum/movespeed_modifier/gloomcloud
+	multiplicative_slowdown = 0.3
+
+
+
+/obj/item/ego_weapon/city/kurokumo/batto
+	name = "kurokumo blade - batto shisei"
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses gloomcloud a technique."
+	special = "Batto Shisei - Immobilize and deal Fragile and Feeble to any attackers. Counter time increases with Dark Cloud."
+	icon_state = "kurokumo_batto"
+	inhand_icon_state = "kurokumo_sheathed"
+	skill_name = "Batto Shisei"
+	var/counter = FALSE
+
+/obj/item/ego_weapon/city/kurokumo/batto/KuroAttack(mob/living/target, mob/living/carbon/human/user)
+	if(cloud == 0)
+		return
+	var/counter_time = cloud * 3
+	user.Immobilize(counter_time)	//You're immobilized for as long as you have counter.
+
+	to_chat(user, span_notice("You prepare a counter."))
+	counter = TRUE
+	addtimer(CALLBACK(src, PROC_REF(Return), user), counter_time)
+
+/obj/item/ego_weapon/city/kurokumo/batto/proc/Return(mob/living/carbon/human/user)
+	to_chat(user, span_warning("You finish countering."))
+	counter = FALSE
+
+/obj/item/ego_weapon/city/kurokumo/batto/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+	. = ..()
+	if(attack_type == MELEE_ATTACK && counter)
+		if(!isliving(hitby))
+			return
+		var/mob/living/L = hitby
+		L.apply_lc_fragile(3)
+		L.apply_lc_feeble(3)
+
+
+
+/obj/item/ego_weapon/city/kurokumo/rend
+	name = "kurokumo blade - rend space"
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses rend space a technique."
+	special = "Rend Space - Stuns the user, Deals more damage and attacks more times as dark cloud rises."
+	icon_state = "kurokumo_rend"
+	inhand_icon_state = "kurokumo_sheathed"
+	skill_name = "Rend Space"
+
+
+/obj/item/ego_weapon/city/kurokumo/rend/KuroAttack(mob/living/target, mob/living/carbon/human/user)
+	user.Immobilize(1 SECONDS)	//You're immobilized for one second,
+	//Visual stuff to give you better feedback
+	new /obj/effect/temp_visual/weapon_stun(get_turf(user))
+
+	var/turf/user_turf = get_turf(user)
+	for(var/i in 1 to 3)
+		new /obj/effect/temp_visual/dir_setting/bloodsplatter(user_turf, pick(GLOB.alldirs))
+
+	var/damage = force*0.2 + cloud * 2
+	var/attack_no = 1 + floor(cloud * 0.2)
+
+	sleep(0.2 SECONDS)
+	for(var/i = 1 to attack_no)
+		sleep(0.2 SECONDS)
+		target.deal_damage(damage, BLACK_DAMAGE, user, flags = (DAMAGE_FORCED), attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
+		playsound(src, 'sound/abnormalities/thunderbird/tbird_bolt.ogg', 50, TRUE)
+		var/turf/T = get_turf(target)
+		new /obj/effect/temp_visual/justitia_effect(T)
+
+
+
+/obj/item/ego_weapon/city/kurokumo/backstreets
+	name = "kurokumo blade - rules of the backstreets"
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses rules of the backstreets a technique."
+	special = "Rules of the Backstreets - Immobilize and counter the next attack. Counter time increases with Dark Cloud."
+	icon_state = "kurokumo_backstreets"
+	inhand_icon_state = "kurokumo_sheathed"
+	skill_name = "Rules of the Backstreets"
+	var/counter = FALSE
+
+/obj/item/ego_weapon/city/kurokumo/backstreets/KuroAttack(mob/living/target, mob/living/carbon/human/user)
+	var/counter_time = cloud * 2
+	user.Immobilize(counter_time)	//You're immobilized for as long as you have counter.
+
+	to_chat(user, span_notice("You prepare a counter."))
+	counter = TRUE
+	addtimer(CALLBACK(src, PROC_REF(Return), user), counter_time)
+
+/obj/item/ego_weapon/city/kurokumo/backstreets/proc/Return(mob/living/carbon/human/user)
+	counter = FALSE
+	to_chat(user, span_warning("You finish your Counter."))
+
+/obj/item/ego_weapon/city/kurokumo/backstreets/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+	. = ..()
+	if(attack_type == MELEE_ATTACK && counter)
+		if(!isliving(hitby))
+			return
+		attack(hitby, owner)
