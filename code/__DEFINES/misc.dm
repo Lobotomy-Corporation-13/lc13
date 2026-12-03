@@ -555,3 +555,9 @@ GLOBAL_LIST_INIT(pda_styles, sortList(list(MONO, VT, ORBITRON, SHARE)))
 #define SKILLCHIP_CATEGORY_GENERAL "general"
 #define SKILLCHIP_CATEGORY_JOB "job"
 #define SKILLCHIP_CATEGORY_SYNDICATE "syndicate"
+
+// Enkephalin Rush
+//The debuff applied to stats for not having Control/Training enabled.
+#define ENKRUSH_DEBUFF -15
+//Used in-case it's not Enkrush.
+#define ENKRUSH_ZERO 0
