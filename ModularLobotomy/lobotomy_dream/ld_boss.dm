@@ -227,11 +227,8 @@
 
 
 /mob/living/simple_animal/hostile/Titania/Corroded
-// 2 tile AOE, heals /titania mobs in range, icon files included
-// For the 2 tile AOE look at ModularLobotomy/rcorp/rcorp_abnos/easyfaction/easycombat/blue_shepard.dm
-// for the healing look at /mob/living/simple_animal/hostile/abnormality/eris/proc/healpulse() in code/modules/mob/living/simple_animal/abnormality/he/eris.dm
-	name = "Forest" //todo confirm if this is correct or not please thanks
-	desc = "heals around itself or something idk" //todo hi i dont know what it is so i cant write this
+	name = "Wingbeat" 
+	desc = "an agent of the disciplinary team, lured to the golden bough. Now they serve the fairy queen Titania" 
 	icon = 'ModularLobotomy/_Lobotomyicons/tegumobs.dmi'
 	icon_state = "fairy_mass"
 	icon_living = "fairy_mass"
