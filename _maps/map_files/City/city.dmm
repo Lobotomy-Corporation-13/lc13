@@ -3639,7 +3639,6 @@
 /obj/item/storage/toolbox/mechanical,
 /obj/item/clothing/head/fedora/white,
 /obj/item/clothing/accessory/limbusvest,
-/obj/item/ego_weapon/ranged/sodashotty,
 /turf/open/floor/wood,
 /area/city/bar)
 "MK" = (
