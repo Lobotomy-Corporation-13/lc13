@@ -53,7 +53,7 @@
 	)
 
 	var/list/goodsoders = list(
-		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
