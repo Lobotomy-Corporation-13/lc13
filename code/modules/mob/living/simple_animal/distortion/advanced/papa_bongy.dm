@@ -3,6 +3,7 @@
  * This guy is supposed to be really simple, just showcasing how to make a
  * distortion that has a territory that they can patrol, and can chase people down.
  * Mainly I saw how forsaken_murderer.dm looked pretty readable with these comments, so I am trying them out here.
+	- Endermage
  */
 /mob/living/simple_animal/hostile/distortion/advanced/papa_bongy
 	name = "Papa Bongy"
