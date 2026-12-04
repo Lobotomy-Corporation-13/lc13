@@ -1,6 +1,22 @@
 //All ZAYIN joke E.G.O
 
 // All TETH joke E.G.O
+
+/obj/item/ego_weapon/aura
+	name = "aura"
+	desc = "The secret of life resides in your hands."
+	special = "This weapon deals no damage, but throws your enemies away."
+	icon_state = "a_ura"
+	icon = 'ModularLobotomy/_Lobotomyicons/joke_abnos/joke_weapons.dmi'
+	force = 0
+	damtype = RED_DAMAGE
+	attack_verb_continuous = list("mogs", "spares", "humbles")
+	attack_verb_simple = list("mog", "spare", "humble")
+	hitsound = 'sound/effects/space_wind.ogg'
+	knockback = KNOCKBACK_HEAVY
+	attack_speed = 0.5
+	reach = 3
+
 /obj/item/ego_weapon/an_ego
 	name = "an ego"
 	desc = "A weapon that can be used to attack things. Unfortunately, it is missing textures because you failed to install Counter-Strike : Source."
@@ -262,6 +278,26 @@
 							PRUDENCE_ATTRIBUTE = 80,
 							TEMPERANCE_ATTRIBUTE = 80,
 							JUSTICE_ATTRIBUTE = 80
+	)
+
+//BALDI
+/obj/item/ego_weapon/math_perfection
+	name = "math perfection"
+	desc = "The equations are hard, but they hold near infinite power. With this knowledge in your hands, you can divide anyone by zero."
+	icon_state = "math_perfection"//todo: improve sprite, add inhands
+	icon = 'ModularLobotomy/_Lobotomyicons/joke_abnos/joke_weapons.dmi'
+	force = 180
+	attack_speed = 3
+	damtype = BLACK_DAMAGE
+	knockback = KNOCKBACK_MEDIUM
+	attack_verb_continuous = list("divides")
+	attack_verb_simple = list("divide")
+	hitsound = 'sound/abnormalities/baldi/baldi-jumpscare.ogg'
+	attribute_requirements = list(
+							FORTITUDE_ATTRIBUTE = 100,
+							PRUDENCE_ATTRIBUTE = 120,
+							TEMPERANCE_ATTRIBUTE = 100,
+							JUSTICE_ATTRIBUTE = 100
 	)
 
 //Sukuna

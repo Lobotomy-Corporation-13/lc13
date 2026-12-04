@@ -12,7 +12,7 @@ SUBSYSTEM_DEF(maptype)
 	var/jobtype		//If a map RNGs which jobs are available, use this
 
 	//All the map tags that delete all jobs and replace them with others.
-	var/list/clearmaps = list("rcorp", "city", "wcorp", "limbus_labs", "fixers", "rcorp_factory", "office")
+	var/list/clearmaps = list("rcorp", "city", "wcorp", "limbus_labs", "fixers", "rcorp_factory", "office", "enkephalin_rush")
 
 	//LC13 Maps, this enables Traits and cores
 	var/list/lc_maps = list("standard", "fishing")
@@ -30,6 +30,7 @@ SUBSYSTEM_DEF(maptype)
 						FACILITY_TRAIT_DARK_SOULS = 5,			//You get estus flasks and rolling
 						FACILITY_TRAIT_NO_EGO = 3,				//No EGO, works like our events with double the outputs and refineries
 						FACILITY_TRAIT_PROSTHETICS = 3,			//There's a new prosthetics vendor!
+						FACILITY_TRAIT_SS13_ABNOS = 3,			//You also get SS13 mobs as abnos.
 
 						//Joke stuff is below, should all be low
 						FACILITY_TRAIT_DAMAGE_TYPE_SHUFFLE = 2, //Shuffles all lob corp color damage types randomly. Attack and armor damage types shuffled separately.
@@ -112,6 +113,8 @@ SUBSYSTEM_DEF(maptype)
 			departments = list("Command", "W Corp")
 		if("lcorp_city")
 			departments = list("Command", "Security", "Service", "Association", "Fixers", "Medical")
+		if("enkephalin_rush")
+			departments = list("Command", "Security", "Service")
 
 	var/list/all_jobs = subtypesof(/datum/job)
 	if(!all_jobs.len)

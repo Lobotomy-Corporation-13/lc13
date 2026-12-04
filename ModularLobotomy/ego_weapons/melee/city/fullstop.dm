@@ -2,6 +2,7 @@
 /obj/item/ego_weapon/ranged/city/fullstop
 	name = "fullstop template"
 	desc = "a template for fullstop."
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/fullstop.dmi'
 	icon_state = "fullstop"
 	inhand_icon_state = "fullstop"
 	force = 14
@@ -88,6 +89,7 @@
 	force = 17
 	attack_speed = 0.5
 	projectile_path = /obj/projectile/ego_bullet/fullstop_deagle
+	weapon_weight = WEAPON_MEDIUM
 	fire_sound = 'sound/weapons/gun/rifle/shot_alt.ogg'
 	shotsleft = 9
 	reloadtime = 1 SECONDS
@@ -122,6 +124,7 @@
 /obj/item/ego_mag/fullstop
 	name = "fullstop magazine"
 	desc = "Load into fullstop guns of various types."
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/fullstop.dmi'
 	icon_state = "fullstop_ammo"
 
 
