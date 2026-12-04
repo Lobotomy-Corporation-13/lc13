@@ -2,13 +2,13 @@
 /obj/item/ego_weapon/mini/hayong
 	name = "ha yong"
 	desc = "Have you heard of the taxidermied genius?"
-	special = "This weapon attacks very fast. Use this weapon in hand to dodgeroll."
+	special = "Use this weapon in hand to dodgeroll."
 	icon_state = "hayong"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/limbus_righthand.dmi'
-	force = 7
-	attack_speed = 0.3
+	force = 15
+	attack_speed = 0.7
 	damtype = WHITE_DAMAGE
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	var/dodgelanding
@@ -25,9 +25,26 @@
 	user.adjustStaminaLoss(20, TRUE, TRUE)
 	user.throw_at(dodgelanding, 3, 2, spin = TRUE)
 
+/obj/item/ego_weapon/mini/hayong/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+	if(attack_type == MELEE_ATTACK)
+		//You need like, a spare hand
+		var/obj/item/bodypart/other_hand = user.has_hand_for_held_index(user.get_inactive_hand_index()) //returns non-disabled inactive hands
+		if(user.get_inactive_held_item() || !other_hand))
+			return ..()
+		if(!isliving(hitby))
+			return ..()
+		var/mob/living/L = hitby
+		attack(L, owner)
+		sleep(2)
+
+	return ..()
+
+
+
 /obj/item/ego_weapon/shield/parry/walpurgisnacht
 	name = "walpurgisnacht"
 	desc = "Man errs so long as he strives."
+	special = "Parrying with this weapon applies slow."
 	icon_state = "walpurgisnacht"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
@@ -50,6 +67,9 @@
 	hit_message = "parries the attack!"
 	block_cooldown_message = "You rearm your blade."
 
+/obj/item/ego_weapon/shield/parry/walpurgisnacht/ParryEffect(mob/living/carbon/human/owner, mob/living/carbon/human/target)
+	target.apply_status_effect(/datum/status_effect/qliphothoverload)
+
 /obj/item/ego_weapon/lance/suenoimpossible
 	name = "sueno impossible"
 	desc = "To reach the unreachable star!"
@@ -69,10 +89,11 @@
 	attack_verb_simple = list("bludgeon", "whack")
 	hitsound = 'sound/weapons/fixer/generic/spear2.ogg'
 
+
 /obj/item/ego_weapon/shield/parry/sangria
 	name = "S.A.N.G.R.I.A"
 	desc = "Succinct abbreviation naturally germinates rather immaculate art."
-	special = "Blocking with this weapon does not reduce damage, instead attacks all nearby targets when blocking."
+	special = "Parrying with this weapon makes you deal and take more damage, and reduces Stuntime to 0 temporarily."
 	icon_state = "sangria"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
@@ -94,6 +115,16 @@
 	hit_message = "prepares to strike!"
 	block_cooldown_message = "You rearm your blade."
 
+/obj/item/ego_weapon/shield/parry/sangria/ParryEffect(mob/living/carbon/human/owner, mob/living/carbon/human/target)
+	owner.apply_lc_black_strength(2)
+	owner.apply_lc_fragile(2)
+	stuntime = 0
+	addtimer(CALLBACK(src, PROC_REF(Return)), 3 SECONDS)
+
+/obj/item/ego_weapon/shield/parry/sangria/proc/Return()
+	stuntime = initial(stuntime)
+
+
 /obj/item/ego_weapon/mini/soleil
 	name = "soleil"
 	desc = "Today I killed my mother, or maybe it was yesterday?"
@@ -101,9 +132,103 @@
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/limbus_righthand.dmi'
-	force = 11
-	attack_speed = 0.5
+	force = 16
+	attack_speed = 0.7
 	damtype = RED_DAMAGE
+
+	//We should REALLY make this less ass.
+	var/chain = 0
+	var/activated
+	var/combo_time
+	var/combo_wait = 10
+	var/sheavy //Did we use Heavy as our last combo?
+
+/obj/item/ego_weapon/mini/soleil/examine(mob/user)
+	. = ..()
+	. += span_notice("H - Knockback attack. Use again to deal insanely high damage.")
+	. += span_notice("LH - Stun the user and knockback all enemies.")
+	. += span_notice("LLH - Deal great amounts of damage and stun the user.")
+	//I wanted to do 3 attacks only, but he did shoot that arab 4 times.
+	. += span_notice("LLLH - Slow the user and apply Protection.")
+	. += span_notice("LLLL - Deal bonus damage on the last hit.")
+
+/obj/item/ego_weapon/mini/soleil/attack_self(mob/living/carbon/user)
+	if(activated)
+		activated = FALSE
+		to_chat(user, span_danger("You revoke your preparation of a heavy attack."))
+	else
+		activated = TRUE
+		to_chat(user, span_danger("You prep a heavy attack!"))
+
+//The Combo Blob
+/obj/item/ego_weapon/city/liu/fist/attack(mob/living/target, mob/living/user)
+	if(!CanUseEgo(user))
+		return
+	if(world.time > combo_time)
+		chain = 0
+	combo_time = world.time + combo_wait
+
+	//Setting chain and attack speed to 0
+	chain+=1
+	attack_speed = initial(attack_speed)
+
+	//The Chain of attacks. See the examine for what each chain does.
+	switch(chain)
+		if(1)
+			if(activated && !sheavy) //H1 - big Knockback
+				to_chat(user, span_danger("You knock them back with a big punch."))
+
+				var/atom/throw_target = get_edge_target_turf(target, user.dir)
+				if(!target.anchored)
+					var/whack_speed = (prob(60) ? 1 : 4)
+					target.throw_at(throw_target, rand(1, 2), whack_speed, user)
+
+			if(activated && sheavy) //H2 - Big damage
+				to_chat(user, span_danger("You follow up with a big punch."))
+				force *= 2
+
+		if(2)
+			if(activated) //LH - AOE knockback
+				to_chat(user, span_danger("You release a wave."))
+		
+		goonchem_vortex(get_turf(owner), 1, 4)
+				user.Immobilize(1 SECONDS)
+				new /obj/effect/temp_visual/weapon_stun(get_turf(user))
+
+		if(3)
+			if(activated) //LLH - High Damage attack with stun
+				to_chat(user, span_danger("You follow up with a big punch."))
+				force *= 3
+				user.Immobilize(1 SECONDS)
+				new /obj/effect/temp_visual/weapon_stun(get_turf(user))
+
+		if(4)
+			if(!activated)	//LLLH - Apply protection and slowdown to the user
+				to_chat(user, span_danger("You put up your guard!"))
+				user.apply_lc_red_protection(3)
+				owner.add_movespeed_modifier(/datum/movespeed_modifier/soliel)
+				addtimer(CALLBACK(owner, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/soliel), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+			else	//LLLL - Just bonus damage.
+				force*=1.5
+				to_chat(user, span_danger("You finish with a big attack! "))
+
+			chain = 0
+
+	//Special attacks are slower.
+	if(attack_speed == initial(attack_speed) && activated)
+		attack_speed = 2
+	. = ..()
+
+	//Reset Everything
+	if(activated)
+		chain=0
+		to_chat(user, span_danger("Your chain is reset."))
+		activated = FALSE
+	force = initial(force)
+
+/datum/movespeed_modifier/soliel
+	multiplicative_slowdown = 0.4
 
 
 /obj/item/ego_weapon/taixuhuanjing
@@ -121,6 +246,7 @@
 	attack_verb_continuous = list("pokes", "jabs", "tears", "lacerates", "gores")
 	attack_verb_simple = list("poke", "jab", "tear", "lacerate", "gore")
 	hitsound = 'sound/weapons/ego/sword1.ogg'
+
 
 /obj/item/ego_weapon/revenge
 	name = "revenge"
@@ -144,6 +270,8 @@
 	if(!target.anchored)
 		var/whack_speed = (prob(60) ? 1 : 4)
 		target.throw_at(throw_target, rand(1, 2), whack_speed, user)
+
+
 
 /obj/item/ego_weapon/mini/hearse
 	name = "hearse"
@@ -179,6 +307,8 @@
 	block_cooldown = 3 SECONDS
 	block_sound_volume = 30
 
+
+
 /obj/item/ego_weapon/raskolot //horn but a boomerang
 	name = "raskolot"
 	desc = "If only she could forget everything and begin afresh."
@@ -203,6 +333,7 @@
 	else
 		return ..()
 
+
 /obj/item/ego_weapon/vogel
 	name = "vogel"
 	desc = "The world of evil had begun there, right in the middle of our house."
@@ -219,10 +350,14 @@
 	attack_verb_simple = list("poke", "jab", "tear", "lacerate", "gore")
 	hitsound = 'sound/weapons/ego/axe2.ogg'
 
+
+//Nobody
 /obj/item/ego_weapon/nobody
 	name = "nobody"
 	desc = "I am nothing at all."
-	special = "This E.G.O. functions as both a gun and a melee weapon."
+	special = "This E.G.O. functions as both a gun and a melee weapon. \
+		When melee attacking an enemy with more than 50% health, this weapon scales additionally with Prudence. \
+		Use in hand to reload."
 	icon_state = "nobody"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
@@ -236,19 +371,46 @@
 	attack_verb_simple = list("cuts", "slices")
 	hitsound = 'sound/weapons/ego/sword2.ogg'
 
-	var/gun_cooldown
-	var/blademark_cooldown
-	var/gunmark_cooldown
-	var/gun_cooldown_time = 1.2 SECONDS
+	var/loaded
 
+/obj/item/ego_weapon/nobody/examine(mob/user)
+	. = ..()
+	if(loaded)
+		. += span_nicegreen("This weapon is loaded.")
+	else
+		. += span_danger("This weapon is unloaded.")
+
+//Damage bonus
+/obj/item/ego_weapon/nobody/attack(mob/living/target, mob/living/user)
+	if(target.health > target.maxHealth*0.5)
+		var/userprud = (get_modified_attribute_level(user, PRUDENCE_ATTRIBUTE))
+		var/prudencemod = 1 + userprud /100
+		force*= prudencemod
+	..()
+	force = initial(force)
+
+//Gun Stuff
 /obj/item/ego_weapon/nobody/Initialize()
 	RegisterSignal(src, COMSIG_PROJECTILE_ON_HIT, PROC_REF(projectile_hit))
 	return ..()
 
+/obj/item/ego_weapon/nobody/attack_self(mob/user)
+	if(!CanUseEgo(user))
+		return
+	if(loaded)
+		to_chat(user,span_warning("Your weapon is loaded."))
+		balloon_alert(user, "Your weapon is loaded.")
+		return
+	if(do_after(user, 12, src))
+		loaded = TRUE
+
+
 /obj/item/ego_weapon/nobody/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
 	if(!CanUseEgo(user))
 		return
-	if(!proximity_flag && gun_cooldown <= world.time)
+	if(!loaded)
+		return
+	if(!proximity_flag)
 		var/turf/proj_turf = user.loc
 		if(!isturf(proj_turf))
 			return
@@ -258,7 +420,6 @@
 		G.firer = user
 		G.preparePixelProjectile(target, user, clickparams)
 		G.fire()
-		gun_cooldown = world.time + gun_cooldown_time
 		return
 
 /obj/item/ego_weapon/nobody/proc/projectile_hit(atom/fired_from, atom/movable/firer, atom/target, Angle)
@@ -267,12 +428,15 @@
 
 /obj/projectile/ego_bullet/nobody
 	name = "gunblade bullet"
-	damage = 20
+	damage = 50
 	damage_type = RED_DAMAGE
 
 
+
+
+//Ungezeifer
 /obj/item/ego_weapon/ungezifer
-	name = "ungezifer"
+	name = "ungezeifer"
 	desc = "As I awoke one morning from uneasy dreams I found myself transformed in my bed into a gigantic insect."
 	icon_state = "ungezifer"
 	icon = 'icons/obj/limbus_weapons.dmi'
