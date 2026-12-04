@@ -58,6 +58,8 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 		hardcore_quirks[T] += hardcore_value
 
 /datum/controller/subsystem/processing/quirks/proc/AssignQuirks(mob/living/user, client/cli, spawn_effects)
+	if(!cli)
+		return
 	var/badquirk = FALSE
 	for(var/V in cli.prefs.all_quirks)
 		var/datum/quirk/Q = quirks[V]
