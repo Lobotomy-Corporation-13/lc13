@@ -24,6 +24,8 @@
 	fire_sound = 'sound/weapons/ego/star.ogg'
 	vary_fire_sound = TRUE
 	fire_sound_volume = 25
+	reload_start_sound = 'sound/magic/teleport_diss.ogg'
+	reload_success_sound = 'sound/magic/blind.ogg'
 
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 80,
@@ -54,20 +56,20 @@
 	It’s the byproduct of some horrid experiment in a certain laboratory that eventually failed."
 	icon_state = "adoration"
 	inhand_icon_state = "adoration"
-	special = "Use in hand to swap between AOE, DOT and shotgun modes."
+	special = "Alt Click to swap between AOE, Rend Black and Slow modes."
 
 	force = 56
 	damtype = BLACK_DAMAGE
 
 	projectile_path = /obj/projectile/ego_bullet/adoration
 	weapon_weight = WEAPON_HEAVY
-	fire_delay = 10
+	fire_delay = 14
 	shotsleft = 5
 	reloadtime = 1.2 SECONDS
 
-	pellets = 3
-	variance = 20
 
+	reload_start_sound = null
+	reload_success_sound = 'sound/effects/footstep/slime1.ogg'
 	fire_sound = 'sound/effects/attackblob.ogg'
 	fire_sound_volume = 50
 
@@ -79,26 +81,22 @@
 							)
 	var/mode = 0
 
-/obj/item/ego_weapon/ranged/adoration/attack_self(mob/user)
+/obj/item/ego_weapon/ranged/adoration/AltClick(mob/user)
 	. = ..()
 	switch(mode)
 		if(SHOT_MODE)
-			to_chat(user,"<span class='warning'>You focus, changing for a DOT blast</span>")
-			projectile_path = /obj/projectile/ego_bullet/adoration/dot
-			pellets = 1
-			variance = 0
+			to_chat(user, span_warning("You focus, changing to a rending bullet."))
+			projectile_path = /obj/projectile/ego_bullet/adoration/rend
 			mode = DOT_MODE
 			return
 		if(DOT_MODE)
-			to_chat(user,"<span class='warning'>You focus, changing for an AOE blast</span>")
+			to_chat(user, span_warning("You focus, changing to an AOE blast."))
 			projectile_path = /obj/projectile/ego_bullet/adoration/aoe
 			mode = AOE_MODE
 			return
 		if(AOE_MODE)
-			to_chat(user,"<span class='warning'>You focus, changing for a shotgun blast</span>")
-			projectile_path = /obj/projectile/ego_bullet/adoration
-			pellets = initial(pellets)
-			variance = initial(variance)
+			to_chat(user, span_warning("You focus, changing to a slow bullet."))
+			projectile_path = /obj/projectile/ego_bullet/adoration/slow
 			mode = SHOT_MODE
 			return
 
@@ -270,6 +268,8 @@
 	knockback = KNOCKBACK_LIGHT
 	spread = 5
 	recoil = 1.5
+	reload_start_sound = null
+	reload_success_sound = 'sound/weapons/gun/rifle/bolt_in.ogg'
 	fire_sound = 'sound/weapons/gun/rifle/shot_atelier.ogg'
 	vary_fire_sound = TRUE
 	fire_sound_volume = 30
@@ -921,6 +921,8 @@
 	swingstyle = WEAPONSWING_LARGESWEEP
 	hitsound = "sound/effects/wounds/pierce1.ogg"
 
+	reload_start_sound = null
+	reload_success_sound = 'sound/effects/light_flicker.ogg'
 	projectile_path = /obj/projectile/ego_bullet/tarnished
 	weapon_weight = WEAPON_MEDIUM
 	spread = 10
