@@ -128,9 +128,11 @@
 /obj/item/ego_weapon/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	if(!charge)
 		return ..()
-
+	if(!isliving(hitby))
+		return
+	var/mob/living/L = hitby
 	if(damage_charge_gain)
-		HandleCharge(1, skip_validation = TRUE)
+		HandleCharge(1, L, skip_validation = TRUE)
 
 	if(ability_type != ABILITY_PARRY)
 		return..()
