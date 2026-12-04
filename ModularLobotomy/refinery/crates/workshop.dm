@@ -118,22 +118,32 @@
 	name = "rosespanner workshop crate"
 	desc = "A crate recieved from the rosespanner workshop. Open with a Crowbar."
 	icon_state = "crate_rosespanner"
-	rarechance = 65	// 30% for gears, 70% everything else
+	rarechance = 20	// 20% for gear boxes, 90% everything else.
 	veryrarechance = 5
+	ammochance = 50	//This is for basic gears
 	lootlist =	list(
+		/obj/item/ego_weapon/city/rosespanner/hammer,
+		/obj/item/ego_weapon/city/rosespanner/spear,
+		/obj/item/ego_weapon/city/rosespanner/minihammer,
+		/obj/item/clothing/suit/armor/ego_gear/city/rosespannerrep,
+		/obj/item/clothing/suit/armor/ego_gear/city/rosespanner/assassin,
+		/obj/item/clothing/suit/armor/ego_gear/city/rosespanner,
+	)
+
+	rareloot =	list(
 		/obj/item/storage/box/rosespanner,
 		/obj/item/storage/box/rosespanner/white,
 		/obj/item/storage/box/rosespanner/black,
 	)
 
-	rareloot =	list(
-		/obj/item/ego_weapon/city/rosespanner/hammer,
-		/obj/item/ego_weapon/city/rosespanner/spear,
-		/obj/item/ego_weapon/city/rosespanner/minihammer,
-		/obj/item/clothing/suit/armor/ego_gear/city/rosespannerrep,
-		/obj/item/clothing/suit/armor/ego_gear/city/rosespanner,
-	)
-
 	veryrareloot =	list(
 		/obj/item/storage/box/rosespanner/pale,
 	)
+
+	//Gear ammo.
+	ammoloot =	list(
+		/obj/item/rosespanner_gear,
+		/obj/item/rosespanner_gear/white,
+		/obj/item/rosespanner_gear/black,
+	)
+
