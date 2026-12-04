@@ -19,6 +19,7 @@ GLOBAL_LIST_INIT(command_positions, list(
 	"Support Officer",
 	"Operations Commander",
 	"Executive Officer",
+	"R-Corp Medical Officer"
 
 	// R-corp Captains
 	"Rabbit Squad Captain",
