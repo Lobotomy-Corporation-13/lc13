@@ -172,7 +172,7 @@
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_red,
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_white,
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_purple,
-		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
@@ -204,7 +204,7 @@
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_red,
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_white,
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_purple,
-		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
