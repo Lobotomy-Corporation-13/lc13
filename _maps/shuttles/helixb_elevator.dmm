@@ -1,0 +1,87 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/shuttle/mining)
+"e" = (
+/turf/closed/wall/mineral/plastitanium,
+/area/shuttle/mining)
+"k" = (
+/obj/machinery/computer/shuttle/mining{
+	name = "elevator console";
+	shuttleId = "helixb";
+	possible_destinations = "helixb_information;helixb_disciplinary";
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/pod,
+/area/shuttle/mining)
+"q" = (
+/turf/open/floor/pod/light,
+/area/shuttle/mining)
+"E" = (
+/turf/open/floor/pod,
+/area/shuttle/mining)
+"P" = (
+/obj/structure/chair{
+	dir = 8
+	},
+/turf/open/floor/pod,
+/area/shuttle/mining)
+"X" = (
+/obj/machinery/door/airlock/public/glass{
+	normalspeed = 0
+	},
+/turf/open/floor/pod/light,
+/area/shuttle/mining)
+"Z" = (
+/obj/docking_port/mobile{
+	name = "helixb elevator";
+	id = "helixb";
+	port_direction = 2;
+	dwidth = 2;
+	height = 4;
+	width = 4
+	},
+/obj/machinery/door/airlock/public/glass{
+	normalspeed = 0
+	},
+/turf/open/floor/pod/light,
+/area/shuttle/mining)
+
+(1,1,1) = {"
+a
+e
+e
+e
+a
+"}
+(2,1,1) = {"
+e
+E
+k
+E
+e
+"}
+(3,1,1) = {"
+X
+E
+q
+E
+Z
+"}
+(4,1,1) = {"
+e
+P
+P
+P
+e
+"}
+(5,1,1) = {"
+a
+e
+e
+e
+a
+"}
