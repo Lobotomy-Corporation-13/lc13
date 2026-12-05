@@ -25,7 +25,7 @@
 	if(length(owner.territory_stages))
 		stage_thresholds = owner.territory_stages.Copy()
 	growth_rate = owner.territory_growth_rate
-	frontier[origin] = 0
+	frontier[origin] = 1
 
 /datum/distortion_territory/Destroy()
 	Revert()
