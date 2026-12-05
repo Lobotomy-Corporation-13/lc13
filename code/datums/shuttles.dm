@@ -256,6 +256,14 @@
 	suffix = "elevator"
 	name = "district 4 elevator"
 
+/datum/map_template/shuttle/helixa/elevator
+	suffix = "elevator"
+	name = "helixa elevator"
+
+/datum/map_template/shuttle/helixb/elevator
+	suffix = "elevator"
+	name = "helixb elevator"
+
 /datum/map_template/shuttle/emergency/backup
 	suffix = "backup"
 	name = "Backup Shuttle"
