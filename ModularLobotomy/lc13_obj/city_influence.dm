@@ -1,21 +1,25 @@
 /obj/machinery/influence_console
 	name = "influence console"
 	desc = "A console used by major factions in order to keep track and \
-		benefit from subjugated minor factions. Use the factions ID card on \
-		the machine to make the faction into a tributary."
+		benefit from subjugated minor factions. A faction leader must \
+		be coersed into signing up as a tributary on this console."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "nanite_program_hub"
 	resistance_flags = INDESTRUCTIBLE
 	anchored = TRUE
 	density = TRUE
-	//Used to determine if the user owns the console
-	var/owner_faction = "the Thumb South"
 	var/last_income_time
 	var/income = 0
+	//Used to determine if the user owns the console
+	var/owner_faction = "the Thumb South"
+	//Delay between payments in minutes
+	var/income_delay = 10
 	//Amount of ahn given for each tributary
 	var/tribute_income = 200
-	//tribtaries is a term used for someone who pays tribute. These factions are allied and contribute to payout.
-	var/list/tribtaries = list()
+	//tributaries is a term used for someone who pays tribute. These factions are allied and contribute to payout.
+	var/list/tributaries = list()
+	//Last Major Choice Mob Tag List
+	var/list/major_choicers = list()
 
 //Stolen from nanite_program_hub.dm
 /obj/machinery/influence_console/update_overlays()
@@ -29,12 +33,6 @@
 	if(isliving(user))
 		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
 
-	if(last_income_time)
-		//Income is every 20 minutes
-		var/catchup_income = trunc(IncomeTime(last_income_time) / 20)
-		if(catchup_income)
-			AdjustMonies(catchup_income * tribute_income)
-			last_income_time = world.time
 	var/dat = UIProc(user)
 	var/datum/browser/popup = new(user, "Influence", "FactionInfluence", 500, 600)
 	popup.set_content(dat)
@@ -51,8 +49,20 @@
 	add_fingerprint(usr)
 
 	if(href_list["subjagate"])
-		if(usr)
-			Subjagate(usr)
+		var/job_name = href_list["subjagate"]
+		if(job_name)
+			say("Welcome to the family [job_name]")
+			Subjagate(job_name)
+			MadeChoiceTime(usr)
+			playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
+		updateUsrDialog()
+		return TRUE
+
+	if(href_list["break"])
+		var/job_name = href_list["break"]
+		if(job_name)
+			BreakAway(job_name)
+			MadeChoiceTime(usr)
 			playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
 		updateUsrDialog()
 		return TRUE
@@ -65,7 +75,6 @@
 				RefundMonies(formatted_credits)
 				updateUsrDialog()
 		return TRUE
-
 /*-------------\
 |User Interface|
 \-------------*/
@@ -73,20 +82,48 @@
 /obj/machinery/influence_console/proc/UIProc(mob/living/user)
 	if(!user)
 		return "ERROR_404:USER"
-	. = "|Welcome [user.job]| <br>"
+
+	if(last_income_time)
+		//Income is every income_delay
+		var/catchup_income = trunc(IncomeTime(last_income_time) / income_delay)
+		if(catchup_income > 0)
+			AdjustMonies(catchup_income * tribute_income)
+			last_income_time = world.time
+	else
+		last_income_time = world.time
+
+	. = "|[owner_faction] Influence Console|Welcome [user.job]| <br>"
 	var/datum/city_faction/cf = ReturnCityFaction(user.job)
+	if(!cf)
+		return "ERROR_404:FACTION"
+
+
+	//If part of owner faction show the REAL stuff.
 	if(cf.name == owner_faction)
 		. = "|Current ahn stored:"
-		GENERAL_BUTTON(src,"reclaimAhn",1,"[income]")
-		. += "|Minutes Until Next Tribute:[20 - IncomeTime(last_income_time)]|<br>\
-			Current tribtaries: <br>"
-		var/list/tributer_list = ReturnTribtaries()
+		GENERAL_BUTTON(REF(src),"reclaimAhn",1,"[income]")
+		. += "|Minutes Until Next Tribute:[income_delay - IncomeTime(last_income_time)]|<br>\
+			Current tributaries: <br>"
+		var/list/tributer_list = ReturnTributaries()
 		for(var/i in tributer_list)
-			. += "[i] <br>"
+			. += span_notice("[i] <br>")
 		. += "Tribute Income is [length(tributer_list) * tribute_income]"
 		return
 
-	GENERAL_BUTTON(src,"subjagate",user,"Become Subsidiary?")
+	var/major_choice_time_left = MadeChoiceCooldown(user)
+
+
+	if(cf.name in tributaries)
+		. += "Welcome to the family.<br>"
+
+	if(!major_choice_time_left)
+		if(cf.name in tributaries)
+			GENERAL_BUTTON(REF(src),"break","[user.job]","Break contract with [owner_faction]?")
+		else
+			GENERAL_BUTTON(REF(src),"subjagate","[user.job]","Sign contract with [owner_faction]?")
+		return
+
+	. += "<br>Minutes Until Contract Reconsideration:[major_choice_time_left * -1]"
 
 /*--------\
 |Technical|
@@ -95,20 +132,83 @@
 /obj/machinery/influence_console/proc/ReturnCityFaction(job_name)
 	var/list/active_factions = SScity_factions.ReturnActiveFactions()
 	for(var/datum/city_faction/cf in active_factions)
+		/*
+		* Leader is not listed as a member for some reason
+		* so i have to check this way.
+		*/
+		var/datum/job/job_leader_type = cf.leader_job
+		if(job_leader_type)
+			var/job_leader_name = initial(job_leader_type.title)
+			if(job_leader_name == job_name)
+				return cf
+
+		/*
+		* Okay just check normal members now
+		* Remove this if you only want
+		* faction leaders to control the
+		* console.
+		*/
 		var/list/units = cf.members
 		for(var/jobber in units)
 			var/datum/job/J = jobber
 			if(J.title == job_name)
 				return cf
 
-/obj/machinery/influence_console/proc/Subjagate(mob/living/L)
-	var/job = L.job
-	var/datum/city_faction/cf = ReturnCityFaction(job)
-	if(!(cf.name in tribtaries) && cf.name != owner_faction)
-		tribtaries += cf.name
+/*
+* I worry that due to my goal of not changing too much of
+* prexisting code i am making this the most spaggeti code
+* it can possibly be. -IP
+*/
+/obj/machinery/influence_console/proc/Subjagate(job_title)
+	if(!job_title)
+		return
+	var/datum/city_faction/cf = ReturnCityFaction(job_title)
+	if(!cf)
+		return job_title
+	if(!(cf.name in tributaries))
+		tributaries += cf.name
+		return cf
 
+//Removes the jobs faction from the tribute list
+/obj/machinery/influence_console/proc/BreakAway(job_title)
+	if(!job_title)
+		return
+	var/datum/city_faction/cf = ReturnCityFaction(job_title)
+	if(!cf)
+		return job_title
+	if((cf.name in tributaries))
+		tributaries -= cf.name
+		return cf
+
+//Return time until income in minutes
 /obj/machinery/influence_console/proc/IncomeTime(last_time = 0)
 	return trunc((world.time - last_time) / (1 MINUTES))
+
+//Adds mob_tag to the list with the time it had made a choice
+/obj/machinery/influence_console/proc/MadeChoiceTime(mob/living/L)
+	if(!L)
+		return
+	var/mob_tag = L.tag
+	if(!mob_tag)
+		return
+	if(!(mob_tag in major_choicers))
+		major_choicers += mob_tag
+	major_choicers[mob_tag] = world.time + (10 MINUTES)
+
+//Returns time left if the cooldown is not up for major choices
+/obj/machinery/influence_console/proc/MadeChoiceCooldown(mob/living/L)
+	if(!L)
+		return
+	var/mob_tag = L.tag
+	if(!mob_tag)
+		say("ERROR MOBTAG MISSING")
+		return
+	if(mob_tag in major_choicers)
+		var/time_limit = IncomeTime(major_choicers[mob_tag])
+		//If less than 10 minutes
+		if(time_limit < world)
+			return time_limit
+	return 0
 
 /obj/machinery/influence_console/proc/AdjustMonies(new_monies)
 	income += new_monies
@@ -122,7 +222,7 @@
 	AdjustMonies(-1 * refund_monies)
 
 //Checks the city_factions subsystem and then returns the factions that are not wiped out.
-/obj/machinery/influence_console/proc/ReturnTribtaries()
+/obj/machinery/influence_console/proc/ReturnTributaries()
 	var/list/active_factions = SScity_factions.ReturnActiveFactions()
 	var/list/actually_active_factions = list()
 	for(var/datum/city_faction/C in active_factions)
@@ -130,8 +230,8 @@
 		if(!living_members)
 			continue
 		var/faction_name = C.name
-		if(!(faction_name in tribtaries))
+		if(!(faction_name in tributaries))
 			continue
 		actually_active_factions += C.name
-	tribtaries = actually_active_factions & tribtaries
-	return tribtaries
+	tributaries = actually_active_factions.Copy()
+	return tributaries
