@@ -986,6 +986,13 @@
 "gq" = (
 /turf/open/floor/carpet/royalblue,
 /area/department_main/command)
+"gv" = (
+/obj/effect/turf_decal/siding/red{
+	dir = 4
+	},
+/turf/closed/indestructible/fakeglass,
+/turf/open/floor/plating,
+/area/department_main/control)
 "gz" = (
 /obj/machinery/door/airlock/highsecurity{
 	name = "Records Office"
@@ -1264,7 +1271,8 @@
 /area/department_main/information)
 "hX" = (
 /obj/machinery/door/poddoor/shutters/window/preopen{
-	id = "cellthree"
+	id = "cellthree";
+	resistance_flags = 115
 	},
 /obj/effect/turf_decal/tile/red{
 	dir = 4
@@ -1276,6 +1284,7 @@
 /obj/effect/turf_decal/tile/red{
 	dir = 1
 	},
+/obj/structure/sigsystem/activator,
 /turf/open/floor/plasteel/dark,
 /area/department_main/control)
 "ig" = (
@@ -1534,6 +1543,10 @@
 /area/department_main/training)
 "jC" = (
 /obj/machinery/camera/autoname,
+/obj/structure/sigsystem/connector{
+	dir = 4;
+	happens_once = 1
+	},
 /turf/open/floor/plasteel/dark,
 /area/department_main/control)
 "jE" = (
@@ -7093,6 +7106,12 @@
 /obj/item/storage/box/bodybags,
 /turf/open/floor/plasteel/dark,
 /area/department_main/safety)
+"PA" = (
+/obj/structure/sigsystem/connector{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/department_main/control)
 "PB" = (
 /obj/structure/sigsystem/pressure_plate{
 	dir = 4;
@@ -7257,8 +7276,10 @@
 	dir = 1
 	},
 /obj/machinery/door/poddoor/shutters/window/preopen{
-	id = "celltwo"
+	id = "celltwo";
+	resistance_flags = 115
 	},
+/obj/structure/sigsystem/activator,
 /turf/open/floor/plasteel/dark,
 /area/department_main/control)
 "PX" = (
@@ -7939,6 +7960,13 @@
 	},
 /turf/open/floor/wood,
 /area/department_main/command)
+"Ue" = (
+/obj/structure/sigsystem/pressure_plate{
+	mobs_only = 1;
+	dir = 4
+	},
+/turf/open/floor/plasteel/dark,
+/area/department_main/control)
 "Uf" = (
 /obj/machinery/door/airlock/highsecurity{
 	name = "Central Command Department"
@@ -14196,11 +14224,11 @@ aF
 tf
 Aj
 HX
-Yl
-Yl
+Ue
+Ue
 NB
-Yl
-Yl
+Ue
+Ue
 NB
 qv
 qv
@@ -14324,10 +14352,10 @@ Mz
 ub
 HX
 jC
-Yl
+PA
 NB
 jC
-Yl
+PA
 NB
 Xi
 Xi
@@ -14451,10 +14479,10 @@ lJ
 FO
 HX
 PU
-WJ
+gv
 NB
 hX
-WJ
+gv
 NB
 NN
 NN
