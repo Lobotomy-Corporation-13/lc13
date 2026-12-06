@@ -6,8 +6,9 @@
 /obj/machinery/computer/shuttle/mining{
 	name = "elevator console";
 	shuttleId = "helixa";
-	possible_destinations = "training;welfare";
-	dir = 4
+	possible_destinations = "helixa_training;helixa_welfare";
+	dir = 4;
+	resistance_flags = 115
 	},
 /obj/machinery/light{
 	dir = 8
@@ -16,7 +17,7 @@
 /area/shuttle/mining)
 "j" = (
 /obj/docking_port/mobile{
-	name = "Elevator A";
+	name = "helixa elevator";
 	id = "helixa";
 	port_direction = 2;
 	dwidth = 2;

@@ -10,7 +10,8 @@
 	name = "elevator console";
 	shuttleId = "helixb";
 	possible_destinations = "helixb_information;helixb_disciplinary";
-	dir = 4
+	dir = 4;
+	resistance_flags = 115
 	},
 /obj/machinery/light{
 	dir = 8

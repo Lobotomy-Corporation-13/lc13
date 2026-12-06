@@ -210,6 +210,14 @@
 	port_id = "district4"
 	can_be_bought = FALSE
 
+/datum/map_template/shuttle/helixa
+	port_id = "helixa"
+	can_be_bought = FALSE
+
+/datum/map_template/shuttle/helixb
+	port_id = "helixb"
+	can_be_bought = FALSE
+
 // Shuttles start here:
 
 /datum/map_template/shuttle/manager/elevator

@@ -308,6 +308,9 @@
 /obj/item/toy/crayon/spraycan,
 /obj/item/storage/crayons,
 /obj/structure/rack,
+/obj/structure/sign/ordealmonitor{
+	pixel_y = 32
+	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
 	},
@@ -408,11 +411,11 @@
 /area/department_main/command)
 "cL" = (
 /obj/docking_port/stationary{
-	dwidth = 3;
+	dwidth = 2;
 	height = 5;
-	id = "elevator_A2";
-	name = "welfare";
-	roundstart_template = /datum/map_template/shuttle/helix_a/elevator;
+	id = "helixa_welfare";
+	name = "East - Welfare";
+	roundstart_template = /datum/map_template/shuttle/helixa/elevator;
 	width = 5
 	},
 /turf/open/floor/plasteel/elevatorshaft,
@@ -2634,6 +2637,9 @@
 /obj/machinery/disposal/bin,
 /obj/effect/turf_decal/bot,
 /obj/structure/disposalpipe/trunk,
+/obj/structure/sign/ordealmonitor{
+	pixel_x = -32
+	},
 /turf/open/floor/mineral/plastitanium{
 	icon_state = "plasma"
 	},
@@ -2642,6 +2648,15 @@
 /obj/structure/flora/ausbushes/fernybush,
 /turf/open/floor/grass,
 /area/space)
+"ob" = (
+/obj/effect/turf_decal/siding/wideplating/dark{
+	dir = 4
+	},
+/obj/structure/sign/ordealmonitor{
+	pixel_x = -32
+	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/department_main/discipline)
 "oc" = (
 /obj/effect/turf_decal/tile/blue{
 	color = "#5269e9"
@@ -3788,11 +3803,10 @@
 /area/facility_hallway/east)
 "tP" = (
 /obj/docking_port/stationary{
-	dwidth = 3;
+	dwidth = 2;
 	height = 5;
-	id = "elevator_A1";
-	name = "training";
-	roundstart_template = /datum/map_template/shuttle/helix_a/elevator;
+	id = "helixa_training";
+	name = "West - Training";
 	width = 5
 	},
 /turf/open/floor/plasteel/elevatorshaft,
@@ -4089,6 +4103,16 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/department_main/discipline)
+"vF" = (
+/obj/effect/turf_decal/siding/red{
+	color = "#440000";
+	dir = 1
+	},
+/obj/structure/sign/ordealmonitor{
+	pixel_x = 32
+	},
+/turf/open/floor/carpet/red,
+/area/department_main/control)
 "vI" = (
 /turf/open/floor/plasteel/elevatorshaft,
 /area/facility_hallway/discipline)
@@ -4367,7 +4391,8 @@
 	name = "elevator console";
 	shuttleId = "helixb";
 	possible_destinations = "helixb_information";
-	dir = 8
+	dir = 8;
+	resistance_flags = 115
 	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
@@ -4575,6 +4600,9 @@
 /obj/machinery/camera/autoname{
 	dir = 4
 	},
+/obj/structure/sign/ordealmonitor{
+	pixel_x = -32
+	},
 /turf/open/floor/carpet/orange,
 /area/department_main/training)
 "yj" = (
@@ -4696,6 +4724,13 @@
 /obj/machinery/camera/autoname{
 	dir = 8
 	},
+/obj/machinery/computer/shuttle/mining{
+	name = "elevator console";
+	shuttleId = "helixa";
+	possible_destinations = "helixa_training";
+	dir = 8;
+	resistance_flags = 115
+	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
 	},
@@ -4740,6 +4775,9 @@
 /obj/machinery/camera/autoname{
 	dir = 8
 	},
+/obj/structure/sign/ordealmonitor{
+	pixel_x = 32
+	},
 /turf/open/floor/plasteel/dark,
 /area/department_main/welfare)
 "yO" = (
@@ -4774,7 +4812,7 @@
 /area/space)
 "yT" = (
 /obj/docking_port/stationary{
-	dwidth = 3;
+	dwidth = 2;
 	height = 5;
 	id = "helixb_disciplinary";
 	name = "East - Disciplinary";
@@ -5371,6 +5409,9 @@
 	},
 /obj/machinery/light{
 	dir = 8
+	},
+/obj/structure/sign/ordealmonitor{
+	pixel_x = -32
 	},
 /turf/open/floor/carpet/red,
 /area/department_main/control)
@@ -6497,6 +6538,7 @@
 	dir = 8
 	},
 /obj/machinery/camera/autoname,
+/obj/machinery/vending/dinnerware,
 /turf/open/floor/plasteel/white,
 /area/department_main/training)
 "Hx" = (
@@ -6700,6 +6742,13 @@
 /obj/effect/turf_decal/tile/brown,
 /obj/machinery/camera/autoname{
 	dir = 4
+	},
+/obj/machinery/computer/shuttle/mining{
+	name = "elevator console";
+	shuttleId = "helixa";
+	possible_destinations = "helixa_welfare";
+	dir = 4;
+	resistance_flags = 115
 	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
@@ -7481,7 +7530,8 @@
 	name = "elevator console";
 	shuttleId = "helixb";
 	possible_destinations = "helixb_disciplinary";
-	dir = 4
+	dir = 4;
+	resistance_flags = 115
 	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
@@ -7738,7 +7788,7 @@
 /area/facility_hallway/discipline)
 "Ok" = (
 /obj/docking_port/stationary{
-	dwidth = 3;
+	dwidth = 2;
 	height = 5;
 	id = "helixb_information";
 	name = "West - Information";
@@ -19401,7 +19451,7 @@ tI
 vZ
 vZ
 Hm
-tk
+vF
 vY
 dU
 dU
@@ -22033,7 +22083,7 @@ iw
 mZ
 sY
 oQ
-cW
+ob
 wG
 cW
 qR
