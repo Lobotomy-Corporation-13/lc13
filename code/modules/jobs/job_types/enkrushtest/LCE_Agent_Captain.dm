@@ -18,7 +18,7 @@
 
 	job_abbreviation = "CPT"
 
-/datum/job/agent/captain/after_spawn(mob/living/carbon/human/outfit_owner, mob/M, latejoin = FALSE)
+/datum/job/agent/enkrush_captain/after_spawn(mob/living/carbon/human/outfit_owner, mob/M, latejoin = FALSE)
 	..()
 	var/datum/action/G = new /datum/action/cooldown/warbanner/captain
 	G.Grant(outfit_owner)
