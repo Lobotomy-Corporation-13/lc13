@@ -96,6 +96,7 @@
 	max_amount = 20
 	w_class = WEIGHT_CLASS_TINY
 	full_w_class = WEIGHT_CLASS_TINY
+	merge_type = /obj/item/stack/gwyliwr_scrap
 	// Weakref is useful here, since it doesn't cause runtime errors it's target is deleted.
 	// Instead it just returns a false.
 	var/datum/weakref/owner_ref
