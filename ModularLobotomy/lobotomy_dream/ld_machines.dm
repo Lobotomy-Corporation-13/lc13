@@ -108,9 +108,8 @@ GLOBAL_VAR(lobotomy_repairs)
 	. += span_notice("A Console repair kit could be used to fix this!")
 
 /obj/broken_safety/Initialize()
-	..()
-	GLOB.lobotomy_damages += 1
-	return INITIALIZE_HINT_NORMAL
+	. = ..()
+	GLOB.lobotomy_damages++
 
 /obj/broken_safety/attackby(obj/item/O, mob/user, params)
 	if(istype(O, /obj/item/consolerepairkit))
