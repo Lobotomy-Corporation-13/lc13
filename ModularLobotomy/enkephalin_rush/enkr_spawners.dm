@@ -1,16 +1,16 @@
 //Mainly supplies for latejoiners
-/obj/effect/landmark/enkritemspawn
+/obj/effect/landmark/lditemspawn
 	name = "site burial requisitions"
 	desc = "It spawns an item. Notify a coder. Thanks!"
 	icon = 'icons/effects/landmarks_static.dmi'
 	icon_state = "x4"
 	var/list/possible_items = list(
-	/obj/item/ksyringe,
-	/obj/item/reagent_containers/hypospray/medipen/salacid,
-	/obj/item/reagent_containers/hypospray/medipen/mental,
+		/obj/item/ksyringe,
+		/obj/item/reagent_containers/hypospray/medipen/salacid,
+		/obj/item/reagent_containers/hypospray/medipen/mental,
 	)
 
-/obj/effect/landmark/enkritemspawn/Initialize()
+/obj/effect/landmark/lditemspawn/Initialize()
 	..()
 	var/spawning = pick(possible_items)
 	new spawning(get_turf(src))
@@ -18,7 +18,7 @@
 	addtimer(CALLBACK(src, PROC_REF(spawnagain)), timeradd)
 	return INITIALIZE_HINT_NORMAL
 
-/obj/effect/landmark/enkritemspawn/proc/spawnagain()
+/obj/effect/landmark/lditemspawn/proc/spawnagain()
 	var/timeradd = rand(1200, 1800)
 	addtimer(CALLBACK(src, PROC_REF(spawnagain)), timeradd)
 
