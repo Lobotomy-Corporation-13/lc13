@@ -31,8 +31,10 @@
 //map-based enemy faction selection
 /obj/effect/spawner/map_enemy
 	var/level = 1//risk level
-	var/obj/effect/spawner/mobspawner/chosen_spawner//the spawner this copies vars from
-	var/global/map_enemy//enemy type determined when initialized the first time in a given round
+	/// The spawner this copies vars from
+	var/obj/effect/spawner/mobspawner/chosen_spawner
+	/// Enemy type determined when initialized the first time in a given round
+	var/static/map_enemy
 	var/list/ordeal_types = list()//the types of ordeals the enemy type can spawn
 	var/list/spawner_types = list(//TODO: this needs to be determined by specific maps. Default is currently for District 4
 			/datum/enemy/gold,
