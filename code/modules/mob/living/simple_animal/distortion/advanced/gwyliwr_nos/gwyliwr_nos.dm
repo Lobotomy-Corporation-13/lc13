@@ -5,15 +5,15 @@
  * Where it contains 4 core parts:
 
  * 1. Growing Presence: They should not start out too inconvenient, make them a little bit passive
- so the players can start learning what they are dealing with, before they start getting inconvenienced
- or threatend by it.
+	so the players can start learning what they are dealing with, before they start getting inconvenienced
+	or threatend by it.
 
  * 2. A Taboo: Some sort of rule that that prevents the players from just bombrushing the distortion and
- killing it right away. However, by dealing with it's puzzle you can weaken this Taboo, making it realistic
- to just kill it. And speaking of which...
+	killing it right away. However, by dealing with it's puzzle you can weaken this Taboo, making it realistic
+	to just kill it. And speaking of which...
 
  * 3. Investigation: The core part of the advanced distortion that players can interact with.
- Here are some things to keep in mind when designing this part, or at least the core rules I follow:
+	Here are some things to keep in mind when designing this part, or at least the core rules I follow:
 	a. A single clue should not give out the full solution, but instead you need to combine all of the clues to get the full solution.
 	That way, the players can feel like detectives who are sorting out the clues, and coming to some sort of conclusion.
 	b. Account for the fact that players will eventually learn how the distortion works, and will bolt directly for clues in future rounds.
@@ -23,8 +23,8 @@
 	that this is what you are supposed to be looking for and start feeling smart for realizing how the system works.
 
 * 4 Exposure and Catharsis: Once the players have solved the puzzle, it should weaken the distortion's Taboo, and make them act more or less
- like a normal foe that can be easily killed. However, this should also open up an opening for the players to complete a second puzzle,
- or just continue the first puzzle in order to allow them to undistort it.
+	like a normal foe that can be easily killed. However, this should also open up an opening for the players to complete a second puzzle,
+	or just continue the first puzzle in order to allow them to undistort it.
 
 	- Endermage
  */
