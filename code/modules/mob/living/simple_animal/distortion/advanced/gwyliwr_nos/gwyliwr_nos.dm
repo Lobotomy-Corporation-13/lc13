@@ -147,6 +147,8 @@
 	if(cold_wait && world.time >= next_cold)
 		next_cold = world.time + cold_wait
 		ColdTick()
+	// We update the turfs that are covered in snow, so as the boilers are move around
+	// the areas affected by the snow are updated as soon as possible.
 	if(snowfall_states[territory.stage + 1])
 		for(var/obj/effect/gwyliwr_snowfall/F in owned)
 			ShowSnowfall(F)
@@ -406,8 +408,8 @@
 	var/rise_time = smoke_rise_time + smoke_rise_per_stage * territory.stage
 	smoke_timer = addtimer(CALLBACK(src, PROC_REF(SmokeDown), B), rise_time, TIMER_STOPPABLE)
 
-// We stop the particles on the boilder, add a armor reduction on the distortion, add the smoke particles to the distortion
-// destroy the boilder to start limiting the resources they have and then make it land for a long time. (crash_time)
+// We stop the particles on the boiler, add a armor reduction on the distortion, add the smoke particles to the distortion
+// destroy the boiler to start limiting the resources they have and then make it land for a long time. (crash_time)
 /mob/living/simple_animal/hostile/distortion/advanced/gwyliwr_nos/proc/SmokeDown(obj/structure/gwyliwr_boiler/B)
 	smoke_timer = null
 	var/turf/T = get_turf(B)
