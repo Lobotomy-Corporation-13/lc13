@@ -146,16 +146,16 @@
 	var/list/my_unlocked = unlocked[user.ckey]
 	// Creates an archive list out of the files list
 	var/list/archive = list()
+	// We go though every distortion file within json file, and gather voting data from them.
 	for(var/file_key in files)
 		var/list/distortion_file = files[file_key]
 		var/list/records = distortion_file["records"]
-		var/list/votes = distortion_file["votes"]
 		var/list/counts = CountVotes(distortion_file)
 		var/list/approvals = counts["approvals"]
 		var/list/disapprovals = counts["disapprovals"]
-		var/list/my_vote = votes?[user.ckey]
 		var/list/top = TopRecord(distortion_file)
 		var/list/shown_records = list()
+		// Goes though the records within a distortion file
 		for(var/i in 1 to length(records))
 			var/list/record = records[i]
 			//If the record is closed, hide it unless you are an admin.
@@ -165,12 +165,19 @@
 			if(!sees_all && !(record["entry"] in my_unlocked))
 				shown_records += list(list("entry" = record["entry"], "number" = i, "locked" = TRUE, "top" = record == top, "closed" = record["closed"]))
 				continue
+			// We create a shown list, which is a copy of the record. However it is adjusted if needed without changing the base json record.
+			// Such as making it so it's owner is able to close it and not vote on it.
 			var/list/shown = record.Copy()
 			shown["number"] = i
 			shown["can_close"] = !record["closed"] && CanClose(user, record)
 			shown["approvals"] = approvals["[record["entry"]]"] || 0
 			shown["disapprovals"] = disapprovals["[record["entry"]]"] || 0
-			shown["my_vote"] = my_vote && my_vote["entry"] == record["entry"] ? my_vote["value"] : 0
+			var/list/record_votes = record["votes"]
+			shown["my_vote"] = 0
+			if(record_votes && record_votes[user.ckey])
+				shown["my_vote"] = record_votes[user.ckey]
+			// The voters' ckeys stay on the server
+			shown -= "votes"
 			shown["can_vote"] = !record["closed"] && record["ckey"] != user.ckey
 			shown["top"] = record == top
 			if(!is_admin)
@@ -178,6 +185,7 @@
 			shown_records += list(shown)
 		if(!length(shown_records))
 			continue
+		// Once we are done checking all of the records, and if a file has records (safety check)
 		archive += list(list("number" = distortion_file["number"], "name" = top?["name"], "records" = shown_records))
 	data["archive"] = archive
 	var/list/viewed_file
@@ -208,22 +216,21 @@
 		photo_cache[photo_id] = loaded ? icon2base64(loaded.picture_image) : null
 	return photo_cache[photo_id]
 
-// Basically, every distortion file has a list of votes, that could look like this:
-// votes = list(
-// "ckey_1" = list("entry" = 3, "value" = 1),
-// "ckey_2" = list("entry" = 2, "value" = -1),
-// "ckey_3" = list("entry" = 3, "value" = 1),
-// "ckey_4" = list("entry" = 5, "value" = -1))
+// Basically, every record has its own list of votes, one per player, that could look like this:
+// record["votes"] = list(
+// "ckey_1" = 1,
+// "ckey_2" = -1,
+// "ckey_3" = 1)
 /obj/machinery/computer/distortion_registry/proc/CountVotes(list/distortion_file)
-	var/list/votes = distortion_file["votes"]
 	var/list/approvals = list()
 	var/list/disapprovals = list()
-	for(var/voter in votes)
-		var/list/vote = votes[voter]
-		if(vote["value"] > 0)
-			approvals["[vote["entry"]]"]++
-		else
-			disapprovals["[vote["entry"]]"]++
+	for(var/list/record in distortion_file["records"])
+		var/list/record_votes = record["votes"]
+		for(var/voter in record_votes)
+			if(record_votes[voter] > 0)
+				approvals["[record["entry"]]"]++
+			else
+				disapprovals["[record["entry"]]"]++
 	return list("approvals" = approvals, "disapprovals" = disapprovals)
 
 // This reports the highest rated Record within a distortion file
@@ -359,13 +366,6 @@
 			return
 		var/list/removing_records = removing_file["records"]
 		removing_records -= list(removing)
-		// Drop every vote that pointed at the removed record
-		var/list/removing_votes = removing_file["votes"]
-		if(removing_votes)
-			for(var/voter in removing_votes.Copy())
-				var/list/vote = removing_votes[voter]
-				if(vote["entry"] == entry)
-					removing_votes -= voter
 		log_admin("[key_name(usr)] permanently removed distortion registry record [entry].")
 		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 40, TRUE)
 		SaveArchive()
@@ -386,62 +386,62 @@
 		// Also entry is the record's entry number, and value is this player's vote: 1 to approve, -1 to disapprove.
 		var/entry = text2num(params["entry"])
 		var/value = text2num(params["value"])
-		var/list/voting_file = FindFile(entry)
 		var/list/voted_record = FindRecord(entry)
-		if(!voting_file || (value != 1 && value != -1) || voted_record["closed"] || voted_record["ckey"] == usr.ckey)
+		if(!voted_record || (value != 1 && value != -1) || voted_record["closed"] || voted_record["ckey"] == usr.ckey)
 			return
 		// Only unlocked records can be voted on
 		var/list/my_unlocked = unlocked[usr.ckey]
 		var/admin_sees_all = (usr.ckey in see_all) && check_rights_for(usr.client, R_ADMIN)
 		if(!(entry in my_unlocked) && !admin_sees_all)
 			return
-		var/list/votes = voting_file["votes"]
-		if(!votes)
-			votes = list()
-			voting_file["votes"] = votes
-		var/list/current_vote = votes[usr.ckey]
-		if(current_vote && current_vote["entry"] == entry && current_vote["value"] == value)
-			votes -= usr.ckey
+		var/list/record_votes = voted_record["votes"]
+		if(!record_votes)
+			record_votes = list()
+			voted_record["votes"] = record_votes
+		// Pressing the same vote again takes it back
+		if(record_votes[usr.ckey] == value)
+			record_votes -= usr.ckey
 		else
-			votes[usr.ckey] = list("entry" = entry, "value" = value)
+			record_votes[usr.ckey] = value
 		playsound(src, 'sound/machines/terminal_button05.ogg', 30, TRUE)
 		SaveArchive()
 		update_static_data_for_all_viewers()
 		return TRUE
-	if(action != "commit" || !current_picture || !chosen_distortion)
-		return
-	// record is going to become an associative list, where every value has a key
-	// example: list("name" = "Lantern", "risk" = "WAW", ...)
-	var/list/record = list()
+	if(action == "commit")
+		if(!current_picture || !chosen_distortion)
+			return
+		// record is going to become an associative list, where every value has a key
+		// example: list("name" = "Lantern", "risk" = "WAW", ...)
+		var/list/record = list()
 
-	for(var/key in list("name", "risk", "scale", "sin", "district", "visual", "behavior", "taboo", "handling"))
-		// This gets the text written within the params, and records it as a text var.
-		// There is a limit for how long it can be, in order to prevent players from messing up the UI.
-		var/text = trim(params[key], (key == "name" ? name_length : text_length) + 1)
-		if(!text)
-			playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
-			to_chat(usr, span_warning("The record is incomplete. Fill in every field."))
+		for(var/key in list("name", "risk", "scale", "sin", "district", "visual", "behavior", "taboo", "handling"))
+			// This gets the text written within the params, and records it as a text var.
+			// There is a limit for how long it can be, in order to prevent players from messing up the UI.
+			var/text = trim(params[key], (key == "name" ? name_length : text_length) + 1)
+			if(!text)
+				playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
+				to_chat(usr, span_warning("The record is incomplete. Fill in every field."))
+				return TRUE
+			// This checks for prohibited words, since this is going to be persistent across rounds, I am adding this extra check
+			// Used in code\modules\mob\living\living_say.dm, line 104
+			if(CHAT_FILTER_CHECK(text))
+				playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
+				to_chat(usr, span_warning("The record contains a word prohibited in IC chat."))
+				return TRUE
+			record[key] = text
+		if(!(record["risk"] in list("ZAYIN", "TETH", "HE", "WAW", "ALEPH")))
 			return TRUE
-		// This checks for prohibited words, since this is going to be persistent across rounds, I am adding this extra check
-		// Used in code\modules\mob\living\living_say.dm, line 104
-		if(CHAT_FILTER_CHECK(text))
-			playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
-			to_chat(usr, span_warning("The record contains a word prohibited in IC chat."))
+		if(!(record["sin"] in list("IR", "LU", "PI", "GU", "TR", "SU", "IN")))
 			return TRUE
-		record[key] = text
-	if(!(record["risk"] in list("ZAYIN", "TETH", "HE", "WAW", "ALEPH")))
+		// ISINRANGE is a macro that just checks if a number is between 2 numbers.
+		if(!ISINRANGE(text2num(record["scale"]), 1, max_scale) || !ISINRANGE(text2num(record["district"]), 1, max_district))
+			return TRUE
+		if(!ChargeAhn(usr, upload_cost))
+			return TRUE
+		var/record_number = FileRecord(record, usr)
+		playsound(src, 'sound/machines/terminal_success.ogg', 50, TRUE)
+		to_chat(usr, span_notice("Filed as record [record_number]. [upload_cost] ahn charged."))
 		return TRUE
-	if(!(record["sin"] in list("IR", "LU", "PI", "GU", "TR", "SU", "IN")))
-		return TRUE
-	// ISINRANGE is a macro that just checks if a number is between 2 numbers.
-	if(!ISINRANGE(text2num(record["scale"]), 1, max_scale) || !ISINRANGE(text2num(record["district"]), 1, max_district))
-		return TRUE
-	if(!ChargeAhn(usr, upload_cost))
-		return TRUE
-	var/record_number = FileRecord(record, usr)
-	playsound(src, 'sound/machines/terminal_success.ogg', 50, TRUE)
-	to_chat(usr, span_notice("Filed as record [record_number]. [upload_cost] ahn charged."))
-	return TRUE
 
 /obj/machinery/computer/distortion_registry/proc/FileRecord(list/record, mob/user)
 	// Records the mob path of the chosen distortion, like .../distortion/another_day_work as the file key
