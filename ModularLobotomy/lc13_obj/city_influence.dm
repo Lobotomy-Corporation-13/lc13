@@ -67,7 +67,8 @@
 		if(faction_name)
 			var/amt_to_forgive = input(usr, "FORGIVE AMOUNT", "FORGIVE DEBT") as null|num
 			if(amt_to_forgive)
-				var/formatted_credits = clamp(amt_to_forgive, 0, debtors[faction_name])
+				var/debt_amt = ReturnDebt(faction_name)
+				var/formatted_credits = clamp(amt_to_forgive, 0, debt_amt)
 				if(formatted_credits > 0)
 					AdjustDebt(faction_name, -1 * formatted_credits)
 		updateUsrDialog()
@@ -75,7 +76,7 @@
 
 	if(href_list["spout"])
 		var/faction_name = href_list["spout"]
-		var/debtors_debt = debtors[faction_name]
+		var/debtors_debt = ReturnDebt(faction_name)
 		if(faction_name)
 			//This is mainly for audiable justification
 			say("Dear [faction_name], you currently owe [owner_faction] [debtors_debt] Ahn")
@@ -93,7 +94,7 @@
 		var/job_name = href_list["subjagate"]
 		if(job_name)
 			say("Welcome to the family [job_name]")
-			Subjagate(job_name)
+			AlterLoyalty(job_name, owner_faction)
 			MadeChoiceTime(usr)
 			playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
 		updateUsrDialog()
@@ -102,7 +103,7 @@
 	if(href_list["break"])
 		var/job_name = href_list["break"]
 		if(job_name)
-			BreakAway(job_name)
+			AlterLoyalty(job_name)
 			MadeChoiceTime(usr)
 			playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
 		updateUsrDialog()
@@ -152,16 +153,9 @@
 		. += CITY_INFLU_BUTTON("reclaimAhn",1,"[income]")
 		. += "|Minutes Until Next Tribute:[income_delay - IncomeTime(last_income_time)]|<br>\
 			Current tributaries: <br>"
+		for(var/i in tributaries)
+			. += FormatListUI(i)
 		var/list/tributer_list = ReturnTributaries()
-		for(var/i in tributer_list)
-			var/debt = debtors[i]
-			if(!isnum(debt))
-				continue
-			. += span_notice("[i]|[debt]")
-			. += CITY_INFLU_BUTTON("forgive",i,"Forgive Debt")
-			. += "|"
-			. += CITY_INFLU_BUTTON("spout",i,"Play Audio of Debt")
-			. += "|<br>"
 		. += "Tribute Income is [length(tributer_list) * tribute_income]"
 		return
 
@@ -183,6 +177,22 @@
 /obj/machinery/influence_console/proc/RegistrationUI(mob/living/user, datum/city_faction/cf)
 	. += CITY_INFLU_BUTTON("register","[cf.name]","Register Console under [cf.name]?")
 
+/obj/machinery/influence_console/proc/FormatListUI(faction_name)
+	var/datum/city_faction_profile/profile = tributaries[faction_name]
+	var/loyal_to_owner = profile.loyalty == owner_faction ? TRUE : FALSE
+	var/debt_text = ""
+	if(loyal_to_owner)
+		debt_text = profile.ReturnDebt()
+	else
+		debt_text = "Loyal to [profile.loyalty]"
+
+	. += span_notice("[faction_name]|[debt_text]")
+	if(loyal_to_owner)
+		. += CITY_INFLU_BUTTON("forgive",faction_name,"Forgive Debt")
+		. += "|"
+		. += CITY_INFLU_BUTTON("spout",faction_name,"Play Audio of Debt")
+		. += "|<br>"
+
 /*--------------\
 |Faction Related|
 \--------------*/
@@ -197,6 +207,9 @@
 
 //TELL ME WHAT FACTION THIS ONE BELONGS TO
 /obj/machinery/influence_console/proc/ReturnCityFaction(job_name, only_find_leader = FALSE)
+	if(only_find_leader && job_name in GLOB.command_positions)
+		return
+
 	var/list/active_factions = SScity_factions.ReturnActiveFactions()
 	for(var/datum/city_faction/cf in active_factions)
 		/*
@@ -225,11 +238,9 @@
 				return cf
 
 /*
-* I worry that due to my goal of not changing too much of
-* prexisting code i am making this the most spaggeti code
-* it can possibly be. -IP
+* Code for adding and removing loyalties -IP
 */
-/obj/machinery/influence_console/proc/Subjagate(job_title)
+/obj/machinery/influence_console/proc/AlterLoyalty(job_title, loyal_target)
 	if(!job_title)
 		return
 	var/datum/city_faction/cf = ReturnCityFaction(job_title)
@@ -239,21 +250,18 @@
 		tributaries += cf.name
 		tributaries[cf.name] = world.time
 		return cf
-
-//Removes the jobs faction from the tribute list
-/obj/machinery/influence_console/proc/BreakAway(job_title)
-	if(!job_title)
-		return
-	var/datum/city_faction/cf = ReturnCityFaction(job_title)
-	if(!cf)
-		return job_title
-	if((cf.name in tributaries))
-		tributaries -= cf.name
-		return cf
+	var/datum/city_faction_profile/profile = tributaries[cf.name]
+	profile.Pledge(loyal_target)
 
 //Remember to put code in here to detect if a faction got wiped out.
 /obj/machinery/influence_console/proc/ReturnTributaries()
-	return tributaries
+	var/list/loyal_tributaries = list()
+	for(var/i in tributaries)
+		var/datum/city_faction_profile/profile = tributaries[i]
+		if(profile.loyalty == owner_faction)
+			loyal_tributaries += i
+			loyal_tributaries[i] = profile
+	return loyal_tributaries
 
 /*
 * Returns the amount of tribute from tributaries
@@ -264,15 +272,9 @@
 	var/list/tribute_factions = ReturnTributaries()
 	//Income is every income_delay
 	for(var/faction in tribute_factions)
-		var/last_tribute_time = tribute_factions[faction]
-		//You signing up at all means you have to pay.
-		var/catchup_income = min(1, trunc(IncomeTime(last_tribute_time) / income_delay))
-		if(catchup_income > 0)
-			tribute_amt += catchup_income
-			tribute_factions[faction] = world.time
-			AdjustDebt(catchup_income)
-			last_income_time = world.time
-			say("[catchup_income]")
+		var/datum/city_faction_profile/cf = tribute_factions[faction]
+		cf.AccumulateDebt(income_delay, tribute_income)
+
 	return tribute_amt
 
 /*--------\
@@ -308,9 +310,14 @@
 			return time_limit
 	return 0
 
+/obj/machinery/influence_console/proc/ReturnDebt(faction)
+	var/datum/city_faction_profile/cf = tributaries[faction]
+	return cf.ReturnDebt()
+
 /obj/machinery/influence_console/proc/AdjustDebt(faction, new_monies)
-	debtors[faction] += new_monies
-	return debtors[faction]
+	var/datum/city_faction_profile/cf = tributaries[faction]
+	cf.AdjustDebt(new_monies)
+	return cf
 
 /obj/machinery/influence_console/proc/AdjustMonies(new_monies)
 	income += new_monies
@@ -331,14 +338,35 @@
 	var/name
 	//Who this faction is pledged to.
 	var/loyalty
+	//How much debt this faction owes
+	var/debt = 0
+	//Last Tribute Given
+	var/last_tribute
 
-/datum/city_faction_profile/New(faction_name)
+/datum/city_faction_profile/New(faction_name, new_loyalty)
+	if(!name)
+		qdel(src)
+		return
 	name = faction_name
+	loyalty = new_loyalty
+	last_tribute = world.time
 
 /datum/city_faction_profile/proc/Pledge(faction_name)
 	if(!faction_name)
 		loyalty = null
 		return
 	loyalty = faction_name
+
+/datum/city_faction_profile/proc/ReturnDebt()
+	return debt
+
+/datum/city_faction_profile/proc/AccumulateDebt(payment_delay = 10, debt_amt = 1)
+	var/rawtime = trunc((world.time - last_tribute) / (payment_delay MINUTES))
+	AdjustDebt(rawtime * debt_amt, TRUE)
+
+/datum/city_faction_profile/proc/AdjustDebt(debt_amt, is_tribute)
+	debt += debt_amt
+	if(is_tribute)
+		last_tribute = world.time
 
 #undef CITY_INFLU_BUTTON
