@@ -4656,6 +4656,7 @@
 #include "ModularLobotomy\hiding\abnormality.dm"
 #include "ModularLobotomy\hiding\closet.dm"
 #include "ModularLobotomy\hiding\turf.dm"
+#include "ModularLobotomy\lc13_obj\city_influence.dm"
 #include "ModularLobotomy\lc13_obj\regenerator.dm"
 #include "ModularLobotomy\lc13_obj\_adventure_console\adventure_layout.dm"
 #include "ModularLobotomy\lc13_obj\_adventure_console\console.dm"
