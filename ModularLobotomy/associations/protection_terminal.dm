@@ -124,7 +124,8 @@
 
 		if("fine")
 			if(fine_amount <=0)
-				say("Contract Complete.")
+				new /obj/item/stack/spacecash/c500 (get_turf(src))
+				say("Contract Complete. Payout issued.")
 
 	target_type = null
 	target_player = null
