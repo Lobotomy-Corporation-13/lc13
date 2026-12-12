@@ -11,7 +11,7 @@
 	var/livingplayers = 0
 	var/isstarted = FALSE
 
-	var/target_player
+	var/mob/living/target_player
 	var/target_type
 	var/list/protection_types = list("revive", "protect", "fine")
 	var/fine_max = 500
