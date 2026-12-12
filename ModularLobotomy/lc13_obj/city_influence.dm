@@ -59,7 +59,7 @@
 	. = ..()
 	if(.)
 		return .
-	if(!ishuman(usr))
+	if(!isliving(usr))
 		return
 	usr.set_machine(src)
 	add_fingerprint(usr)
@@ -114,19 +114,11 @@
 		return TRUE
 
 	if(href_list["print"])
-		new /obj/item/influence_scanner(get_turf(src))
+		say("PRINTING")
+		new /obj/item/influence_scanner(get_turf(usr))
 		fabricator_cooldown = world.time + (10 SECONDS)
-		playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
+		playsound(get_turf(usr), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
 		updateUsrDialog()
-		return TRUE
-
-	if(href_list["reclaimAhn"])
-		var/credits = input(usr, "WITHDRAWL AMOUNT", "WITHDRAW AHN") as null|num
-		if(credits)
-			var/formatted_credits = clamp(credits, 0, income)
-			if(formatted_credits > 0)
-				RefundMonies(formatted_credits)
-				updateUsrDialog()
 		return TRUE
 
 /*-------------\
@@ -134,6 +126,7 @@
 \-------------*/
 
 /obj/machinery/influence_console/proc/UIProc(mob/living/user)
+	. = ""
 	if(!user)
 		return "ERROR_404:USER"
 
@@ -152,7 +145,7 @@
 		ReturnOwedTribute()
 		last_income_time = world.time
 
-	. = "|[owner_faction] Influence Console|Welcome [user.job]| <br>"
+	. += "|[owner_faction] Influence Console|Welcome [user.job]| <br>"
 	var/datum/city_faction/cf = ReturnCityFaction(user.job)
 	if(!cf)
 		return "ERROR_404:FACTION"
@@ -163,17 +156,13 @@
 
 	//If part of owner faction show the REAL stuff.
 	if(cf.name == owner_faction)
-		. = "|Current ahn stored:"
-		. += CITY_INFLU_BUTTON("reclaimAhn",1,"[income]")
 		. += "|Minutes Until Next Tribute:[income_delay - IncomeTime(last_income_time)]|<br>\
 			Registered Factions: <br>"
 		for(var/i in tributaries)
 			. += FormatListUI(i)
 		var/list/tributer_list = ReturnTributaries()
-		. += "Tribute Income is [length(tributer_list) * tribute_income] per [income_delay] minutes"
+		. += "Tribute Income is [length(tributer_list) * tribute_income]"
 		return
-
-	var/major_choice_time_left = MadeChoiceCooldown(user)
 
 	var/datum/city_faction_profile/faction_profile
 	if(cf.name in tributaries)
@@ -183,20 +172,22 @@
 	if(faction_profile)
 		loyal_to_owner = (faction_profile.loyalty == owner_faction ? TRUE : FALSE)
 
-
 	if(loyal_to_owner)
 		. += "Welcome to the family [user].<br>"
+
+	var/major_choice_time_left = MadeChoiceCooldown(user)
 
 	if(!major_choice_time_left)
 		if(loyal_to_owner)
 			. += CITY_INFLU_BUTTON("break","[user.job]","Break contract with [owner_faction]?")
 		else
-			if(faction_profile.loyalty in tributaries)
-				var/datum/city_faction_profile/master_profile = tributaries[faction_profile.loyalty]
-				//In order to avoid circular pledges where the master pledges to his tributaries.
-				if(master_profile.loyalty == faction_profile.name)
-					return
-				. += CITY_INFLU_BUTTON("subjagate","[user.job]","Sign contract with [owner_faction]?")
+			if(faction_profile)
+				if(faction_profile.loyalty in tributaries)
+					var/datum/city_faction_profile/master_profile = tributaries[faction_profile.loyalty]
+					//In order to avoid circular pledges where the master pledges to his tributaries.
+					if(master_profile.loyalty == faction_profile.name)
+						return
+			. += CITY_INFLU_BUTTON("subjagate","[user.job]","Sign contract with [owner_faction]?")
 		return
 
 	. += "Minutes Until Contract Reconsideration:[major_choice_time_left * -1]"
@@ -461,6 +452,9 @@
 				return
 
 			var/mob/living/L = target
+			if(L.stat != DEAD)
+				return
+
 			var/datum/city_faction/CF = influ_console.ReturnCityFaction(L.job, TRUE)
 			if(CF)
 				if(CF.name == faction_profile.loyalty)
