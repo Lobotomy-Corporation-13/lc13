@@ -514,7 +514,7 @@ SUBSYSTEM_DEF(job)
 		var/new_mob = job.equip(living_mob, null, null, joined_late , null, M.client)//silicons override this proc to return a mob
 		if(ismob(new_mob))
 			living_mob = new_mob
-			if(!joined_late)
+			if(!joined_late && ishuman(new_mob))
 				newplayer.new_character = living_mob
 			else
 				M = living_mob
