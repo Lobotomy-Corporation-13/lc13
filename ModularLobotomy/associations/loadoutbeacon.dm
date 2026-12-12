@@ -40,6 +40,8 @@
 		new option.armor (get_turf(user))
 	if(option.extra)
 		new option.extra (get_turf(user))
+	if(option.helmet)
+		new option.helmet (get_turf(user))
 
 
 /*This is just for posterity.
