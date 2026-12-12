@@ -80,7 +80,7 @@
 	var/list/crow_cap = list(0, 1, 2, 3, 4)
 	var/next_reaper = 0
 	var/reaper_range = 8
-	var/reaper_spread = 3
+	var/reaper_spread = 4
 	var/reaper_followers = 8
 	var/list/issue_pool = list("furnace", "radiator", "generator", "stove", "pump", "heater")
 	var/list/location_pool = list("bathhouse", "bakery", "laundry", "workshop", "clinic", "chapel")
@@ -376,6 +376,13 @@
 		return BULLET_ACT_FORCE_PIERCE
 	return ..()
 
+// Swipes grab mobs by their turf, ignoring mouse_opacity, so we turn them into a miss while he is flying.
+/mob/living/simple_animal/hostile/distortion/advanced/gwyliwr_nos/attackby(obj/item/I, mob/living/user, params)
+	if(aloft)
+		I.SweepMiss(get_turf(src), user)
+		return TRUE
+	return ..()
+
 /mob/living/simple_animal/hostile/distortion/advanced/gwyliwr_nos/proc/ColdGust(atom/center)
 	center.visible_message(span_danger("A freezing gust tears through the street!"))
 	for(var/mob/living/carbon/human/H in view(gust_radius, center))
@@ -476,7 +483,7 @@
 	var/radius = 3
 	var/heal_amount = 2
 	var/low_fuel = 60
-	var/corpse_fuel = 50
+	var/corpse_fuel = 125
 	var/feed_time = 2 SECONDS
 
 /obj/structure/gwyliwr_boiler/Destroy()
@@ -580,8 +587,8 @@
 	icon_state = "mirage_reaper"
 	icon_living = "mirage_reaper"
 	icon_dead = "mirage_reaper_dead"
-	maxHealth = 350
-	health = 350
+	maxHealth = 750
+	health = 750
 	attack_sound = 'sound/creatures/lc13/lovetown/slam.ogg'
 	melee_damage_lower = 12
 	melee_damage_upper = 18
