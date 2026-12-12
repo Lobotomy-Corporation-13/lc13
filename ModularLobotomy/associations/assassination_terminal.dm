@@ -16,7 +16,7 @@
 		say("No new targets available.")
 
 		if(target)
-			say("Current Target: [target.name]")
+			whisper("Current Target: [target.name]")
 		return
 
 	isready = FALSE
@@ -64,7 +64,7 @@
 	//If someone else wants to make this not target the doctor I'll give you a kiss on the cheek - Kirie/Kitsunemitsu
 
 	target = pick(available_targets)
-	say("Target Selected: [target.name].")
+	whisper("Target Selected: [target.name].")
 	addtimer(CALLBACK(src, PROC_REF(NewTarget)), 10 MINUTES)
 
 /obj/structure/assassination/proc/NewTarget()
