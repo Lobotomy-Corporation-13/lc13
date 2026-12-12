@@ -17,9 +17,11 @@
 	var/last_income_time
 	var/income = 0
 	//Delay between payments in minutes
-	var/income_delay = 3
+	var/income_delay = 7
 	//Amount of ahn given for each tributary
 	var/tribute_income = 200
+	//For producing influence scanners
+	var/fabricator_cooldown = 0
 
 //Button Effecting Variables
 	//Last Major Choice Mob Tag List
@@ -86,6 +88,8 @@
 	if(href_list["register"])
 		var/faction_name = href_list["register"]
 		if(faction_name)
+			var/datum/city_faction_profile/profile = RegisterFaction(usr)
+			profile.has_console = TRUE
 			owner_faction = faction_name
 		updateUsrDialog()
 		return TRUE
@@ -94,7 +98,7 @@
 		var/job_name = href_list["subjagate"]
 		if(job_name)
 			say("Welcome to the family [job_name]")
-			AlterLoyalty(job_name, owner_faction)
+			AlterLoyalty(usr, owner_faction)
 			MadeChoiceTime(usr)
 			playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
 		updateUsrDialog()
@@ -103,9 +107,16 @@
 	if(href_list["break"])
 		var/job_name = href_list["break"]
 		if(job_name)
-			AlterLoyalty(job_name)
+			AlterLoyalty(usr)
 			MadeChoiceTime(usr)
 			playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
+		updateUsrDialog()
+		return TRUE
+
+	if(href_list["print"])
+		new /obj/item/influence_scanner(get_turf(src))
+		fabricator_cooldown = world.time + (10 SECONDS)
+		playsound(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 50, TRUE)
 		updateUsrDialog()
 		return TRUE
 
@@ -146,52 +157,75 @@
 	if(!cf)
 		return "ERROR_404:FACTION"
 
+	if(fabricator_cooldown <= world.time)
+		. += CITY_INFLU_BUTTON("print","","Print Influence Scanner")
+		. += "<br>"
 
 	//If part of owner faction show the REAL stuff.
 	if(cf.name == owner_faction)
 		. = "|Current ahn stored:"
 		. += CITY_INFLU_BUTTON("reclaimAhn",1,"[income]")
 		. += "|Minutes Until Next Tribute:[income_delay - IncomeTime(last_income_time)]|<br>\
-			Current tributaries: <br>"
+			Registered Factions: <br>"
 		for(var/i in tributaries)
 			. += FormatListUI(i)
 		var/list/tributer_list = ReturnTributaries()
-		. += "Tribute Income is [length(tributer_list) * tribute_income]"
+		. += "Tribute Income is [length(tributer_list) * tribute_income] per [income_delay] minutes"
 		return
 
 	var/major_choice_time_left = MadeChoiceCooldown(user)
 
-
+	var/datum/city_faction_profile/faction_profile
 	if(cf.name in tributaries)
+		faction_profile = tributaries[cf.name]
+
+	var/loyal_to_owner = FALSE
+	if(faction_profile)
+		loyal_to_owner = (faction_profile.loyalty == owner_faction ? TRUE : FALSE)
+
+
+	if(loyal_to_owner)
 		. += "Welcome to the family [user].<br>"
 
 	if(!major_choice_time_left)
-		if(cf.name in tributaries)
+		if(loyal_to_owner)
 			. += CITY_INFLU_BUTTON("break","[user.job]","Break contract with [owner_faction]?")
 		else
-			. += CITY_INFLU_BUTTON("subjagate","[user.job]","Sign contract with [owner_faction]?")
+			if(faction_profile.loyalty in tributaries)
+				var/datum/city_faction_profile/master_profile = tributaries[faction_profile.loyalty]
+				//In order to avoid circular pledges where the master pledges to his tributaries.
+				if(master_profile.loyalty == faction_profile.name)
+					return
+				. += CITY_INFLU_BUTTON("subjagate","[user.job]","Sign contract with [owner_faction]?")
 		return
 
 	. += "Minutes Until Contract Reconsideration:[major_choice_time_left * -1]"
 
 /obj/machinery/influence_console/proc/RegistrationUI(mob/living/user, datum/city_faction/cf)
+	var/datum/city_faction_profile/profile = RegisterFaction(user)
+	if(profile.has_console)
+		. += "Faction already has a Influence Console. \
+			Please contact customer support to alter has_console \
+			in tributaries profile if incorrect."
+		return
 	. += CITY_INFLU_BUTTON("register","[cf.name]","Register Console under [cf.name]?")
 
-/obj/machinery/influence_console/proc/FormatListUI(faction_name)
+/obj/machinery/influence_console/proc/FormatListUI(faction_name, remote)
 	var/datum/city_faction_profile/profile = tributaries[faction_name]
-	var/loyal_to_owner = profile.loyalty == owner_faction ? TRUE : FALSE
+	var/loyal_to_owner = (profile.loyalty == owner_faction ? TRUE : FALSE)
 	var/debt_text = ""
 	if(loyal_to_owner)
 		debt_text = profile.ReturnDebt()
-	else
+	else if(!isnull(profile.loyalty))
 		debt_text = "Loyal to [profile.loyalty]"
 
 	. += span_notice("[faction_name]|[debt_text]")
-	if(loyal_to_owner)
+	if(loyal_to_owner && !remote)
 		. += CITY_INFLU_BUTTON("forgive",faction_name,"Forgive Debt")
 		. += "|"
 		. += CITY_INFLU_BUTTON("spout",faction_name,"Play Audio of Debt")
-		. += "|<br>"
+		. += "|"
+	. += "<br>"
 
 /*--------------\
 |Faction Related|
@@ -207,7 +241,7 @@
 
 //TELL ME WHAT FACTION THIS ONE BELONGS TO
 /obj/machinery/influence_console/proc/ReturnCityFaction(job_name, only_find_leader = FALSE)
-	if(only_find_leader && job_name in GLOB.command_positions)
+	if(only_find_leader && !(job_name in GLOB.command_positions))
 		return
 
 	var/list/active_factions = SScity_factions.ReturnActiveFactions()
@@ -240,17 +274,12 @@
 /*
 * Code for adding and removing loyalties -IP
 */
-/obj/machinery/influence_console/proc/AlterLoyalty(job_title, loyal_target)
-	if(!job_title)
+/obj/machinery/influence_console/proc/AlterLoyalty(mob/living/user, loyal_target)
+	if(!user)
 		return
-	var/datum/city_faction/cf = ReturnCityFaction(job_title)
-	if(!cf)
-		return job_title
-	if(!(cf.name in tributaries))
-		tributaries += cf.name
-		tributaries[cf.name] = world.time
-		return cf
-	var/datum/city_faction_profile/profile = tributaries[cf.name]
+	var/datum/city_faction_profile/profile = RegisterFaction(user)
+	if(!profile)
+		return
 	profile.Pledge(loyal_target)
 
 //Remember to put code in here to detect if a faction got wiped out.
@@ -342,11 +371,10 @@
 	var/debt = 0
 	//Last Tribute Given
 	var/last_tribute
+	//If the faction has a influence console
+	var/has_console = FALSE
 
 /datum/city_faction_profile/New(faction_name, new_loyalty)
-	if(!name)
-		qdel(src)
-		return
 	name = faction_name
 	loyalty = new_loyalty
 	last_tribute = world.time
@@ -370,3 +398,82 @@
 		last_tribute = world.time
 
 #undef CITY_INFLU_BUTTON
+
+/*----------\
+|Remote Item|
+\----------*/
+/obj/item/influence_scanner
+	name = "unlinked influence scanner"
+	desc = "A device that links to a factions influence console. \
+		Can be used in the field to retrieve money from fallen faction leaders \
+		that the user was tributary to. Use in hand to check tributaries debt."
+	icon = 'ModularLobotomy/_Lobotomyicons/teguitems.dmi'
+	icon_state = "gadget5"
+	w_class = WEIGHT_CLASS_SMALL
+	force = 5
+	var/display_cooldown = 0
+	var/datum/city_faction_profile/faction_profile
+	var/obj/machinery/influence_console/influ_console
+
+/obj/item/influence_scanner/examine(mob/living/M)
+	. = ..()
+	if(!influ_console)
+		. += span_notice("Requires link to Influence Console.")
+	. += span_notice("Currently Linked to [faction_profile ? faction_profile.name : "none"].")
+	if(faction_profile)
+		. += span_notice("Loyal to [faction_profile.loyalty]")
+
+/obj/item/influence_scanner/Destroy()
+	//Just to be safe and avoid hard deletes lets set these to null -IP
+	faction_profile = null
+	influ_console = null
+	return ..()
+
+/obj/item/influence_scanner/attack_self(mob/user)
+	. = ..()
+	if(!influ_console)
+		to_chat(user, "404 missing influence console")
+		return
+	if(!faction_profile)
+		return
+	var/dat = ""
+	//Please do not spam
+	if(display_cooldown > world.time)
+		return
+	display_cooldown = world.time + (10 SECONDS)
+	for(var/i in influ_console.tributaries)
+		dat += influ_console.FormatListUI(faction_profile.name, TRUE)
+	var/datum/browser/popup = new(user, "Influence", "FactionInfluence", 500, 600)
+	popup.set_content(dat)
+	popup.open()
+
+/obj/item/influence_scanner/afterattack(atom/target, mob/user, proximity_flag)
+	. = ..()
+	// Adjacent thing.
+	if(proximity_flag == 1)
+		if(istype(target, /obj/machinery/influence_console))
+			influ_console = target
+			LinkToFaction(user, influ_console)
+			return
+
+		if(isliving(target))
+			if(!faction_profile || !influ_console)
+				return
+
+			var/mob/living/L = target
+			var/datum/city_faction/CF = influ_console.ReturnCityFaction(L.job, TRUE)
+			if(CF)
+				if(CF.name == faction_profile.loyalty)
+					//reset loyalty var for our faction and spawn some money
+					say("Contract with [CF.name] broken, payment issued.")
+					faction_profile.Pledge()
+					new /obj/item/stack/spacecash/c1000 (get_turf(user))
+
+/obj/item/influence_scanner/proc/LinkToFaction(mob/living/user, obj/machinery/influence_console/IC)
+	if(faction_profile)
+		return
+	if(!user)
+		return
+	faction_profile = IC.RegisterFaction(user)
+	name = "[faction_profile.name] influence scanner"
+	to_chat(user, "[src] Linking Complete")
