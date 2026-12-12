@@ -141,6 +141,7 @@
 		/obj/item/reagent_containers/hypospray/medipen/l_sanity = 9999,
 		/obj/item/gps/fixer = 100,
 		/obj/item/pinpointer/coordinate = 20,
+		/obj/item/barrier_taperoll/police = 20,
 
 		/*Imported Body modification batteries
 		/obj/item/body_modification_battery/imported = 100,
