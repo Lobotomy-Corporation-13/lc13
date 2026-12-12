@@ -53,6 +53,7 @@
 	)
 
 	var/list/goodsoders = list(
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
@@ -243,7 +244,6 @@
 	desc = "A sketchy can of orange soda."
 	icon_state = "oceanbreeze"
 	inhand_icon_state = "cola"
-	list_reagents = list(/datum/reagent/consumable/wellcheers_purple/oceanwave = 30)
 	list_reagents = list(
 		/datum/reagent/consumable/sodawater = 20,
 		/datum/reagent/consumable/wellcheers_purple/oceanwave = 10,
