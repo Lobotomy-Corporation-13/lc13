@@ -7,6 +7,19 @@ on:
     branches:
     - master
 jobs:
+  check_filenames:
+    if: github.event_name == 'pull_request'
+    name: Check File Names
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+      - name: Check names of new files
+        run: |
+          # The PR merge commit's first parent is the base branch, so this diff is exactly the PR's changes.
+          bash tools/ci/check_filenames.sh HEAD^1 HEAD
+
   run_linters:
     if: "!contains(github.event.head_commit.message, '[ci skip]')"
     name: Run Linters
