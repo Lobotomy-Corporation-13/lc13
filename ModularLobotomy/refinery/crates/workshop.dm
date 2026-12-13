@@ -118,7 +118,7 @@
 	name = "rosespanner workshop crate"
 	desc = "A crate recieved from the rosespanner workshop. Open with a Crowbar."
 	icon_state = "crate_rosespanner"
-	rarechance = 20	// 20% for gear boxes, 90% everything else.
+	rarechance = 20	// 25% for gears
 	veryrarechance = 5
 	ammochance = 50	//This is for basic gears
 	lootlist =	list(
