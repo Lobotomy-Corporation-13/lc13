@@ -20,12 +20,9 @@
 	maptype = list("city")
 
 /datum/job/kcorpdrone/equip(mob/living/carbon/human/H, visualsOnly = FALSE, announce = TRUE, latejoin = FALSE, datum/outfit/outfit_override = null, client/preference_source)
-	if(!H)
-		return FALSE
-	var/mob/living/L = H.change_mob_type(/mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder,H.loc,"Director [H.real_name]",TRUE)
+	var/mob/living/L = H.SimpleMobize(/mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder, "Director [H.real_name]",latejoin)
 	L.job = title
 	return L
 
-/datum/job/cyborg/after_spawn(mob/living/simple_animal/hostile/kcorp/drone/kcorp_recorder/recorder, mob/M, latejoin = FALSE)
+/datum/job/cyborg/after_spawn(mob/living/recorder, mob/M, latejoin = FALSE)
 	RegisterJobRadioChannel("Kcorp", COLOR_VERY_PALE_LIME_GREEN)
-	return ..()
