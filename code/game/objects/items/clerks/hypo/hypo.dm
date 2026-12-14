@@ -168,7 +168,7 @@
 		H.add_upgrade(src,user)
 
 /obj/item/reagent_containers/hypospray/emais/proc/clerk_check(mob/living/carbon/human/H)
-	var/list/allowed_roles = list("Clerk", "Operations Officer", "Support Officer", "Agent Support Clerk", "Facility Support Clerk")
+	var/list/allowed_roles = list("Clerk", "Operations Officer", "Support Officer", "Agent Support Clerk", "Facility Support Clerk", "R-Corp Rat Corpsman",)
 	var/datum/status_effect/chosen/C = H.has_status_effect(/datum/status_effect/chosen)
 	if(C)
 		to_chat(H, span_warning("A mysterious force prevents you from using this!"))
@@ -205,3 +205,31 @@
 	var/datum/reagent/R = GLOB.chemical_reagents_list[reagent_ids[mode]]
 	to_chat(user, span_notice("[src] is now dispensing '[R.name]'."))
 	return TRUE
+
+//Corpsman EMAIS, deals sanity but is better than a EMAIS
+/obj/item/reagent_containers/hypospray/emais/rcorp
+	name = "\improper M.R.C.I.P"
+	desc = "The Medical Rapid Combat Injector Prototype as per the name is a experimental device created in conjuction with L-Corp for R-Corp field operations. \
+	While the efficiency of the MRCIP is much higher than the EMAIS many units report a sense of loss after treatment, as such the prototype is rarely fielded."
+	icon_state = "combat_hypo"
+	//More chems since RCA, however sanity heal is missing due to their gimmick, combat chems placed at end of list
+	list/reagent_ids = list(
+		/datum/reagent/medicine/epinephrine,
+		/datum/reagent/abnormality/healing_fast,
+		/datum/reagent/abnormality/burn_salve,
+		/datum/reagent/antitoxin,
+		/datum/reagent/purgall,
+		/datum/reagent/medicine/ephedrine,
+		/datum/reagent/medicine/morphine,
+		/datum/reagent/medicine/metafactor
+	)
+	chem_capacity = 5 //One dose
+	recharge_time = 2 //Fast recharge
+
+/obj/item/reagent_containers/hypospray/emais/rcorp/attack(mob/living/carbon/M, mob/user)
+	. = ..()
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(!HAS_TRAIT(H, TRAIT_BRUTESANITY)) //If this check is skipped youd lower the sanity  of something that shouldnt have sanity
+			H.adjustSanityLoss(H.maxSanity * 0.3, TRUE)
+			to_chat(H, span_warning("You feel part of yourself become detached as the cold synthesized medicine flows through your body."))

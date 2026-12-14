@@ -68,10 +68,9 @@
 				to_chat(C,span_danger("You hear your radio crackle!!"))
 
 
-		//Dismember if crit
-		if(L.health<=HEALTH_THRESHOLD_CRIT)
+		//Dismember if dead, for the themes and such
+		if(L.health<=HEALTH_THRESHOLD_DEAD)
 			//Lop off a random arm
-			new /obj/effect/temp_visual/smash_effect(get_turf(C))
 			var/obj/item/bodypart/arm = pick(C.get_bodypart(BODY_ZONE_R_ARM), C.get_bodypart(BODY_ZONE_L_ARM), C.get_bodypart(BODY_ZONE_L_LEG), C.get_bodypart(BODY_ZONE_L_LEG))
 
 			arm?.dismember() //not all limbs can be removed.

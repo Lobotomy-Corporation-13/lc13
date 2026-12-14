@@ -345,6 +345,60 @@
 	//set all to 0
 	teleporting = FALSE
 
+/obj/item/ego_weapon/city/ratcrop //TF2 disciplinary action but for a rcorp medic
+	name = "R-Corp Hunting Crop"
+	desc = "Often laughed off as a relic of the smoke war the swagger stick practice was quickly abandoned by many packs, \
+	however it may still be found rarely used by more 'exotic' packs which will swear by the effectiveness of a carrot and stick to motivate a animal."
+	special = "Attack a ally to heal 20% of their sanity and buff their speed and resists, the buff has a cooldown of 5 seconds"
+	//placeholder icon
+	icon = 'icons/obj/items_and_weapons.dmi'
+	icon_state = "classic_baton"
+	inhand_icon_state = "classic_baton"
+	attack_verb_continuous = list("flogs", "whips", "lashes", "disciplines")
+	attack_verb_simple = list("flog", "whip", "lash", "discipline")
+	hitsound = 'sound/weapons/whip.ogg'
+	force = 30 //Low damage since you hit allies and some dont have armor, to compensate it gets attack speed
+	attack_speed = 0.5
+	var/sanityhealmult = 0.2 //20% of target SP
+	var/timer = 0 SECONDS
+	var/timerleft = 0
+	var/list/banned_roles = list("R-Corp Overwatch Rooster", "R-Corp Breaching Rooster","Rooster Squad Leader",
+		"R-Corp Raccoon Spy", "R-Corp Raccoon Sniper", "Raccoon Squad Leader",
+		"R-Corp Roadrunner", "Roadrunner Squad Leader",
+		"R-Corp Forlorn Rat", )
+	var/list/motivationline = list(
+		"GET UP AND MOVE!!",
+		"THE COMMANDER WILL KNOW NO FAILURE!!",
+		"RAVENS BEHIND US, ENEMIES AHEAD, ONE CHOICE!!",
+		"THIS IS NOTHING TO A TRUE PACK!!",
+		"IF YOU DONT DIE TODAY ILL KILL YOU TOMORROW!!",
+		"COWARDS SHOULD BE LEFT IN THE HATCHERIES!!",
+	)
+
+/obj/item/ego_weapon/city/ratcrop/attack(mob/living/target, mob/living/user)
+	if(ishuman(target))
+		var/mob/living/carbon/human/H = target
+		if(!isrcabnormalitymob(H)) //Stops you from buffing pino as hes a human abno
+			Motivate(H)
+	. = ..()
+
+/obj/item/ego_weapon/city/ratcrop/proc/Motivate(mob/living/carbon/human/H, mob/living/user)
+	if(H == user)
+		to_chat(user, span_notice("You cannot motivate yourself..."))
+		return FALSE
+	if(user.mind)
+		if(user.mind.assigned_role in banned_roles)
+			to_chat(user, span_notice("You lack authority within your pack to motivate others!"))
+			return FALSE
+	var/healamount = H.maxSanity * sanityhealmult
+	H.adjustSanityLoss(-healamount)
+	if(world.time >= timerleft)
+		timerleft = world.time + timer
+		to_chat(H, span_userdanger("CHARGE FOR THE 5TH!"))
+		user.say(pick(motivationline))
+		playsound(src, 'sound/misc/whistle.ogg', 50, TRUE)
+
+
 /obj/item/ego_weapon/city/rookpick //Warpick made for when Rooks spawn in RCE so they don't use fucking base SS13 ones
 	name = "R-4P R-Corp Warpick"
 	desc = "A small excavation tool used by R-corp which doubles as a melee weapon in a pinch. \

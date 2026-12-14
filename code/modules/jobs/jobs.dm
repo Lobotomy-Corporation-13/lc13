@@ -219,11 +219,14 @@ GLOBAL_LIST_INIT(r_corp_positions, list(
 	"R-Corp Support Raven",
 
 	// 5th Pack troops
-	"R-Corp Rat",
-	"R-Corp Rooster",
+	"R-Corp Rat Forlorn",
+	"R-Corp Rat Corpsman",
+	"R-Corp Rooster Overwatch",
+	"R-Corp Rooster Breacher",
 	"R-Corp Raccoon Spy",
 	"R-Corp Raccoon Sniper",
-	"R-Corp Roadrunner",
+	"R-Corp Roadrunner", //Reminder to rename to Skirmishers when Im done with roadrunner specs
+//	"R-Corp Roadrunner Warden", Will be added in later commit
 
 	//Sixth Pack
 	"Robin Section Leader",

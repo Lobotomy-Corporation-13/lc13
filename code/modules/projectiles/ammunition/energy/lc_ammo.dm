@@ -21,15 +21,15 @@
 	select_icon_name = "disable"
 
 /obj/item/ammo_casing/energy/laser/red/shotgun
-	pellets = 3
+	pellets = 5
 	variance = 16
 
 /obj/item/ammo_casing/energy/laser/white/shotgun
-	pellets = 3
+	pellets = 5
 	variance = 16
 
 /obj/item/ammo_casing/energy/laser/black/shotgun
-	pellets = 3
+	pellets = 5
 	variance = 16
 
 /obj/item/ammo_casing/energy/laser/red/shotgun/heavy

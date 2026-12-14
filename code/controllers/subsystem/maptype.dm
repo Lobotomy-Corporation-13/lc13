@@ -126,7 +126,7 @@ SUBSYSTEM_DEF(maptype)
 	//All the maptype specific stuff
 	switch(maptype)
 		if("rcorp")	//For the gamemode stuff
-			if(prob(30))
+			if(prob(100))
 				jobtype = "rcorp_fifth"
 
 			switch(rand(1,5))

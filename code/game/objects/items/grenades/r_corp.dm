@@ -209,9 +209,9 @@
 
 /obj/item/storage/box/impactgrenades/PopulateContents()
 	var/static/items_inside = list(
-		/obj/item/grenade/r_corp/impact = 2,
-		/obj/item/grenade/r_corp/impact/white = 2,
-		/obj/item/grenade/r_corp/impact/black = 2,
+		/obj/item/grenade/r_corp/impact = 3,
+		/obj/item/grenade/r_corp/impact/white = 3,
+		/obj/item/grenade/r_corp/impact/black = 3,
 		/obj/item/grenade/r_corp/impact/pale = 1)
 	generate_items_inside(items_inside,src)
 

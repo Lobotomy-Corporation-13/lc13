@@ -1,5 +1,5 @@
 /datum/job/rooster
-	title = "R-Corp Overwatch Rooster"
+	title = "R-Corp Rooster Overwatch"
 	faction = "Station"
 	department_head = list("Rooster Squad Leader", "Commander")
 	total_positions = 4
@@ -31,7 +31,7 @@
 	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
 
 /datum/job/rooster/breacher
-	title = "R-Corp Breaching Rooster"
+	title = "R-Corp Rooster Breacher"
 	total_positions = 2
 	spawn_positions = 2
 	outfit = /datum/outfit/job/rooster/breacher
@@ -79,7 +79,7 @@
 
 
 /datum/outfit/job/rooster
-	name = "R-Corp Overwatch Rooster"
+	name = "R-Corp Rooster Overwatch"
 	jobtype = /datum/job/rooster
 
 	ears = /obj/item/radio/headset/headset_discipline
@@ -96,7 +96,7 @@
 	r_pocket = /obj/item/pinpointer/nuke/rcorp
 
 /datum/outfit/job/rooster/breacher
-	name = "R-Corp Breaching Rooster"
+	name = "R-Corp Rooster Breacher"
 	jobtype = /datum/job/rooster/breacher
 	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
 	suit_store = /obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade
