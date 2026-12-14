@@ -180,7 +180,10 @@
 	to_chat(user, span_notice("You prepare a counter."))
 	playsound(get_turf(user), 'sound/weapons/ego/kurokumo_batto_stance.ogg', 65, TRUE)
 	counter = TRUE
-	user.physiology.damage_resistance += 1.5
+	user.physiology.red_mod /= 2
+	user.physiology.white_mod  /= 2
+	user.physiology.black_mod  /= 2
+	user.physiology.pale_mod  /= 2
 	addtimer(CALLBACK(src, PROC_REF(Return), user), counter_time)
 
 /obj/item/ego_weapon/city/kurokumo/batto/proc/Return(mob/living/carbon/human/user)
