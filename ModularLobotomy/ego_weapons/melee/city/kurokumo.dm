@@ -180,7 +180,7 @@
 	to_chat(user, span_notice("You prepare a counter."))
 	playsound(get_turf(user), 'sound/weapons/ego/kurokumo_batto_stance.ogg', 65, TRUE)
 	counter = TRUE
-	user.physiology.damage_resistance += 50
+	user.physiology.damage_resistance += 1.5
 	addtimer(CALLBACK(src, PROC_REF(Return), user), counter_time)
 
 /obj/item/ego_weapon/city/kurokumo/batto/proc/Return(mob/living/carbon/human/user)
@@ -188,7 +188,7 @@
 		return
 	counter = FALSE
 	if(user)
-		user.physiology.damage_resistance -= 50
+		user.physiology.damage_resistance -= 1.5
 		to_chat(user, span_warning("You finish countering."))
 
 /obj/item/ego_weapon/city/kurokumo/batto/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
