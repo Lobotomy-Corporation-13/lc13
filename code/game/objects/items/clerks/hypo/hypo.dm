@@ -213,20 +213,52 @@
 	While the efficiency of the MRCIP is much higher than the EMAIS many units report a sense of loss after treatment, as such the prototype is rarely fielded."
 	icon_state = "combat_hypo"
 	//More chems since RCA, however sanity heal is missing due to their gimmick, combat chems placed at end of list
-	list/reagent_ids = list(
+	reagent_ids = list(
 		/datum/reagent/medicine/epinephrine,
 		/datum/reagent/abnormality/healing_fast,
 		/datum/reagent/abnormality/burn_salve,
 		/datum/reagent/antitoxin,
-		/datum/reagent/purgall,
 		/datum/reagent/medicine/ephedrine,
 		/datum/reagent/medicine/morphine,
-		/datum/reagent/medicine/metafactor
+		/datum/reagent/medicine/metafactor, //may need to remove this one if proven too strong
 	)
 	chem_capacity = 5 //One dose
 	recharge_time = 2 //Fast recharge
 
-/obj/item/reagent_containers/hypospray/emais/rcorp/attack(mob/living/carbon/M, mob/user)
+/obj/item/reagent_containers/hypospray/emais/rcorp/ChooseReagent(mob/user)
+	var/list/temp_reag = list()
+	/// These don't just use the name of the drug via a string in the case that we change their name at any point.
+	var/datum/reagent/medicine/M = /datum/reagent/medicine/epinephrine
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_gen.dmi', icon_state = "health6")
+	M = /datum/reagent/abnormality/healing_fast
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_gen.dmi', icon_state = "health5")
+	M = /datum/reagent/abnormality/burn_salve
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_gen.dmi', icon_state = "health3")
+	M = /datum/reagent/antitoxin
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_gen.dmi', icon_state = "health1")
+	M = /datum/reagent/medicine/ephedrine
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_skills.dmi', icon_state = "fleetfoot_off")
+	M = /datum/reagent/medicine/morphine
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_skills.dmi', icon_state = "battleready_off")
+	M = /datum/reagent/medicine/metafactor
+	temp_reag[initial(M.name)] = image(icon = 'icons/hud/screen_alert.dmi', icon_state = "fat")
+
+	for(var/reag in reagent_names) // For any added via AddReagent proc
+		if(reag in temp_reag)
+			continue
+		temp_reag[reag] = image(icon = 'icons/hud/screen_gen.dmi', icon_state = "x3")
+
+	var/choice = show_radial_menu(user, src, temp_reag, radius = temp_reag.len * 7, custom_check = CALLBACK(src, PROC_REF(check_menu), user), require_near = TRUE)
+	if(!choice || !check_menu(user))
+		return FALSE
+
+	mode = modes[reagent_names[choice]]
+	playsound(loc, 'sound/effects/pop.ogg', 50, FALSE)
+	var/datum/reagent/R = GLOB.chemical_reagents_list[reagent_ids[mode]]
+	to_chat(user, span_notice("[src] is now dispensing '[R.name]'."))
+	return TRUE
+
+/obj/item/reagent_containers/hypospray/emais/rcorp/inject(mob/living/M, mob/user)
 	. = ..()
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M

@@ -53,7 +53,7 @@
 	departments = DEPARTMENT_R_CORP | DEPARTMENT_MEDICAL
 
 	roundstart_attributes = list(
-								FORTITUDE_ATTRIBUTE = 60,
+								FORTITUDE_ATTRIBUTE = 40, //You can infinitely self heal with the MRCIP
 								PRUDENCE_ATTRIBUTE = 80, //They dont carry supplies to heal their own SP
 								TEMPERANCE_ATTRIBUTE = 60,
 								JUSTICE_ATTRIBUTE = 40 //Low justice because theyre smacking allies
