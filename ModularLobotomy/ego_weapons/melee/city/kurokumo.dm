@@ -191,10 +191,10 @@
 		return
 	counter = FALSE
 	if(user)
-	user.physiology.red_mod *= 2
-	user.physiology.white_mod *= 2
-	user.physiology.black_mod  *= 2
-	user.physiology.pale_mod  *= 2
+		user.physiology.red_mod *= 2
+		user.physiology.white_mod *= 2
+		user.physiology.black_mod  *= 2
+		user.physiology.pale_mod  *= 2
 		to_chat(user, span_warning("You finish countering."))
 
 /obj/item/ego_weapon/city/kurokumo/batto/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
