@@ -162,30 +162,40 @@
 /datum/movespeed_modifier/gloomcloud
 	multiplicative_slowdown = 0.3
 
-
-
 /obj/item/ego_weapon/city/kurokumo/batto
 	name = "kurokumo blade - batto shisei"
 	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses gloomcloud a technique."
-	special = "Batto Shisei - Immobilize and deal Fragile and Feeble to any attackers. Counter time increases with Dark Cloud."
+	special = "Batto Shisei - Immobilize, gain 50% defense while countering, and deal Fragile and Feeble to your attacker. Counter time increases with Dark Cloud."
 	icon_state = "kurokumo_batto"
 	inhand_icon_state = "kurokumo_sheathed"
 	skill_name = "Batto Shisei"
 	var/counter = FALSE
 
 /obj/item/ego_weapon/city/kurokumo/batto/KuroAttack(mob/living/target, mob/living/carbon/human/user)
-	if(cloud == 0)
+	if(cloud == 0 || counter)
 		return
 	var/counter_time = cloud * 3
-	user.Immobilize(counter_time)	//You're immobilized for as long as you have counter.
+	user.Immobilize(counter_time)	//You're immobilized for as long as you have counter..
 
 	to_chat(user, span_notice("You prepare a counter."))
+	playsound(get_turf(user), 'sound/weapons/ego/kurokumo_batto_stance.ogg', 65, TRUE)
 	counter = TRUE
+	user.physiology.red_mod /= 2
+	user.physiology.white_mod  /= 2
+	user.physiology.black_mod  /= 2
+	user.physiology.pale_mod  /= 2
 	addtimer(CALLBACK(src, PROC_REF(Return), user), counter_time)
 
 /obj/item/ego_weapon/city/kurokumo/batto/proc/Return(mob/living/carbon/human/user)
-	to_chat(user, span_warning("You finish countering."))
+	if(!counter)
+		return
 	counter = FALSE
+	if(user)
+		user.physiology.red_mod *= 2
+		user.physiology.white_mod *= 2
+		user.physiology.black_mod  *= 2
+		user.physiology.pale_mod  *= 2
+		to_chat(user, span_warning("You finish countering."))
 
 /obj/item/ego_weapon/city/kurokumo/batto/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	. = ..()
@@ -195,6 +205,7 @@
 		var/mob/living/L = hitby
 		L.apply_lc_fragile(3)
 		L.apply_lc_feeble(3)
+		addtimer(CALLBACK(src, PROC_REF(Return), owner), 1)
 
 
 
