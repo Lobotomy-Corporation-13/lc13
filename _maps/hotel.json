@@ -3,7 +3,7 @@
 	"map_name": "Facility H-235 HELIX",
 	"map_path": "map_files/LC13/Hotel-Helix",
 	"map_file": [
-		"helix.dmm"
+		"hotel.dmm"
 	],
 	"traits": [
 		{
