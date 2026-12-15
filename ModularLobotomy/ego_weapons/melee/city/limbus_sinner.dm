@@ -29,7 +29,7 @@
 	if(attack_type == MELEE_ATTACK)
 		//You need like, a spare hand
 		var/obj/item/bodypart/other_hand = user.has_hand_for_held_index(user.get_inactive_hand_index()) //returns non-disabled inactive hands
-		if(user.get_inactive_held_item() || !other_hand))
+		if(user.get_inactive_held_item() || !other_hand)
 			return ..()
 		if(!isliving(hitby))
 			return ..()
