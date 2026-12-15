@@ -44,7 +44,7 @@
 	supervisors = "the rat squad leader and the commander"
 	selection_color = "#d13711"
 
-	outfit = /datum/outfit/job/rat/meedic
+	outfit = /datum/outfit/job/rat/medic
 	display_order = 10.5
 	maptype = "rcorp_fifth"
 
