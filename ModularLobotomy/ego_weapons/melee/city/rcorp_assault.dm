@@ -155,7 +155,7 @@
 	desc =	"A heavy shotgun used by R-Corp breacher units. Fires slower and has a significantly greater spread of projectiles. \
 			The inspiration for the X-15 model and developed as a test of low range firepower dispersion, despite this the weapon itself has a poor track record, \
 			while the firepower increase was there the recoil and spread on top of it's heavy weight within close quarters made it a failure."
-	icon_state = "rabbitshotgun" //placeholder unless you want to see a codersprite
+	icon_state = "rabbitshotgun"
 	ammo_type = list(
 		/obj/item/ammo_casing/energy/laser/red/shotgun/heavy,
 		)
@@ -174,7 +174,7 @@
 	fire_delay = 2 //Use the grenades...
 	var/loading = FALSE
 	var/loading_time = 10
-	var/list/grenades = new/list()
+	var/list/grenades = list()
 	var/max_grenades = 1
 
 /obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade/attack_self(mob/user)
