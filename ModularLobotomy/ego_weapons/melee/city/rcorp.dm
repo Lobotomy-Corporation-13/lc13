@@ -354,33 +354,29 @@
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "classic_baton"
 	inhand_icon_state = "classic_baton"
-	attack_verb_continuous = list("flogs", "whips", "lashes", "disciplines")
-	attack_verb_simple = list("flog", "whip", "lash", "discipline")
+	attack_verb_continuous = list("motivates", "encourages", "urges", "disciplines")
+	attack_verb_simple = list("motivate", "encourage", "urge", "discipline")
 	hitsound = 'sound/weapons/whip.ogg'
 	force = 30 //Low damage since you hit allies and some dont have armor, to compensate it gets attack speed
 	attack_speed = 0.5
+	var/defense_buff = 0.8
 	var/sanityhealmult = 0.2 //20% of target SP
-	var/timer = 0 SECONDS
+	var/timer = 5 SECONDS
 	var/timerleft = 0
 	var/list/banned_roles = list("R-Corp Overwatch Rooster", "R-Corp Breaching Rooster","Rooster Squad Leader",
 		"R-Corp Raccoon Spy", "R-Corp Raccoon Sniper", "Raccoon Squad Leader",
 		"R-Corp Roadrunner", "Roadrunner Squad Leader",
 		"R-Corp Forlorn Rat", )
-	var/list/motivationline = list(
-		"GET UP AND MOVE!!",
-		"THE COMMANDER WILL KNOW NO FAILURE!!",
-		"RAVENS BEHIND US, ENEMIES AHEAD, ONE CHOICE!!",
-		"THIS IS NOTHING TO A TRUE PACK!!",
-		"IF YOU DONT DIE TODAY ILL KILL YOU TOMORROW!!",
-		"COWARDS SHOULD BE LEFT IN THE HATCHERIES!!",
-	)
 
 /obj/item/ego_weapon/city/ratcrop/attack(mob/living/target, mob/living/user)
-	if(ishuman(target))
-		var/mob/living/carbon/human/H = target
-		if(!isrcabnormalitymob(H)) //Stops you from buffing pino as hes a human abno
-			Motivate(H)
-	. = ..()
+	if(ishuman(target) && !isrcabnormalitymob(target)) //abnormality check due to pino
+		if(user.mind)
+			if(user.mind.assigned_role in banned_roles)
+				to_chat(user, span_notice("You lack authority within your pack to motivate others!"))
+				. = ..()
+				return
+		Motivate(target)
+		. = ..()
 
 /obj/item/ego_weapon/city/ratcrop/proc/Motivate(mob/living/carbon/human/H, mob/living/user)
 	if(H == user)
@@ -394,10 +390,35 @@
 	H.adjustSanityLoss(-healamount)
 	if(world.time >= timerleft)
 		timerleft = world.time + timer
+		H.physiology.red_mod *= defense_buff
+		H.physiology.white_mod *= defense_buff
+		H.physiology.black_mod *= defense_buff
+		H.physiology.pale_mod *= defense_buff
+		H.add_movespeed_modifier(/datum/movespeed_modifier/rcorp_crop)
+		addtimer(CALLBACK(src, PROC_REF(Return), H), 5 SECONDS)
 		to_chat(H, span_userdanger("CHARGE FOR THE 5TH!"))
-		user.say(pick(motivationline))
+		//wanted to use a list var but apparently that isnt that simple when its a item referencing someone else
+		user.say(pick(
+			"GET UP AND MOVE!!",
+			"THE COMMANDER WILL KNOW NO FAILURE!!",
+			"RAVENS BEHIND US, ENEMIES AHEAD, ONE CHOICE!!",
+			"THIS IS NOTHING TO A TRUE PACK!!",
+			"IF YOU DONT DIE TODAY ILL KILL YOU TOMORROW!!",
+			"COWARDS SHOULD BE LEFT IN THE HATCHERIES!!",
+			"THE 5TH WILL NOT BE THE LAST!!",
+		))
 		playsound(src, 'sound/misc/whistle.ogg', 50, TRUE)
 
+/obj/item/ego_weapon/city/ratcrop/proc/Return(mob/living/carbon/human/H)
+	H.physiology.red_mod /= defense_buff
+	H.physiology.white_mod /= defense_buff
+	H.physiology.black_mod /= defense_buff
+	H.physiology.pale_mod /= defense_buff
+	H.remove_movespeed_modifier(/datum/movespeed_modifier/rcorp_crop)
+
+/datum/movespeed_modifier/rcorp_crop
+	variable = TRUE
+	multiplicative_slowdown = -0.2
 
 /obj/item/ego_weapon/city/rookpick //Warpick made for when Rooks spawn in RCE so they don't use fucking base SS13 ones
 	name = "R-4P R-Corp Warpick"

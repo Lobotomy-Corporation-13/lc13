@@ -5,7 +5,7 @@
 	reagent_flags = NONE
 	var/list/reagent_ids = list(/datum/reagent/abnormality/sanity_gel,/datum/reagent/abnormality/healing_gel,/datum/reagent/medicine/epinephrine)
 	var/list/reagent_names = list()
-	var/chem_capacity = 15
+	var/chem_capacity = 5
 	var/list/datum/reagents/reagent_list = list()
 	var/list/datum/hypo_upgrade/upgrades = list()
 	var/list/modes = list()
@@ -223,7 +223,7 @@
 		/datum/reagent/medicine/metafactor, //may need to remove this one if proven too strong
 	)
 	chem_capacity = 5 //One dose
-	recharge_time = 2 //Fast recharge
+	recharge_time = 3 //Fast recharge
 
 /obj/item/reagent_containers/hypospray/emais/rcorp/ChooseReagent(mob/user)
 	var/list/temp_reag = list()
@@ -258,10 +258,30 @@
 	to_chat(user, span_notice("[src] is now dispensing '[R.name]'."))
 	return TRUE
 
-/obj/item/reagent_containers/hypospray/emais/rcorp/inject(mob/living/M, mob/user)
-	. = ..()
-	if(ishuman(M))
-		var/mob/living/carbon/human/H = M
-		if(!HAS_TRAIT(H, TRAIT_BRUTESANITY)) //If this check is skipped youd lower the sanity  of something that shouldnt have sanity
-			H.adjustSanityLoss(H.maxSanity * 0.3, TRUE)
-			to_chat(H, span_warning("You feel part of yourself become detached as the cold synthesized medicine flows through your body."))
+/obj/item/reagent_containers/hypospray/emais/attack(mob/living/carbon/M, mob/user)
+	if(!clerk_check(user))
+		return
+	if(GetCoreSuppression(/datum/suppression/safety))
+		to_chat(user, span_warning("[src] seems to be remotely disabled."))
+		return
+	var/datum/reagents/R = reagent_list[mode]
+	if(!R.total_volume)
+		to_chat(user, span_warning("[src] is empty!"))
+		return
+	if(!istype(M))
+		return
+	if(R.total_volume && M.can_inject(user, 1, user.zone_selected,bypass_protection))
+		to_chat(M, span_warning("You feel a prick, your body strengthens and your mind weakens."))
+		to_chat(user, span_notice("You inject [M] with [src]."))
+		if(M.reagents)
+			var/trans = R.trans_to(M, amount_per_transfer_from_this, transfered_by = user, methods = INJECT)
+			to_chat(user, span_notice("[trans] unit\s injected. [R.total_volume] unit\s remaining."))
+		if(ishuman(M))
+			var/mob/living/carbon/human/H = M
+			if(!HAS_TRAIT(H, TRAIT_BRUTESANITY)) //If this check is skipped youd lower the sanity  of something that shouldnt have sanity
+				H.adjustSanityLoss(H.maxSanity * 0.1)
+
+	var/list/injected = list()
+	for(var/datum/reagent/RG in R.reagent_list)
+		injected += RG.name
+	log_combat(user, M, "injected", src, "(CHEMICALS: [english_list(injected)])")
