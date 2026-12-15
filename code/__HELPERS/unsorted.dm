@@ -1637,3 +1637,15 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 
 		//Only identify by the driver
 		return "[ride]:[following_ident]"
+
+/*
+* Adds a temporary visual effect that only people on screen can see.
+* Entering view of it after its animation starts wont show anything.
+* May be a redundant proc. -IP
+*/
+/proc/FlickOnAtom(atom/A, icon_file, icon_file_state, flicktime = 10)
+	var/image/effect_flick = image(icon_file,A,icon_file_state,CLOSED_FIREDOOR_LAYER)
+	effect_flick.plane = GAME_PLANE
+	effect_flick.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
+	flick_overlay_view(effect_flick, A, flicktime)
+	return effect_flick

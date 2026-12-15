@@ -426,7 +426,9 @@
 /obj/machinery/computer/abnormality/proc/do_work(chance)
 	if(prob(chance))
 		playsound(src, 'sound/machines/synth_yes.ogg', 25, FALSE, -2)
+		FlickOnAtom(src,'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi',"work_hap")
 		return TRUE
+	FlickOnAtom(src,'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi',"work_mad")
 	playsound(src, 'sound/machines/synth_no.ogg', 25, FALSE, -2)
 	return FALSE
 

@@ -11,14 +11,6 @@
 		var/mob/living/simple_animal/hostile/hos = dude
 		hos.can_act = status
 
-//Flicks a overlay on a object. Seemed like a cheaper option for stationary effects.
-/obj/effect/proc_holder/ability/proc/FlickOnAtom(atom/A, icon_file, icon_file_state, flicktime = 10)
-	var/image/effect_flick = image(icon_file,A,icon_file_state,CLOSED_FIREDOOR_LAYER)
-	effect_flick.plane = GAME_PLANE
-	effect_flick.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
-	flick_overlay_view(effect_flick, A, flicktime)
-	return effect_flick
-
 //Returns true if the identifier is in the list, false if not and automatically adds.
 /obj/effect/proc_holder/ability/proc/HasIdentList(atom/curwibble)
 	var/identifer = AddIdentifier(curwibble)
