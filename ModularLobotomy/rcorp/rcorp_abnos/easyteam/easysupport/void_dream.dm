@@ -9,10 +9,11 @@
 	rapid_melee = 2
 	move_to_delay = 6
 	projectiletype = /obj/projectile/rca_sleepdart
+	projectilesound = 'sound/abnormalities/voiddream/fire.ogg'
 	ranged = TRUE
 	ranged_cooldown_time = 5 SECONDS //Firing time may be too short but will have to be checked ingame
-	retreat_distance = 1
-	minimum_distance = 6
+	retreat_distance = 2
+	minimum_distance = 9
 	damage_coeff = list(RED_DAMAGE = 1.5, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 2)
 	original_abno = /mob/living/simple_animal/hostile/abnormality/voiddream
 
@@ -30,9 +31,6 @@
 		|Void Dream|: If your projectile somehow hits a sleeping human they will take sanity damage equal to their maximum sanity. \
 		U<br>\
 		</b>"
-
-/mob/living/simple_animal/hostile/rcorp_abno/easy/voiddream/PickTarget(list/Targets)
-	return
 
 /mob/living/simple_animal/hostile/rcorp_abno/easy/voiddream/CanAttack(atom/the_target)
 	return FALSE

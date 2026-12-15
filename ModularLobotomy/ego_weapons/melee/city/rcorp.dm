@@ -369,8 +369,7 @@
 /obj/item/ego_weapon/city/ratcrop/attack(mob/living/target, mob/living/user)
 	if(ishuman(target) && !isrcabnormalitymob(target)) //abnormality check due to pino
 		if(user?.mind?.assigned_role in allowed_roles)
-			if(!target == user)
-				Motivate(target)
+			Motivate(target)
 	. = ..()
 
 /obj/item/ego_weapon/city/ratcrop/proc/Motivate(mob/living/carbon/human/H, mob/living/user)
