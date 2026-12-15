@@ -174,7 +174,7 @@
 	fire_delay = 2 //Use the grenades...
 	var/loading = FALSE
 	var/loading_time = 10
-	var/list/grenades = new/list()
+	var/list/grenades = list()
 	var/max_grenades = 1
 
 /obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade/attack_self(mob/user)
