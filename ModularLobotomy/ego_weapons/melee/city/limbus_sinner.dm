@@ -191,7 +191,7 @@
 			if(activated) //LH - AOE knockback
 				to_chat(user, span_danger("You release a wave."))
 		
-		goonchem_vortex(get_turf(owner), 1, 4)
+				goonchem_vortex(get_turf(owner), 1, 4)
 				user.Immobilize(1 SECONDS)
 				new /obj/effect/temp_visual/weapon_stun(get_turf(user))
 
