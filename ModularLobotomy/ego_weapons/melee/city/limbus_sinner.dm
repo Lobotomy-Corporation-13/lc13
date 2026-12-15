@@ -28,8 +28,8 @@
 /obj/item/ego_weapon/mini/hayong/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	if(attack_type == MELEE_ATTACK)
 		//You need like, a spare hand
-		var/obj/item/bodypart/other_hand = user.has_hand_for_held_index(user.get_inactive_hand_index()) //returns non-disabled inactive hands
-		if(user.get_inactive_held_item() || !other_hand)
+		var/obj/item/bodypart/other_hand = owner.has_hand_for_held_index(owner.get_inactive_hand_index()) //returns non-disabled inactive hands
+		if(owner.get_inactive_held_item() || !other_hand)
 			return ..()
 		if(!isliving(hitby))
 			return ..()
@@ -161,7 +161,7 @@
 		to_chat(user, span_danger("You prep a heavy attack!"))
 
 //The Combo Blob
-/obj/item/ego_weapon/city/liu/fist/attack(mob/living/target, mob/living/user)
+/obj/item/ego_weapon/mini/soleil/attack(mob/living/target, mob/living/user)
 	if(!CanUseEgo(user))
 		return
 	if(world.time > combo_time)
@@ -190,8 +190,8 @@
 		if(2)
 			if(activated) //LH - AOE knockback
 				to_chat(user, span_danger("You release a wave."))
-		
-				goonchem_vortex(get_turf(owner), 1, 4)
+
+				goonchem_vortex(get_turf(user), 1, 4)
 				user.Immobilize(1 SECONDS)
 				new /obj/effect/temp_visual/weapon_stun(get_turf(user))
 
@@ -206,8 +206,8 @@
 			if(!activated)	//LLLH - Apply protection and slowdown to the user
 				to_chat(user, span_danger("You put up your guard!"))
 				user.apply_lc_red_protection(3)
-				owner.add_movespeed_modifier(/datum/movespeed_modifier/soliel)
-				addtimer(CALLBACK(owner, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/soliel), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
+				user.add_movespeed_modifier(/datum/movespeed_modifier/soliel)
+				addtimer(CALLBACK(user, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/soliel), 5 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
 
 			else	//LLLL - Just bonus damage.
 				force*=1.5
