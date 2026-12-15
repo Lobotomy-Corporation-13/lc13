@@ -403,6 +403,8 @@
 		return
 	if(do_after(user, 12, src))
 		loaded = TRUE
+		to_chat(user,span_notice("You load [name]."))
+		balloon_alert(user, "You load [name].")
 
 
 /obj/item/ego_weapon/nobody/afterattack(atom/target, mob/living/user, proximity_flag, clickparams)
