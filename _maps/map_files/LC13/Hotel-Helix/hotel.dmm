@@ -320,6 +320,7 @@
 /turf/open/floor/plasteel/sepia,
 /area/facility_hallway/north)
 "cb" = (
+/obj/effect/turf_decal/siding/wideplating/dark/end,
 /obj/machinery/door/airlock/highsecurity{
 	name = "Refinery Office"
 	},
@@ -1382,21 +1383,17 @@
 /turf/open/floor/carpet/orange,
 /area/department_main/training)
 "hA" = (
-/obj/effect/turf_decal/tile/purple{
-	color = "#bf48b1";
-	dir = 4
+/obj/effect/turf_decal/tile/blue{
+	color = "#5269e9";
+	dir = 8
 	},
-/obj/effect/turf_decal/tile/purple{
-	color = "#bf48b1";
-	dir = 1
-	},
-/obj/machinery/camera/autoname{
-	dir = 1
+/obj/effect/turf_decal/tile/blue{
+	color = "#5269e9"
 	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
 	},
-/area/facility_hallway/discipline)
+/area/facility_hallway/welfare)
 "hB" = (
 /obj/effect/turf_decal/tile/brown{
 	dir = 8
@@ -1850,13 +1847,14 @@
 /turf/open/floor/plasteel/sepia,
 /area/facility_hallway/west)
 "jF" = (
-/obj/effect/turf_decal/tile/brown{
-	dir = 1
+/obj/effect/turf_decal/tile/blue{
+	color = "#5269e9";
+	dir = 8
 	},
-/obj/effect/turf_decal/tile/brown{
-	dir = 4
+/obj/effect/turf_decal/tile/blue{
+	color = "#5269e9"
 	},
-/obj/machinery/camera/autoname{
+/obj/machinery/light{
 	dir = 1
 	},
 /turf/open/floor/plasteel/sepia{
@@ -2107,16 +2105,6 @@
 	color = "#ccc8c0"
 	},
 /area/facility_hallway/east)
-"kQ" = (
-/obj/effect/turf_decal/tile/red,
-/obj/effect/turf_decal/tile/red{
-	dir = 8
-	},
-/obj/machinery/camera/autoname,
-/turf/open/floor/plasteel/sepia{
-	color = "#ccc8c0"
-	},
-/area/facility_hallway/information)
 "kT" = (
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
@@ -2188,19 +2176,17 @@
 /turf/open/floor/plasteel/white,
 /area/department_main/welfare)
 "lj" = (
-/obj/effect/turf_decal/tile/red{
+/obj/effect/turf_decal/tile/purple{
+	color = "#bf48b1";
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/red{
 	dir = 1
 	},
-/obj/machinery/camera/autoname{
-	dir = 1
-	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
 	},
-/area/facility_hallway/information)
+/area/facility_hallway/discipline)
 "lk" = (
 /obj/effect/turf_decal/tile/blue{
 	color = "#5269e9";
@@ -2393,6 +2379,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/structure/extraction_belt,
 /turf/open/floor/plasteel/dark,
 /area/department_main/control)
 "mF" = (
@@ -3929,21 +3916,16 @@
 	},
 /area/facility_hallway/east)
 "uU" = (
-/obj/effect/turf_decal/tile/blue{
-	color = "#5269e9";
-	dir = 1
+/obj/effect/turf_decal/tile/purple{
+	color = "#bf48b1"
 	},
-/obj/effect/turf_decal/tile/blue{
-	color = "#5269e9";
-	dir = 4
-	},
-/obj/machinery/camera/autoname{
-	dir = 1
+/obj/effect/turf_decal/tile/red{
+	dir = 8
 	},
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
 	},
-/area/facility_hallway/training)
+/area/facility_hallway/discipline)
 "uW" = (
 /obj/effect/turf_decal/tile/red{
 	dir = 4
@@ -4009,9 +3991,7 @@
 /obj/effect/turf_decal/tile/red{
 	dir = 8
 	},
-/obj/effect/turf_decal/tile/purple{
-	color = "#bf48b1"
-	},
+/obj/effect/turf_decal/tile/red,
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
 	},
@@ -5166,18 +5146,9 @@
 	},
 /area/facility_hallway/west)
 "Bn" = (
-/obj/effect/turf_decal/tile/purple{
-	color = "#bf48b1"
-	},
-/obj/effect/turf_decal/tile/purple{
-	color = "#bf48b1";
-	dir = 8
-	},
-/obj/machinery/camera/autoname,
-/turf/open/floor/plasteel/sepia{
-	color = "#ccc8c0"
-	},
-/area/facility_hallway/discipline)
+/obj/machinery/announcement_system,
+/turf/open/floor/circuit/telecomms/mainframe,
+/area/facility_hallway/south)
 "Bp" = (
 /obj/effect/turf_decal/tile/brown{
 	dir = 8
@@ -8218,10 +8189,13 @@
 /turf/open/floor/plasteel/dark,
 /area/facility_hallway/welfare)
 "Qy" = (
-/obj/effect/turf_decal/tile/brown{
+/obj/effect/turf_decal/tile/blue{
+	color = "#5269e9";
 	dir = 8
 	},
-/obj/effect/turf_decal/tile/brown,
+/obj/effect/turf_decal/tile/blue{
+	color = "#5269e9"
+	},
 /obj/machinery/camera/autoname,
 /turf/open/floor/plasteel/sepia{
 	color = "#ccc8c0"
@@ -9067,8 +9041,7 @@
 /obj/effect/turf_decal/tile/red{
 	dir = 1
 	},
-/obj/effect/turf_decal/tile/purple{
-	color = "#bf48b1";
+/obj/effect/turf_decal/tile/red{
 	dir = 4
 	},
 /turf/open/floor/plasteel/sepia{
@@ -10238,19 +10211,6 @@
 /obj/effect/spawner/structure/window/reinforced/indestructable,
 /turf/open/floor/plating,
 /area/department_main/control)
-"ZZ" = (
-/obj/effect/turf_decal/tile/blue{
-	color = "#5269e9";
-	dir = 8
-	},
-/obj/effect/turf_decal/tile/blue{
-	color = "#5269e9"
-	},
-/obj/machinery/camera/autoname,
-/turf/open/floor/plasteel/sepia{
-	color = "#ccc8c0"
-	},
-/area/facility_hallway/training)
 
 (1,1,1) = {"
 tI
@@ -10903,46 +10863,46 @@ tI
 (7,1,1) = {"
 tI
 tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 pn
 pn
 pn
 pn
 pn
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 tI
 tI
 tI
@@ -11009,41 +10969,6 @@ tI
 tI
 "}
 (8,1,1) = {"
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 tI
 tI
 pn
@@ -11115,43 +11040,43 @@ tI
 tI
 tI
 tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 "}
 (9,1,1) = {"
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 tI
 tI
 pn
@@ -11223,43 +11148,43 @@ tI
 tI
 tI
 tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 "}
 (10,1,1) = {"
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 tI
 tI
 pn
@@ -11267,6 +11192,41 @@ Ev
 YX
 aN
 pn
+pn
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 tI
 tI
 tI
@@ -11335,46 +11295,46 @@ tI
 (11,1,1) = {"
 tI
 tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 pn
 an
 us
 WW
+Bn
 pn
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 tI
 tI
 tI
@@ -11443,46 +11403,46 @@ tI
 (12,1,1) = {"
 tI
 tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 pn
 zq
 LL
 LC
 pn
+pn
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 tI
 tI
 tI
@@ -11549,41 +11509,6 @@ tI
 tI
 "}
 (13,1,1) = {"
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 tI
 tI
 pn
@@ -11655,43 +11580,43 @@ tI
 tI
 tI
 tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 "}
 (14,1,1) = {"
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 tI
 tI
 pn
@@ -11763,50 +11688,85 @@ tI
 tI
 tI
 tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 "}
 (15,1,1) = {"
 tI
 tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
-tI
 pn
 pn
 pn
 pn
 pn
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
+tI
 tI
 tI
 tI
@@ -12660,9 +12620,9 @@ Vo
 Vo
 Vo
 Op
-Zj
+sQ
 ZH
-Wi
+Lk
 Vo
 Vo
 Vo
@@ -12674,9 +12634,9 @@ Vo
 Vo
 Vo
 Op
-Zj
+sQ
 ZH
-Wi
+Lk
 Vo
 tI
 kW
@@ -12684,9 +12644,9 @@ kW
 kW
 kW
 Fd
-lk
+oZ
 ZU
-Pw
+ZW
 kW
 kW
 kW
@@ -12698,9 +12658,9 @@ kW
 kW
 kW
 Fd
-lk
+oZ
 ZU
-Pw
+ZW
 kW
 tI
 tI
@@ -12768,9 +12728,9 @@ Ko
 Ko
 Ko
 Vo
-Zj
+se
 ZH
-Wi
+ym
 Vo
 Vo
 Vo
@@ -12782,9 +12742,9 @@ Ko
 Ko
 Ko
 Vo
-Zj
+se
 ZH
-Wi
+ym
 Vo
 tI
 kW
@@ -12792,9 +12752,9 @@ po
 po
 po
 kW
-lk
+pu
 ZU
-Pw
+wa
 kW
 kW
 kW
@@ -12806,9 +12766,9 @@ po
 po
 po
 kW
-lk
+pu
 ZU
-Pw
+wa
 kW
 tI
 tI
@@ -12876,9 +12836,9 @@ Ko
 Ko
 Ko
 Vo
-kQ
+Sr
 ZH
-Wi
+ym
 Vo
 Vo
 Vo
@@ -12890,9 +12850,9 @@ Ko
 Ko
 Ko
 Vo
-Zj
+se
 ZH
-lj
+hU
 Vo
 tI
 kW
@@ -12900,9 +12860,9 @@ po
 po
 po
 kW
-ZZ
+sx
 ZU
-Pw
+wa
 kW
 kW
 kW
@@ -12914,9 +12874,9 @@ po
 po
 po
 kW
-lk
+pu
 ZU
-uU
+XN
 kW
 tI
 tI
@@ -12984,9 +12944,9 @@ Ko
 Ko
 Ko
 Vo
-Zj
+se
 ZH
-iI
+KD
 Vo
 Vo
 Vo
@@ -12998,9 +12958,9 @@ Ko
 Ko
 Ko
 Vo
-KI
+hn
 ZH
-Wi
+ym
 Vo
 tI
 kW
@@ -13008,9 +12968,9 @@ po
 po
 po
 kW
-lk
+pu
 ZU
-Mo
+SB
 kW
 kW
 kW
@@ -13022,9 +12982,9 @@ po
 po
 po
 kW
-Pa
+XB
 ZU
-Pw
+wa
 kW
 tI
 tI
@@ -13092,9 +13052,9 @@ Ko
 Ko
 Ko
 Vo
-Zj
+se
 ZH
-Wi
+ym
 Vo
 Vo
 Vo
@@ -13106,9 +13066,9 @@ Ko
 Ko
 Ko
 Vo
-Zj
+se
 ZH
-Wi
+ym
 Vo
 tI
 kW
@@ -13116,9 +13076,9 @@ po
 po
 po
 kW
-lk
+pu
 ZU
-Pw
+wa
 kW
 kW
 kW
@@ -13130,9 +13090,9 @@ po
 po
 po
 kW
-lk
+pu
 ZU
-Pw
+wa
 kW
 tI
 tI
@@ -13200,9 +13160,9 @@ Ko
 Ko
 Ko
 Vo
-sQ
+se
 sb
-Lk
+ym
 Vo
 Vo
 Vo
@@ -13214,9 +13174,9 @@ Ko
 Ko
 Ko
 Vo
-sQ
+se
 sb
-Lk
+ym
 Vo
 tI
 kW
@@ -13224,9 +13184,9 @@ po
 po
 po
 kW
-oZ
+pu
 Vk
-ZW
+wa
 kW
 kW
 kW
@@ -13238,9 +13198,9 @@ po
 po
 po
 kW
-oZ
+pu
 Vk
-ZW
+wa
 kW
 tI
 tI
@@ -24648,9 +24608,9 @@ ri
 ri
 ri
 ff
-mA
+hA
 RD
-Xz
+IY
 ff
 ff
 ff
@@ -24662,9 +24622,9 @@ ri
 ri
 ri
 ff
-mA
+hA
 RD
-Xz
+IY
 ff
 tI
 CG
@@ -24756,9 +24716,9 @@ ri
 ri
 ri
 ff
-vP
+hA
 bE
-nT
+IY
 ff
 ff
 ff
@@ -24770,9 +24730,9 @@ ri
 ri
 ri
 ff
-vP
+hA
 bE
-nT
+IY
 ff
 tI
 CG
@@ -24780,9 +24740,9 @@ wz
 wz
 wz
 CG
-fp
+sl
 pS
-Ui
+uW
 CG
 CG
 CG
@@ -24794,9 +24754,9 @@ wz
 wz
 wz
 CG
-fp
+sl
 pS
-Ui
+uW
 CG
 tI
 tI
@@ -24864,9 +24824,9 @@ ri
 ri
 ri
 ff
-vP
+hA
 bE
-UO
+Do
 ff
 ff
 ff
@@ -24878,9 +24838,9 @@ ri
 ri
 ri
 ff
-EC
+jF
 bE
-nT
+IY
 ff
 tI
 CG
@@ -24888,9 +24848,9 @@ wz
 wz
 wz
 CG
-fp
+sl
 pS
-Im
+Oh
 CG
 CG
 CG
@@ -24902,9 +24862,9 @@ wz
 wz
 wz
 CG
-ot
+Ta
 pS
-Ui
+uW
 CG
 tI
 tI
@@ -24974,7 +24934,7 @@ ri
 ff
 Qy
 bE
-nT
+IY
 ff
 ff
 ff
@@ -24986,9 +24946,9 @@ ri
 ri
 ri
 ff
-vP
+hA
 bE
-jF
+px
 ff
 tI
 CG
@@ -24996,9 +24956,9 @@ wz
 wz
 wz
 CG
-Bn
+Us
 pS
-Ui
+uW
 CG
 CG
 CG
@@ -25010,9 +24970,9 @@ wz
 wz
 wz
 CG
-fp
+sl
 pS
-hA
+JO
 CG
 tI
 tI
@@ -25080,9 +25040,9 @@ ri
 ri
 ri
 ff
-vP
+hA
 bE
-nT
+IY
 ff
 ff
 ff
@@ -25094,9 +25054,9 @@ ri
 ri
 ri
 ff
-vP
+hA
 bE
-nT
+IY
 ff
 tI
 CG
@@ -25104,9 +25064,9 @@ wz
 wz
 wz
 CG
-fp
+sl
 pS
-Ui
+uW
 CG
 CG
 CG
@@ -25118,9 +25078,9 @@ wz
 wz
 wz
 CG
-fp
+sl
 pS
-Ui
+uW
 CG
 tI
 tI
@@ -25188,9 +25148,9 @@ ff
 ff
 ff
 ff
-vP
+mA
 bE
-nT
+Xz
 ff
 ff
 ff
@@ -25202,9 +25162,9 @@ ff
 ff
 ff
 ff
-vP
+mA
 bE
-nT
+Xz
 ff
 tI
 CG
@@ -25212,9 +25172,9 @@ CG
 CG
 CG
 CG
-fp
+uU
 pS
-Ui
+lj
 CG
 CG
 CG
@@ -25226,9 +25186,9 @@ CG
 CG
 CG
 CG
-fp
+uU
 pS
-Ui
+lj
 CG
 tI
 tI
