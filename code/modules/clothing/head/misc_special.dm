@@ -415,7 +415,7 @@
 	icon_state = "reindeer_grunt"
 
 /obj/item/clothing/head/rabbit_helmet/raccoon
-	name = "\improper raccoon team helmet"
+	name = "\improper raccoon spy helmet"
 	icon_state = "raccoon_helmet"
 
 /obj/item/clothing/head/rabbit_helmet/raccoonsniper
@@ -430,6 +430,26 @@
 	name = "\improper roadrunner team helmet"
 	icon_state = "roadrunner"
 
+/obj/item/clothing/head/rabbit_helmet/roadrunnercap
+	name = "\improper roadrunner captain helmet"
+	icon_state = "roadrunner_cap"
+
+/obj/item/clothing/head/rabbit_helmet/rooster
+	name = "\improper roadrunner overwatch helmet"
+	icon_state = "rooster_overwatch"
+
+/obj/item/clothing/head/rabbit_helmet/roosterbreacher
+	name = "\improper roadrunner breacher helmet"
+	icon_state = "rooster_breach"
+
+/obj/item/clothing/head/rabbit_helmet/roostercap
+	name = "\improper roadrunner captain helmet"
+	icon_state = "rooster_cap"
+
 /obj/item/clothing/head/rabbit_helmet/rat
-	name = "\improper roadrunner team helmet"
+	name = "\improper rat forlorn helmet"
+	icon_state = "rat"
+
+/obj/item/clothing/head/rabbit_helmet/rat
+	name = "\improper rat forlorn helmet"
 	icon_state = "rat"

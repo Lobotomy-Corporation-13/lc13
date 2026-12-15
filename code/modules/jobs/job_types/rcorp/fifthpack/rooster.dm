@@ -90,15 +90,16 @@
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/color/black
 	implants = list(/obj/item/organ/cyberimp/eyes/hud/security)
-	head = null //I have nothing lol
-	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
+	head = /obj/item/clothing/head/rabbit_helmet/rooster
+	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/rooster
 	l_pocket = /obj/item/flashlight/rooster
 	r_pocket = /obj/item/pinpointer/nuke/rcorp
 
 /datum/outfit/job/rooster/breacher
 	name = "R-Corp Rooster Breacher"
 	jobtype = /datum/job/rooster/breacher
-	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
+	head = /obj/item/clothing/head/rabbit_helmet/roosterbreacher
+	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/roosterbreacher
 	suit_store = /obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy/grenade
 	backpack_contents = list(
 		/obj/item/storage/box/impactgrenades,
@@ -107,7 +108,8 @@
 /datum/outfit/job/rooster/leader
 	name = "Rooster Squad Leader"
 	jobtype = /datum/job/rcorp_captain/rooster
-	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/reindeerberserk //placeholder
+	head = /obj/item/clothing/head/rabbit_helmet/roostercap
+	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/roostercap
 	belt = /obj/item/ego_weapon/city/rabbit_blade
 	head = /obj/item/clothing/head/beret/tegu/rcorpofficer
 	mask = /obj/item/clothing/mask/gas/sechailer
