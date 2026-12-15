@@ -44,7 +44,7 @@
 	supervisors = "the rat squad leader and the commander"
 	selection_color = "#d13711"
 
-	outfit = /datum/outfit/job/rat
+	outfit = /datum/outfit/job/rat/meedic
 	display_order = 10.5
 	maptype = "rcorp_fifth"
 
@@ -123,7 +123,7 @@
 		/obj/item/storage/firstaid/revival = 1)
 
 //weapon sprite is placeholder
-/datum/outfit/job/rat/corpsman
+/datum/outfit/job/rat/medic
 	name = "R-Corp Rat Corpsman"
 	jobtype = /datum/job/rat
 
