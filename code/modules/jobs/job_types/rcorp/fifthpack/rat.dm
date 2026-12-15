@@ -123,7 +123,7 @@
 		/obj/item/storage/firstaid/revival = 1)
 
 //weapon sprite is placeholder
-/datum/outfit/job/rat
+/datum/outfit/job/rat/corpsman
 	name = "R-Corp Rat Corpsman"
 	jobtype = /datum/job/rat
 

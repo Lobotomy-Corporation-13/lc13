@@ -258,7 +258,7 @@
 	to_chat(user, span_notice("[src] is now dispensing '[R.name]'."))
 	return TRUE
 
-/obj/item/reagent_containers/hypospray/emais/attack(mob/living/carbon/M, mob/user)
+/obj/item/reagent_containers/hypospray/emais/rcorp/attack(mob/living/carbon/M, mob/user)
 	if(!clerk_check(user))
 		return
 	if(GetCoreSuppression(/datum/suppression/safety))
