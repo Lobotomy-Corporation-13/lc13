@@ -349,7 +349,7 @@
 	name = "R-Corp Hunting Crop"
 	desc = "Often laughed off as a relic of the smoke war the swagger stick practice was quickly abandoned by many packs, \
 	however it may still be found rarely used by more 'exotic' packs which will swear by the effectiveness of a carrot and stick to motivate a animal."
-	special = "Attack a ally to heal 20% of their sanity and buff their speed and resists, the buff has a cooldown of 5 seconds"
+	special = "As a rat specialist attack a ally to heal 20% of their sanity and buff their speed and resists, the buff has a cooldown of 5 seconds"
 	//placeholder icon
 	icon = 'icons/obj/items_and_weapons.dmi'
 	icon_state = "classic_baton"
@@ -363,29 +363,17 @@
 	var/sanityhealmult = 0.2 //20% of target SP
 	var/timer = 5 SECONDS
 	var/timerleft = 0
-	var/list/banned_roles = list("R-Corp Overwatch Rooster", "R-Corp Breaching Rooster","Rooster Squad Leader",
-		"R-Corp Raccoon Spy", "R-Corp Raccoon Sniper", "Raccoon Squad Leader",
-		"R-Corp Roadrunner", "Roadrunner Squad Leader",
-		"R-Corp Forlorn Rat", )
+	var/list/allowed_roles = list("R-Corp Rat Corpsman", "R-Corp Rat Squad Leader",)
+
 
 /obj/item/ego_weapon/city/ratcrop/attack(mob/living/target, mob/living/user)
 	if(ishuman(target) && !isrcabnormalitymob(target)) //abnormality check due to pino
-		if(user.mind)
-			if(user.mind.assigned_role in banned_roles)
-				to_chat(user, span_notice("You lack authority within your pack to motivate others!"))
-				. = ..()
-				return
-		Motivate(target)
-		. = ..()
+		if(user?.mind?.assigned_role in allowed_roles)
+			if(!target == user)
+				Motivate(target)
+	. = ..()
 
 /obj/item/ego_weapon/city/ratcrop/proc/Motivate(mob/living/carbon/human/H, mob/living/user)
-	if(H == user)
-		to_chat(user, span_notice("You cannot motivate yourself..."))
-		return FALSE
-	if(user.mind)
-		if(user.mind.assigned_role in banned_roles)
-			to_chat(user, span_notice("You lack authority within your pack to motivate others!"))
-			return FALSE
 	var/healamount = H.maxSanity * sanityhealmult
 	H.adjustSanityLoss(-healamount)
 	if(world.time >= timerleft)
@@ -406,6 +394,7 @@
 			"IF YOU DONT DIE TODAY ILL KILL YOU TOMORROW!!",
 			"COWARDS SHOULD BE LEFT IN THE HATCHERIES!!",
 			"THE 5TH WILL NOT BE THE LAST!!",
+			"WE KNOW NO FEAR, ONLY INSTINCT!!",
 		))
 		playsound(src, 'sound/misc/whistle.ogg', 50, TRUE)
 
