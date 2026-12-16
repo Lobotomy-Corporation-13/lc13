@@ -449,7 +449,3 @@
 /obj/item/clothing/head/rabbit_helmet/rat
 	name = "\improper rat forlorn helmet"
 	icon_state = "rat"
-
-/obj/item/clothing/head/rabbit_helmet/rat
-	name = "\improper rat forlorn helmet"
-	icon_state = "rat"
