@@ -181,7 +181,7 @@
 	//None of these fucking guys can use Rcorp guns
 	var/list/banned_roles = list("Raven Squad Captain", "Reindeer Squad Captain","Rhino Squad Captain",
 		"R-Corp Berserker Reindeer","R-Corp Medical Reindeer","R-Corp Gunner Rhino","R-Corp Hammer Rhino","R-Corp Scout Raven","R-Corp Support Raven",
-		"R-Corp Roadrunner", "Roadrunner Squad Leader")
+		"R-Corp Roadrunner", "Roadrunner Squad Leader", "R-Corp Rat Corpsman")
 
 /obj/item/gun/energy/e_gun/rabbit/Initialize()
 	. = ..()

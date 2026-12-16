@@ -34,7 +34,7 @@
 
 /obj/item/ammo_casing/energy/laser/red/shotgun/heavy
 	fire_sound = 'sound/weapons/rabbitgun.ogg'
-	pellets = 9
+	pellets = 10
 	variance = 64
 
 /obj/item/ammo_casing/energy/laser/red/beam

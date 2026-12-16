@@ -25,15 +25,6 @@
 	job_important = "You take the role of a diverse operations unit. You also take the role of a healer. No one else has medical equipment aside from you and your unit."
 	job_notice = "You are a Rat armed with a shotgun, multiphase-knife, and micro-healthkit. Your role is whatever the mission needs at the moment."
 
-/datum/job/rat/after_spawn(mob/living/carbon/human/H, mob/M)
-	. = ..()
-	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
-
-	//Adding huds, blame some guy from at least 3 years ago.
-	var/datum/atom_hud/secsensor = GLOB.huds[DATA_HUD_SECURITY_ADVANCED]
-	var/datum/atom_hud/medsensor = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED]
-	secsensor.add_hud_to(H)
-	medsensor.add_hud_to(H)
 
 /datum/job/rat/medic
 	title = "R-Corp Rat Corpsman"
@@ -61,6 +52,16 @@
 	rank_title = "CWO" //Between LT and SGT so the medic can scream at you as he whips you into shape
 	job_important = "You take the role of a specialized medical officer. You also act as a frontline 'comissar' for your troops. No one else has medical equipment aside from you and your unit."
 	job_notice = "You are a Rat armed with a 'disciplinary stick', 'revival' ampules and MRCIP. Your role is to maintain and encourage troops at the front to keep attrition going."
+
+/datum/job/rat/medic/after_spawn(mob/living/carbon/human/H, mob/M)
+	. = ..()
+	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
+
+	//Adding huds, blame some guy from at least 3 years ago.
+	var/datum/atom_hud/secsensor = GLOB.huds[DATA_HUD_SECURITY_ADVANCED]
+	var/datum/atom_hud/medsensor = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED]
+	secsensor.add_hud_to(H)
+	medsensor.add_hud_to(H)
 
 
 /datum/job/rcorp_captain/rat
@@ -125,18 +126,25 @@
 //weapon sprite is placeholder
 /datum/outfit/job/rat/medic
 	name = "R-Corp Rat Corpsman"
-	jobtype = /datum/job/rat
+	jobtype = /datum/job/rat/medic
 
 	belt = /obj/item/reagent_containers/hypospray/emais/rcorp
 	suit_store = /obj/item/ego_weapon/city/ratcrop
 	backpack_contents = list(
+		/obj/item/healthanalyzer/advanced,
 		/obj/item/krevive = 2) //4 revives in total for the entire pack, plenty considering how many abnos can gib
 
 /datum/outfit/job/rat/leader
 	name = "Rat Squad Leader"
 	jobtype = /datum/job/rcorp_captain/rat
 
-	belt = /obj/item/ego_weapon/city/rabbit_blade
+	belt = /obj/item/ego_weapon/city/ratcrop
 	head = /obj/item/clothing/head/beret/tegu/rcorpofficer
 	mask = /obj/item/clothing/mask/gas/sechailer
 	ears = /obj/item/radio/headset/heads/headset_welfare
+	backpack_contents = list(
+		/obj/item/grenade/r_corp,
+		/obj/item/grenade/r_corp/black,
+		/obj/item/grenade/r_corp/white,
+		/obj/item/reagent_containers/hypospray/emais/rcorp,
+		/obj/item/storage/firstaid/revival = 1)
