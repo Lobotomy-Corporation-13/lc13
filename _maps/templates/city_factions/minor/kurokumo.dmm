@@ -219,6 +219,11 @@
 	pixel_x = 9;
 	pixel_y = 4
 	},
+/obj/machinery/influence_console{
+	density = 0;
+	pixel_y = 4;
+	pixel_x = 14
+	},
 /turf/open/floor/wood{
 	color = "#ccc8c0"
 	},
