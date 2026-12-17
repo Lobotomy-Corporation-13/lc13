@@ -2,7 +2,7 @@
 //Kurokumo - Grade 4 with unique mechanics
 /obj/item/ego_weapon/city/kurokumo
 	name = "kurokumo blade - skyclearing cut"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the Skyclearing Slash as a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the Skyclearing Slash technique."
 	special = "Skyclearing Cut - Use in hand to empower your next attack. The power increase and stuntime improve with more Dark Cloud Stacks."
 	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kurokumo.dmi'
 	icon_state = "kurokumo_sheathed"
@@ -72,7 +72,7 @@
 
 /obj/item/ego_weapon/city/kurokumo/lenticular
 	name = "kurokumo blade - lenticular slash"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the Lenticular Slash as a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the Lenticular Slash technique."
 	special = "Lenticular Slash - Use in hand to apply Feeble on your next attack."
 	icon_state = "kurokumo_lenticular"
 	inhand_icon_state = "kurokumo_sheathed"
@@ -96,7 +96,7 @@
 
 /obj/item/ego_weapon/city/kurokumo/ink
 	name = "kurokumo blade - ink over"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the ink over a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the ink over technique."
 	special = "Ink Over - Use in hand to apply Strength to the user on your next attack. During the stuntime, get a defense bonus increasing with Dark Cloud Stacks."
 	icon_state = "kurokumo_ink"
 	inhand_icon_state = "kurokumo_sheathed"
@@ -140,7 +140,7 @@
 
 /obj/item/ego_weapon/city/kurokumo/gloom
 	name = "kurokumo blade - gloomcloud"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses gloomcloud a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the gloomcloud technique."
 	special = "Gloomcloud - Applies a slowdown to the target and Fragile to the user. Slowdown Scales with Dark Cloud."
 	icon_state = "kurokumo_gloom"
 	inhand_icon_state = "kurokumo_sheathed"
@@ -164,7 +164,7 @@
 
 /obj/item/ego_weapon/city/kurokumo/batto
 	name = "kurokumo blade - batto shisei"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses gloomcloud a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the Batto Shisei technique."
 	special = "Batto Shisei - Immobilize, gain 50% defense while countering, and deal Fragile and Feeble to your attacker. Counter time increases with Dark Cloud."
 	icon_state = "kurokumo_batto"
 	inhand_icon_state = "kurokumo_sheathed"
@@ -211,7 +211,7 @@
 
 /obj/item/ego_weapon/city/kurokumo/rend
 	name = "kurokumo blade - rend space"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses rend space a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the rend space technique."
 	special = "Rend Space - Stuns the user, Deals more damage and attacks more times as dark cloud rises."
 	icon_state = "kurokumo_rend"
 	inhand_icon_state = "kurokumo_sheathed"
@@ -242,7 +242,7 @@
 
 /obj/item/ego_weapon/city/kurokumo/backstreets
 	name = "kurokumo blade - rules of the backstreets"
-	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses rules of the backstreets a technique."
+	desc = "A very sharp blade used by the Kurokumo clan. Get it bloody. Uses the rules of the backstreets technique."
 	special = "Rules of the Backstreets - Immobilize and counter the next attack. Counter time increases with Dark Cloud."
 	icon_state = "kurokumo_backstreets"
 	inhand_icon_state = "kurokumo_sheathed"

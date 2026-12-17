@@ -42,6 +42,8 @@
 		new option.extra (get_turf(user))
 	if(option.helmet)
 		new option.helmet (get_turf(user))
+	if(option.extra2)
+		new option.extra2 (get_turf(user))
 
 
 /*This is just for posterity.
@@ -76,6 +78,7 @@
 	var/weapon
 	var/armor
 	var/extra
+	var/extra2
 
 
 /*Zwei Loadouts
