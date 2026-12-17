@@ -29,6 +29,27 @@
 	ItemUnlock(requester.order_list, "R Corp Model 2900 Blue",		/obj/item/gun/energy/e_gun/rabbitdash/pale, 700)
 	..()
 
+/datum/data/lc13research/oldrabbithardsuit
+	research_name = "Rabbit Hardsuits"
+	research_desc = "One of our older warehouses is filled to the brim with these older models, and we gotta get them moving, so I'm willing to give you a sweet little deal on them.."
+	cost = LOW_RESEARCH_PRICE + 3
+	corp = R_CORP_REP
+
+/datum/data/lc13research/oldrabbithardsuit/ResearchEffect(obj/structure/representative_console/requester)
+	ItemUnlock(requester.order_list, "Rcorp Rabbit Hardsuit", /obj/item/clothing/suit/space/hardsuit/rabbit, 500)
+	..()
+
+/datum/data/lc13research/newrabbitarmor
+	research_name = "Improved Rabbit Suit's"
+	research_desc = "Since you made us such a favor by getting rid of the older models we decided to give you a temporary access to the new improved ones, they are woven in such a way that any incompetent fool can use them, have fun."
+	cost = AVERAGE_RESEARCH_PRICE + 5
+	corp = R_CORP_REP
+	required_research = /datum/data/lc13research/oldrabbithardsuit
+
+/datum/data/lc13research/newrabbitarmor/ResearchEffect(obj/structure/representative_console/requester)
+	ItemUnlock(requester.order_list, "Rcorp Rabbit Suit", /obj/item/clothing/suit/armor/ego_gear/rabbit/assault, 1000)
+	..()
+
 /datum/data/lc13research/multiphase
 	research_name = "Multiphase Weaponry"
 	research_desc = "L-Corp's sent us the blueprints for their bullets, and HQ wants it all in one package. The designs are drawn up but the energy requirement is massive for this project. We're going to need much more this time.."
@@ -52,7 +73,11 @@
 /datum/data/lc13research/experimental/ResearchEffect(obj/structure/representative_console/requester)
 	ItemUnlock(requester.order_list, "R Corp Rush Blade",	/obj/item/ego_weapon/city/rabbit_rush, 900)
 	ItemUnlock(requester.order_list, "R Corp Reindeer Staff",	/obj/item/ego_weapon/city/reindeer, 900)
+	ItemUnlock(requester.order_list, "R Corp Reindeer Captain Staff ", /obj/item/ego_weapon/city/reindeer/captain, 2400)
 	..()
+
+
+
 //4th and 5th pack locks
 /datum/data/lc13research/fourthpack
 	research_name = "4th Pack"
