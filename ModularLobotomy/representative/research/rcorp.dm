@@ -73,7 +73,7 @@
 /datum/data/lc13research/experimental/ResearchEffect(obj/structure/representative_console/requester)
 	ItemUnlock(requester.order_list, "R Corp Rush Blade",	/obj/item/ego_weapon/city/rabbit_rush, 900)
 	ItemUnlock(requester.order_list, "R Corp Reindeer Staff",	/obj/item/ego_weapon/city/reindeer, 900)
-	ItemUnlock(requester.order_list, "R Corp Reindeer Captain Staff ", /obj/item/ego_weapon/city/reindeer/captain, 1200)
+	ItemUnlock(requester.order_list, "R Corp Reindeer Captain Staff ", /obj/item/ego_weapon/city/reindeer/captain, 2400)
 	..()
 
 
