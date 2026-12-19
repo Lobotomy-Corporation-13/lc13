@@ -37,11 +37,15 @@
 	maptype = list("wonderlabs", "fixers", "lcorp_city", "city")
 	job_important = "You are the town doctor, visit your clinic to the east of town and start healing peopl who come in. You must charge money for your services."
 
+/datum/job/doctor/New()
+	. = ..()
+	if(SSmaptype.maptype == "city")
+		trusted_only = TRUE
+
 /datum/job/doctor/after_spawn(mob/living/carbon/human/H, mob/M, latejoin = FALSE)
 	..()
 	ADD_TRAIT(H, TRAIT_WORK_FORBIDDEN, JOB_TRAIT)
 	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
-
 
 /datum/outfit/job/doctor
 	name = "Doctor"
@@ -63,13 +67,30 @@
 
 
 //Doctor assistants
-/datum/job/doctor/nurse
+/datum/job/nurse
 	title = "Nurse"
 	selection_color = "#ccddee"
 	department_head = list("Doctor")
 	supervisors = "the doctor"
+	access = list(ACCESS_MEDICAL)
+	minimal_access = list(ACCESS_MEDICAL)
+	departments = DEPARTMENT_MEDICAL
+	paycheck = PAYCHECK_MEDIUM
+	paycheck_department = ACCOUNT_MED
+	outfit = /datum/outfit/job/nurse
 
-	outfit = /datum/outfit/job/doctor/nurse
+	roundstart_attributes = list(
+		FORTITUDE_ATTRIBUTE = 40,
+		PRUDENCE_ATTRIBUTE = 40,
+		TEMPERANCE_ATTRIBUTE = 40,
+		JUSTICE_ATTRIBUTE = 40
+	)
+
+
+
+	job_attribute_limit = 40
+
+	liver_traits = list(TRAIT_MEDICAL_METABOLISM)
 
 	//Authored slots, not faction slots. The Clinic faction used to open this
 	//and no longer owns it, so nothing else will.
@@ -81,13 +102,18 @@
 	maptype = list("wonderlabs", "fixers", "lcorp_city", "city",)
 	job_important = "You are an assistant to the town doctor, visit your clinic to the east of town and start healing people who come in. You must charge money for your services."
 
-/datum/outfit/job/doctor/nurse
+/datum/outfit/job/nurse
 	name = "Nurse"
-	jobtype = /datum/job/doctor/nurse
+	jobtype = /datum/job/nurse
 	belt = /obj/item/pda/medical
 	uniform = /obj/item/clothing/under/rank/medical/doctor/blue
 	head = /obj/item/clothing/head/beret/tegu/med
 	suit =  null
+
+/datum/job/nurse/after_spawn(mob/living/carbon/human/H, mob/M, latejoin = FALSE)
+	..()
+	ADD_TRAIT(H, TRAIT_WORK_FORBIDDEN, JOB_TRAIT)
+	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
 
 //Paramedic but with a gun
 /*/datum/job/doctor/fixer

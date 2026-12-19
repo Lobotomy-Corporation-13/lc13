@@ -4807,6 +4807,7 @@
 #include "ModularLobotomy\prosthetics\explosivearm.dm"
 #include "ModularLobotomy\prosthetics\extra_arm_implant.dm"
 #include "ModularLobotomy\prosthetics\fixertools.dm"
+#include "ModularLobotomy\prosthetics\ironbrotherhood.dm"
 #include "ModularLobotomy\prosthetics\mantis.dm"
 #include "ModularLobotomy\prosthetics\overdrive.dm"
 #include "ModularLobotomy\prosthetics\resurgence_core.dm"
