@@ -1,36 +1,37 @@
 //Technically its damage is pretty low for a piercer but the range is so high that it wraps around to being good
 /mob/living/simple_animal/hostile/rcorp_abno/hard/fire_bird
 	name = "The Firebird"
-	desc = "A large bird covered in searing flame, you are constantly burnt as it bathes you in light."
+	desc = "A large bird covered in searing flame, it's light rewards the brave and punishes the cowardly."
 	maxHealth = 2000
 	health = 2000
 	damage_coeff = list(RED_DAMAGE = 0.8, WHITE_DAMAGE = 0.4, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 2.0)
 	light_color = COLOR_LIGHT_ORANGE
-	light_range = 20
-	light_power = 20
+	light_range = 48
+	light_power = 25
 	original_abno = /mob/living/simple_animal/hostile/abnormality/fire_bird
 
 	var/pulse_cooldown
 	var/pulse_cooldown_time = 1 SECONDS
-	var/pulse_damage = 12
+	var/pulse_damage = 6
 	var/dash_cooldown
 	var/dash_cooldown_time = 5 SECONDS
 	var/obj/effect/proc_holder/ability/aimed/rca_dash/firebird/ourdash
 
 	abno_additional_instructions = "<h1>You are Alriune, A Rhino Piercer Role Abnormality.</h1><br>\
-		<b>|Burning Awe|: You will constantly emit brilliant light in a 20 tile range. \
+		<b>|Burning Awe|: You will constantly emit brilliant light in a 48 tile range. \
 		You are incapable of attacking others and instead rely on your 'Vivid Flame' and 'Feather of Honor' to do damage. <br>\
 		<br>\
 		|Vivid Flame|: All hostile humans within a 48 tile sightline of yourself will be burnt by you. \
-		This damage applies every second inflicting 12 RED damage to those in it's range. <br>\
+		This damage scales with distance, becoming stronger the farther away your opponent.\
+		The damage will start at 6.5 RED at melee range and reaching 30 RED at the maximum range. <br>\
 		<br>\
-		|Feather of Honor|: When attacked you will attempt to dash at your target. \<br>\
+		|Feather of Honor|: When attacked you will attempt to dash at your target. <br>\
 		This dash will leave a trail of fire and deal 20 damage to any hostile humans you hit. \
 		If your dash hits a insane target you will instead char them, this is a instant kill. \
 		<br>\
 		|Fervent Stoking|: Fire tiles left behind by your dash will set any that walk over it ablaze and will fade away in 3 seconds. \
 		These fire tiles inflict 8 firestacks on any humans that walk over, hostile or friendly. \
-		This afterburn will inflict small consistent chip BURN damage until is extinguished, rolled out or naturally expires. .</b>"
+		This afterburn will inflict small consistent chip BURN damage until is extinguished, rolled out or naturally expires. </b>"
 
 //Initialize
 /mob/living/simple_animal/hostile/rcorp_abno/hard/fire_bird/Initialize()
@@ -53,7 +54,8 @@
 	pulse_cooldown = world.time + pulse_cooldown_time
 	for(var/mob/living/carbon/human/L in livinginview(48, src))
 		if(!faction_check_mob(L))
-			L.deal_damage(pulse_damage, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
+			var/distance_increase = get_dist(src, L) * 0.5 //the further you are the more fbird hurts, be brave
+			L.deal_damage((pulse_damage + distance_increase), RED_DAMAGE, src, attack_type = (ATTACK_TYPE_SPECIAL))
 
 /mob/living/simple_animal/hostile/rcorp_abno/hard/fire_bird/proc/retaliatedash()
 	if(dash_cooldown > world.time)
@@ -103,8 +105,8 @@
 		var/list/new_hits = HurtInTurf(ourthing, U, list(), dash_damage, WHITE_DAMAGE, hurt_mechs = TRUE, flags = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 		var/flicks = FALSE
 		for(var/mob/living/L in new_hits)//damage applied to targets in range
-			visible_message(span_boldwarning("[src] blazes through [L]!"))
-			if(ourthing.faction_check_mob(L))
+			if(!ourthing.faction_check_mob(L))
+				visible_message(span_boldwarning("[src] blazes through [L]!"))
 				L.deal_damage(dash_damage, FIRE, ourthing, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 				if(ishuman(L))
 					var/mob/living/carbon/human/H = L
