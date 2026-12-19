@@ -5740,6 +5740,10 @@
 /obj/structure/closet/secure_closet/discipline,
 /turf/open/floor/pod,
 /area/department_main/discipline)
+"LG" = (
+/obj/machinery/announcement_system,
+/turf/open/floor/circuit/telecomms/mainframe,
+/area/facility_hallway/south)
 "LJ" = (
 /obj/structure/filingcabinet/wawinfo{
 	pixel_x = -11
@@ -31028,7 +31032,7 @@ Lg
 TM
 yO
 Km
-Ne
+Km
 Ne
 Ne
 Ne
@@ -31284,8 +31288,8 @@ Km
 dp
 Ky
 pO
+LG
 Km
-Ne
 Ne
 Ne
 Ne
@@ -31542,7 +31546,7 @@ IF
 iJ
 Jg
 Km
-Ne
+Km
 Ne
 Ne
 Ne

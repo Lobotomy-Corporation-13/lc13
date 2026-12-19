@@ -4557,6 +4557,10 @@
 	},
 /turf/open/floor/carpet/royalblue,
 /area/department_main/command)
+"HX" = (
+/obj/machinery/announcement_system,
+/turf/open/floor/circuit/telecomms/mainframe,
+/area/facility_hallway/south)
 "Ib" = (
 /obj/machinery/door/airlock/vault{
 	name = "Shelter From The 27th Of March containment zone"
@@ -47083,7 +47087,7 @@ kj
 vT
 do
 Kn
-ZL
+Kn
 ZL
 ZL
 ZL
@@ -47339,8 +47343,8 @@ Kn
 Uh
 Jp
 QZ
+HX
 Kn
-ZL
 ZL
 ZL
 ZL
@@ -47597,7 +47601,7 @@ EM
 uA
 mn
 Kn
-ZL
+Kn
 ZL
 ZL
 ZL
