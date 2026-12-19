@@ -276,21 +276,42 @@
 /obj/item/ego_weapon/mini/hearse
 	name = "hearse"
 	desc = "That bastard's still alive out there..."
+	special = "Use in hand to swap between heavy and mobile stances. Heavy Stance increases damage, stuntime, knockback and decreases attack speed."
 	icon_state = "hearse"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/limbus_righthand.dmi'
-	force = 33				//Lots of damage, way less DPS
+	force = 22				//Can buff itself
 	damtype = WHITE_DAMAGE
 
-	attack_speed = 2 // Really Slow
+	attack_speed = 1.2 // Kinda Slow
 	attack_verb_continuous = list("smashes", "bludgeons", "crushes")
 	attack_verb_simple = list("smash", "bludgeon", "crush")
+
+	var/heavy
+
+/obj/item/ego_weapon/mini/hearse/attack_self(mob/living/carbon/user)
+	..()
+	if(heavy)
+		heavy = FALSE
+		to_chat(user, span_danger("You swap to a mobile stance."))
+		force = 22
+		stuntime = 0
+		knockback = null
+		attack_speed = 1.2
+	else
+		heavy = TRUE
+		to_chat(user, span_danger("You swap to a heavy stance."))
+		force = 35
+		stuntime = 5
+		knockback = KNOCKBACK_HEAVY
+		attack_speed = 2
+
 
 /obj/item/ego_weapon/shield/hearse
 	name = "hearse"
 	desc = "Call me Ishmael."
-	special = "This weapon has a slow attack speed and deals atrocious damage."
+	special = "Hit the Hearse Mace on the shield to apply ."
 	icon_state = "hearse_shield"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
@@ -306,6 +327,22 @@
 	block_duration = 3 SECONDS
 	block_cooldown = 3 SECONDS
 	block_sound_volume = 30
+
+/obj/item/ego_weapon/shield/hearse/attackby(obj/item/I, mob/living/user, params)
+	. = ..()
+	if(I.type != /obj/item/ego_weapon/mini/hearse)
+		attack_hand(user)
+		return
+
+	if(!do_after(user, 20, src))	//use in hand to cast
+		return
+
+	playsound(user.loc, 'sound/effects/shieldbash.ogg', 50, TRUE)
+	for(var/mob/living/L in range(6, get_turf(user)))
+		if(ishuman(L))
+			return
+		L.apply_lc_fragile(3)
+
 
 
 
