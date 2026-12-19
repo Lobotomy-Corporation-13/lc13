@@ -53,6 +53,7 @@
  * Easy define for html button format.
  * Place a <br> after this to make the buttons not be right next to eachother.
  * WARNING: Only works if the proc is returning nothing or has no returns.
+ * Note: Button_controller needs to be a REF() to the console or machine calling it
  */
 #define GENERAL_BUTTON(button_controller,topic,returned_value,button_text) . += " <A href='byond://?src=[button_controller];[topic]=[returned_value]'>[button_text]</A>"
 

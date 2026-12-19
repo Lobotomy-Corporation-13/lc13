@@ -132,6 +132,10 @@
 "t" = (
 /turf/open/floor/carpet/purple,
 /area/city/antag_base)
+"u" = (
+/obj/machinery/influence_console,
+/turf/open/floor/carpet/purple,
+/area/city/antag_base)
 "v" = (
 /obj/structure/chair/plastic{
 	dir = 4
@@ -513,7 +517,7 @@ V
 t
 U
 n
-t
+u
 "}
 (14,1,1) = {"
 R
