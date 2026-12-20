@@ -36,8 +36,8 @@
 	icon_living = "gwyliwr_nos"
 	icon_dead = "gwyliwr_nos"
 	del_on_death = FALSE
-	maxHealth = 3000
-	health = 3000
+	maxHealth = 4000
+	health = 4000
 	pixel_x = -32
 	base_pixel_x = -32
 	gender = MALE
@@ -79,7 +79,7 @@
 	var/list/reaper_cap = list(0, 2, 4, 6, 8)
 	var/list/crow_cap = list(0, 1, 2, 3, 4)
 	var/next_reaper = 0
-	var/reaper_range = 8
+	var/reaper_range = 3
 	var/reaper_spread = 4
 	var/reaper_followers = 8
 	var/list/issue_pool = list("furnace", "radiator", "generator", "stove", "pump", "heater")
