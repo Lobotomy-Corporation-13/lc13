@@ -6,6 +6,8 @@
 	resistance_flags = INDESTRUCTIBLE
 	var/datum/picture/current_picture
 	var/current_scribble
+	// The current picture as base64, converted once when it is handed in
+	var/current_photo_data
 	// This holds a list of paths of the distortions within the current_picture
 	// The reason we are storing paths instead of mobs, is due to distortions
 	// deleting themselves on death. So if someone takes a photo and then the distortion
@@ -28,6 +30,12 @@
 	var/upload_cost = 500
 	// Ahn charged to unlock one record for one player
 	var/unlock_cost = 500
+	// Most records one file can hold, closed ones included
+	var/max_records = 20
+	// Shared by everyone at this console, so file operations cannot be spammed
+	var/action_delay = 1 SECONDS
+	// The world.time at which the console takes its next action
+	var/next_action = 0
 	// Maps a ckey to the list of entry numbers that player unlocked this round. Not saved.
 	var/list/unlocked = list()
 	// Ckeys of admins who chose to see every record without unlocking. Not saved.
@@ -79,7 +87,12 @@
 	if(!length(found))
 		to_chat(user, span_warning("[src] finds no Distortion in [photo]."))
 		return TRUE
+	if(world.time < next_action)
+		to_chat(user, span_warning("[src] is still processing."))
+		return TRUE
+	next_action = world.time + action_delay
 	current_picture = photo.picture
+	current_photo_data = icon2base64(current_picture.picture_image)
 	current_scribble = photo.scribble
 	current_distortions = found
 	chosen_distortion = length(found) == 1 ? found[1] : null
@@ -98,7 +111,7 @@
 /obj/machinery/computer/distortion_registry/ui_static_data(mob/user)
 	var/list/data = list()
 	//Sending over the current picture and the current distortions to the UI!
-	data["photo"] = current_picture ? icon2base64(current_picture.picture_image) : null
+	data["photo"] = current_photo_data
 	data["distortion_count"] = length(current_distortions)
 	data["picture_ref"] = current_picture ? REF(current_picture) : null
 	// We are also sending over the limits here, so we don't have to adjust DistortionRegistry.js directly
@@ -269,11 +282,11 @@
 	var/obj/item/card/id/ID = payer.get_idcard(FALSE)
 	if(!ID?.registered_account)
 		to_chat(user, span_warning("You need to wear an ID card with a bank account."))
-		playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
+		user.playsound_local(get_turf(src), 'sound/machines/terminal_error.ogg', 40, TRUE)
 		return FALSE
 	if(!ID.registered_account.has_money(cost))
 		to_chat(user, span_warning("That costs [cost] ahn. Insufficient funds."))
-		playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
+		user.playsound_local(get_turf(src), 'sound/machines/terminal_error.ogg', 40, TRUE)
 		return FALSE
 	ID.registered_account.adjust_money(-cost)
 	return TRUE
@@ -310,9 +323,15 @@
 	// Ghosts may only switch the admin view and browse files
 	if(isobserver(usr) && action != "toggle_see_all" && action != "view_file")
 		return
+	// Every action but changing tabs reads files or rebuilds the window
+	if(action != "tab_click")
+		if(world.time < next_action)
+			to_chat(usr, span_warning("[src] is still processing."))
+			return
+		next_action = world.time + action_delay
 	if(action == "view_file")
 		viewed_files[usr.ckey] = text2num(params["number"])
-		playsound(src, 'sound/machines/terminal_select.ogg', 30, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_select.ogg', 30, TRUE)
 		update_static_data(usr)
 		return TRUE
 	if(action == "choose")
@@ -322,16 +341,16 @@
 		if(!current_picture || !ISINRANGE(index, 1, length(current_distortions)))
 			return
 		chosen_distortion = current_distortions[index]
-		playsound(src, 'sound/machines/terminal_select.ogg', 30, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_select.ogg', 30, TRUE)
 		update_static_data_for_all_viewers()
 		return TRUE
 	if(action == "tab_click")
-		playsound(src, 'sound/machines/terminal_button01.ogg', 30, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_button01.ogg', 30, TRUE)
 		return TRUE
 	if(action == "toggle_see_all")
 		if(!check_rights_for(usr.client, R_ADMIN))
 			return
-		playsound(src, 'sound/machines/terminal_button03.ogg', 30, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_button03.ogg', 30, TRUE)
 		if(usr.ckey in see_all)
 			see_all -= usr.ckey
 		else
@@ -352,7 +371,7 @@
 			my_unlocked = list()
 			unlocked[usr.ckey] = my_unlocked
 		my_unlocked += entry
-		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 40, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_prompt_confirm.ogg', 40, TRUE)
 		to_chat(usr, span_notice("Record unlocked. [unlock_cost] ahn charged."))
 		update_static_data(usr)
 		return TRUE
@@ -367,7 +386,7 @@
 		var/list/removing_records = removing_file["records"]
 		removing_records -= list(removing)
 		log_admin("[key_name(usr)] permanently removed distortion registry record [entry].")
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 40, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_prompt_deny.ogg', 40, TRUE)
 		SaveArchive()
 		update_static_data_for_all_viewers()
 		return TRUE
@@ -377,7 +396,7 @@
 			return
 		var/closed_by = usr.ckey == closing["ckey"] ? "its author" : "admin [usr.ckey]"
 		closing["closed"] = list("by" = closed_by, "round" = GLOB.round_id)
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 40, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_prompt_deny.ogg', 40, TRUE)
 		SaveArchive()
 		update_static_data_for_all_viewers()
 		return TRUE
@@ -403,7 +422,7 @@
 			record_votes -= usr.ckey
 		else
 			record_votes[usr.ckey] = value
-		playsound(src, 'sound/machines/terminal_button05.ogg', 30, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_button05.ogg', 30, TRUE)
 		SaveArchive()
 		update_static_data_for_all_viewers()
 		return TRUE
@@ -419,13 +438,13 @@
 			// There is a limit for how long it can be, in order to prevent players from messing up the UI.
 			var/text = trim(params[key], (key == "name" ? name_length : text_length) + 1)
 			if(!text)
-				playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
+				usr.playsound_local(get_turf(src), 'sound/machines/terminal_error.ogg', 40, TRUE)
 				to_chat(usr, span_warning("The record is incomplete. Fill in every field."))
 				return TRUE
 			// This checks for prohibited words, since this is going to be persistent across rounds, I am adding this extra check
 			// Used in code\modules\mob\living\living_say.dm, line 104
 			if(CHAT_FILTER_CHECK(text))
-				playsound(src, 'sound/machines/terminal_error.ogg', 40, TRUE)
+				usr.playsound_local(get_turf(src), 'sound/machines/terminal_error.ogg', 40, TRUE)
 				to_chat(usr, span_warning("The record contains a word prohibited in IC chat."))
 				return TRUE
 			record[key] = text
@@ -436,10 +455,21 @@
 		// ISINRANGE is a macro that just checks if a number is between 2 numbers.
 		if(!ISINRANGE(text2num(record["scale"]), 1, max_scale) || !ISINRANGE(text2num(record["district"]), 1, max_district))
 			return TRUE
+		var/list/target_file = files["[chosen_distortion]"]
+		if(target_file)
+			if(length(target_file["records"]) >= max_records)
+				usr.playsound_local(get_turf(src), 'sound/machines/terminal_error.ogg', 40, TRUE)
+				to_chat(usr, span_warning("That file is full."))
+				return TRUE
+			for(var/list/old_record in target_file["records"])
+				if(old_record["ckey"] == usr.ckey && !old_record["closed"])
+					usr.playsound_local(get_turf(src), 'sound/machines/terminal_error.ogg', 40, TRUE)
+					to_chat(usr, span_warning("You already have a record in that file. Close it first."))
+					return TRUE
 		if(!ChargeAhn(usr, upload_cost))
 			return TRUE
 		var/record_number = FileRecord(record, usr)
-		playsound(src, 'sound/machines/terminal_success.ogg', 50, TRUE)
+		usr.playsound_local(get_turf(src), 'sound/machines/terminal_success.ogg', 50, TRUE)
 		to_chat(usr, span_notice("Filed as record [record_number]. [upload_cost] ahn charged."))
 		return TRUE
 
@@ -472,6 +502,7 @@
 	SaveArchive()
 	current_picture = null
 	current_scribble = null
+	current_photo_data = null
 	current_distortions = list()
 	chosen_distortion = null
 	update_static_data_for_all_viewers()

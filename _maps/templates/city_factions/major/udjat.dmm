@@ -386,6 +386,13 @@
 	color = "#EDD956"
 	},
 /area/city/antag_base)
+"ep" = (
+/obj/structure/table/wood/fancy/black,
+/obj/item/paper_bin,
+/obj/item/pen,
+/obj/item/pen,
+/turf/open/floor/mineral/plastitanium,
+/area/city/antag_base)
 "gN" = (
 /obj/machinery/light{
 	dir = 8;
@@ -395,6 +402,16 @@
 /turf/open/floor/mineral/plastitanium{
 	color = "#EDD956"
 	},
+/area/city/antag_base)
+"jB" = (
+/obj/structure/filingcabinet,
+/obj/structure/filingcabinet{
+	pixel_x = -10
+	},
+/obj/structure/filingcabinet{
+	pixel_x = 10
+	},
+/turf/open/floor/mineral/plastitanium,
 /area/city/antag_base)
 "se" = (
 /obj/machinery/light{
@@ -542,7 +559,7 @@ aT
 aT
 aW
 aa
-au
+ep
 aT
 au
 ax
@@ -555,7 +572,7 @@ ay
 aT
 aU
 aa
-au
+jB
 aT
 aT
 aT
