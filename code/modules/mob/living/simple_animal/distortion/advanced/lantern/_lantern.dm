@@ -84,9 +84,9 @@ If 2 more full logos are given, it will undistort.
 	var/list/people_in_territory = list()
 	// humans with awareness, and how much they have it. Looks like this in game:
 	// awareness = list(
-	//    "Alice Moreau" = 100,
-    //    "Ben Okafor" = 46.5,
-    //    "Carla Vance" = 0,
+	//	"Alice Moreau" = 100,
+	//	"Ben Okafor" = 46.5,
+	//	"Carla Vance" = 0,
 	// )
 	var/list/awareness = list()
 	var/awareness_max = 100
