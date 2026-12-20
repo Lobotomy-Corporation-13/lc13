@@ -249,27 +249,56 @@
 /obj/item/ego_weapon/revenge
 	name = "revenge"
 	desc = "I have not broken your heart - YOU have; and in breaking it, you have broken mine."
+	special = "Gains Revenge every time the user is attacked by a different opponent. \
+					As Revenge increases, so does damage. \
+					At above 10 Count, deals white damage to the user. \
+					Use in hand to clear all revenge and recover sanity."
 	icon_state = "revenge"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/limbus_righthand.dmi'
 	force = 35
 	attack_speed = 1.6
+	knockback = KNOCKBACK_LIGHT
 	damtype = BLACK_DAMAGE
 
 	attack_verb_continuous = list("beats", "smacks")
 	attack_verb_simple = list("beat", "smack")
+	var/revenge = 0
+	var/list/revenge_list = list()
+
+/obj/item/ego_weapon/revenge/examine(mob/user)
+	. = ..()
+	. += span_notice("Revenge: [revenge]/30.")
 
 /obj/item/ego_weapon/revenge/attack(mob/living/target, mob/living/user)
+	//Gains 1.3 Damage per Revenge
+	var/revenge_bonus = revenge * 1.2
+
+		//And a bigger bonus
+	if(revenge>=10)
+		revenge_bonus *= 1.4
+		user.deal_damage(revenge_bonus, WHITE_DAMAGE, flags = (DAMAGE_FORCED), attack_type = (ATTACK_TYPE_STATUS))
+	force = initial(force) + revenge_bonus
 	. = ..()
-	if(!.)
-		return FALSE
-	var/atom/throw_target = get_edge_target_turf(target, user.dir)
-	if(!target.anchored)
-		var/whack_speed = (prob(60) ? 1 : 4)
-		target.throw_at(throw_target, rand(1, 2), whack_speed, user)
 
+/obj/item/ego_weapon/revenge/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
+	if(attack_type == MELEE_ATTACK)
+		//So players don't fucking just hit each other a bunch of times.
+		revenge_list |= hitby
+		revenge = min(length(revenge_list), 30)
 
+/obj/item/ego_weapon/revenge/attack_self(mob/living/carbon/human/user)
+	..()
+	if(!revenge)
+		return
+
+	to_chat(user, span_notice("You begin to clear revenge."))
+	if(!do_after(user, 30, src))	//use in hand to cast
+		return
+
+	user.adjustSanityLoss(-revenge * 2)	//Heal the sanity
+	new /obj/effect/temp_visual/heal(get_turf(user), "#6E6EFF")
 
 /obj/item/ego_weapon/mini/hearse
 	name = "hearse"
@@ -326,15 +355,25 @@
 	block_cooldown = 3 SECONDS
 	block_sound_volume = 30
 
+	var/active
+
 /obj/item/ego_weapon/shield/hearse/attackby(obj/item/I, mob/living/user, params)
 	. = ..()
 	if(I.type != /obj/item/ego_weapon/mini/hearse)
 		attack_hand(user)
 		return
 
-	if(!do_after(user, 20, src))	//use in hand to cast
+	//The first thing players will do is spam it.
+	if(active)
 		return
 
+	active = TRUE
+
+	if(!do_after(user, 20, src))	//use in hand to cast
+		active = FALSE
+		return
+
+	active = FALSE
 	playsound(user.loc, 'sound/effects/shieldbash.ogg', 50, TRUE)
 	for(var/mob/living/L in range(6, get_turf(user)))
 		if(ishuman(L))
