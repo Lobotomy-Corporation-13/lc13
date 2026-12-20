@@ -39,8 +39,6 @@
 
 	return ..()
 
-
-
 /obj/item/ego_weapon/shield/parry/walpurgisnacht
 	name = "walpurgisnacht"
 	desc = "Man errs so long as he strives."
@@ -311,7 +309,7 @@
 /obj/item/ego_weapon/shield/hearse
 	name = "hearse"
 	desc = "Call me Ishmael."
-	special = "Hit the Hearse Mace on the shield to apply ."
+	special = "Hit the Hearse Mace on the shield to apply fragile to non-humans around the user."
 	icon_state = "hearse_shield"
 	icon = 'icons/obj/limbus_weapons.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/limbus_lefthand.dmi'
