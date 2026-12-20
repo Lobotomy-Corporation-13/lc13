@@ -29,9 +29,6 @@
 	},
 /turf/open/floor/mineral/silver,
 /area/city/alleyway_room)
-"ah" = (
-/turf/closed/indestructible/city/window,
-/area/city/clinic)
 "aj" = (
 /obj/machinery/light{
 	dir = 1
@@ -1829,10 +1826,6 @@
 /area/city/alleyway_room)
 "tV" = (
 /turf/open/floor/city/interior/clinictile,
-/area/city/clinic)
-"tW" = (
-/obj/machinery/door/city/clinic/glass,
-/turf/open/floor/plasteel/white,
 /area/city/clinic)
 "tY" = (
 /obj/structure/chair/stool/bar{
@@ -28288,7 +28281,7 @@ Jr
 Jr
 Jr
 Jr
-Jr
+hR
 Gv
 bX
 IX
@@ -28545,7 +28538,7 @@ RC
 Mu
 RC
 jt
-Jr
+hR
 Gv
 bX
 IX
@@ -28802,7 +28795,7 @@ RC
 RC
 RC
 Ww
-Jr
+hR
 Gv
 bX
 dT
@@ -29059,7 +29052,7 @@ RC
 RC
 RC
 Ww
-ah
+hR
 Gv
 bX
 IX
@@ -29316,7 +29309,7 @@ HM
 HM
 HM
 PS
-ah
+hR
 Gv
 bX
 IX
@@ -29573,7 +29566,7 @@ RC
 zo
 zo
 zo
-ah
+hR
 Gv
 bX
 mY
@@ -29830,7 +29823,7 @@ RC
 RC
 RC
 RC
-ah
+hR
 Gv
 bX
 IX
@@ -30087,7 +30080,7 @@ RC
 RC
 RC
 Ys
-Jr
+hR
 Gv
 GI
 GI
@@ -30344,7 +30337,7 @@ yC
 vP
 RC
 RC
-tW
+hR
 Gv
 bX
 dT
@@ -30601,7 +30594,7 @@ iV
 lJ
 Of
 RC
-Jr
+hR
 FU
 bX
 IX
@@ -30858,7 +30851,7 @@ na
 JM
 RC
 KP
-ah
+hR
 Gv
 bX
 IX
@@ -31115,7 +31108,7 @@ RC
 RC
 RC
 Ys
-ah
+hR
 Gv
 bX
 dT
@@ -31372,7 +31365,7 @@ RC
 RC
 RC
 RC
-ah
+hR
 Gv
 bX
 IX
@@ -31629,7 +31622,7 @@ RC
 ye
 rj
 rj
-Jr
+hR
 Gv
 bX
 IX
@@ -31886,7 +31879,7 @@ HU
 Jr
 Jr
 Jr
-Jr
+hR
 Gv
 bX
 dT
@@ -32143,7 +32136,7 @@ Ds
 EO
 uk
 RC
-Jr
+hR
 pw
 bX
 IX
@@ -32400,7 +32393,7 @@ RC
 RC
 RC
 RC
-Jr
+hR
 Gv
 bX
 IX
@@ -32657,7 +32650,7 @@ RC
 RC
 RC
 RC
-Jr
+hR
 Gv
 bX
 dT
@@ -32914,7 +32907,7 @@ CM
 LH
 wD
 RC
-Jr
+hR
 de
 bX
 IX
@@ -33171,7 +33164,7 @@ Jr
 Jr
 Jr
 Jr
-Jr
+hR
 Gv
 bX
 IX
@@ -33428,7 +33421,7 @@ rD
 rD
 rD
 rD
-Jr
+hR
 Gv
 bX
 dT
