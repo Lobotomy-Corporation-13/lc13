@@ -899,6 +899,8 @@ GLOBAL_LIST_EMPTY(marked_players)
 
 // Called by automated_action and causes the AI to go idle if it returns false. This proc is pretty big.
 /mob/living/simple_animal/hostile/proc/MoveToTarget(list/possible_targets)
+	if(!can_act)
+		return TRUE
 	stop_automated_movement = 1
 	/*Stop automated movement is only used for wander code.
 		The two checks after this are if we dont have a
@@ -1227,6 +1229,9 @@ GLOBAL_LIST_EMPTY(marked_players)
 	patience_last_interaction = world.time
 
 /mob/living/simple_animal/hostile/proc/LosePatience()
+	// FindTarget() finds nothing while can_act is FALSE, check again once free
+	if(!can_act)
+		return
 	if(!FindTarget())
 		LoseTarget()
 
