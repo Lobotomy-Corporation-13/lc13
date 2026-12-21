@@ -29,12 +29,6 @@
 	},
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
-"al" = (
-/obj/structure/sigsystem/connector{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
-/area/city/outskirtsfactory)
 "ar" = (
 /obj/structure/closet/crate,
 /turf/open/floor/facility/dark,
@@ -705,12 +699,6 @@
 	},
 /turf/open/floor/circuit/red,
 /area/city/outskirtsfactory)
-"pY" = (
-/obj/structure/sigsystem/connector{
-	dir = 8
-	},
-/turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
 "qg" = (
 /obj/effect/decal/cleanable/blood/footprints,
 /obj/machinery/door/poddoor/shutters/indestructible{
@@ -1206,12 +1194,6 @@
 	name = "asphalt"
 	},
 /area/city/outskirtsfactory)
-"Bh" = (
-/obj/structure/sigsystem/connector{
-	dir = 4
-	},
-/turf/open/floor/mineral/plastitanium/red,
-/area/city/outskirtsfactory)
 "BI" = (
 /obj/machinery/light{
 	dir = 4;
@@ -1379,9 +1361,7 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "DY" = (
-/obj/structure/sigsystem/deployer{
-	atom_path = /mob/living/simple_animal/hostile/ordeal/grungeon_spawner
-	},
+/mob/living/simple_animal/hostile/ordeal/grungeon_spawner,
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Ed" = (
@@ -1570,16 +1550,6 @@
 	resistance_flags = 64
 	},
 /turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
-"Hg" = (
-/obj/machinery/light/small{
-	dir = 4;
-	bulb_colour = "#FF3232"
-	},
-/obj/structure/sigsystem/connector{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Hi" = (
 /turf/open/floor/mineral/gold,
@@ -1801,13 +1771,6 @@
 	},
 /obj/machinery/light/small,
 /turf/open/floor/pod/dark,
-/area/city/outskirtsfactory)
-"Lj" = (
-/obj/structure/sigsystem/connector/split{
-	dir = 4;
-	happens_once = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Lm" = (
 /obj/machinery/door/poddoor/shutters/indestructible{
@@ -2040,16 +2003,6 @@
 	},
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
-"RH" = (
-/obj/machinery/light/small{
-	dir = 8;
-	bulb_colour = "#FF3232"
-	},
-/obj/structure/sigsystem/connector{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
-/area/city/outskirtsfactory)
 "RK" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/mineral/plastitanium,
@@ -2059,12 +2012,6 @@
 	signal_code = 26
 	},
 /turf/closed/indestructible/syndicate,
-/area/city/outskirtsfactory)
-"RU" = (
-/obj/structure/sigsystem/deployer{
-	atom_path = "/mob/living/simple_animal/hostile/ordeal/grungeon_spawner"
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Sc" = (
 /obj/structure/sigsystem/tower{
@@ -2426,12 +2373,6 @@
 	dir = 4
 	},
 /obj/item/tresmetal,
-/turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
-"XC" = (
-/obj/structure/sigsystem/connector{
-	dir = 4
-	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "XW" = (
@@ -5796,14 +5737,14 @@ xE
 xE
 xE
 DY
-RH
-al
-al
-RH
-al
-bS
-bS
-bS
+nQ
+fT
+fT
+nQ
+fT
+xE
+xE
+xE
 Pn
 Pn
 Pn
@@ -5900,7 +5841,7 @@ sJ
 fT
 fT
 fT
-DP
+xE
 xE
 Pn
 Pn
@@ -5997,7 +5938,7 @@ sJ
 sJ
 sJ
 fT
-fz
+fT
 xE
 xE
 Pn
@@ -6094,7 +6035,7 @@ fT
 fT
 sJ
 sJ
-fz
+fT
 fT
 xE
 Za
@@ -6191,7 +6132,7 @@ sJ
 fT
 fT
 sJ
-pY
+sJ
 fT
 CZ
 DP
@@ -6288,7 +6229,7 @@ sJ
 sJ
 fT
 fT
-pY
+sJ
 sJ
 Ka
 DP
@@ -6385,7 +6326,7 @@ fT
 xE
 xE
 fT
-fz
+fT
 sJ
 fz
 qr
@@ -6482,7 +6423,7 @@ fT
 fT
 xE
 GE
-fz
+fT
 sJ
 fz
 bS
@@ -6579,7 +6520,7 @@ sJ
 fT
 fT
 sJ
-fz
+fT
 TW
 dl
 DP
@@ -6676,7 +6617,7 @@ sJ
 sJ
 fT
 sJ
-fz
+fT
 TW
 fT
 gS
@@ -6773,7 +6714,7 @@ dU
 sJ
 fT
 sJ
-Lj
+fT
 BL
 zF
 Hm
@@ -6870,7 +6811,7 @@ sJ
 sJ
 fT
 sJ
-Bh
+fT
 yM
 fT
 eH
@@ -6967,7 +6908,7 @@ sJ
 fT
 fT
 sJ
-Bh
+fT
 yM
 dl
 xE
@@ -7064,7 +7005,7 @@ fT
 fT
 xE
 GE
-Bh
+fT
 sJ
 fT
 xE
@@ -7161,7 +7102,7 @@ fT
 xE
 xE
 fT
-Bh
+fT
 sJ
 fT
 IF
@@ -7258,7 +7199,7 @@ sJ
 sJ
 fT
 fT
-XC
+sJ
 sJ
 fT
 xE
@@ -7355,7 +7296,7 @@ sJ
 fT
 fT
 sJ
-XC
+sJ
 fT
 CZ
 xE
@@ -7452,7 +7393,7 @@ fT
 fT
 sJ
 sJ
-Bh
+fT
 fT
 xE
 xE
@@ -7549,7 +7490,7 @@ sJ
 sJ
 sJ
 fT
-Bh
+fT
 xE
 xE
 Pn
@@ -7646,7 +7587,7 @@ sJ
 fT
 fT
 fT
-xI
+xE
 xE
 Pn
 Pn
@@ -7735,15 +7676,15 @@ Pn
 xE
 xE
 xE
-RU
-Hg
-al
-al
-Hg
-al
-bS
-bS
-bS
+DY
+mV
+fT
+fT
+mV
+fT
+xE
+xE
+xE
 Pn
 Pn
 Pn
