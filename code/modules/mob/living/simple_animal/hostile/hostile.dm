@@ -1023,8 +1023,6 @@ GLOBAL_LIST_EMPTY(marked_players)
 /mob/living/simple_animal/hostile/proc/TakeAim(atom/shootem)
 	if(!shootem)
 		return FALSE
-	if(!can_act) //Prevents enemies from firing while they're affected by can_act
-		return FALSE
 	/*
 	* ranged cooldown has to be a minimum of 1 second because the npcpool
 	* only procs once per 2 seconds and this cooldown cannot cause it to
