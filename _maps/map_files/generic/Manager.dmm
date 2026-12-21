@@ -1213,6 +1213,10 @@
 	pixel_y = -6;
 	pixel_x = -5
 	},
+/obj/item/ego_weapon/painprocess{
+	pixel_y = 11;
+	pixel_x = -13
+	},
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "jn" = (
