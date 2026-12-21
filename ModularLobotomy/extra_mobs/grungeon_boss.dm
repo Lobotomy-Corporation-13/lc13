@@ -19,9 +19,10 @@
 	mob_biotypes = MOB_ROBOTIC
 	maxHealth = 12500
 	health = 12500
-	melee_damage_lower = 15
-	melee_damage_upper = 15
+	melee_damage_lower = 25
+	melee_damage_upper = 25
 	ranged = TRUE
+	enablePB = TRUE
 	damage_coeff = list(RED_DAMAGE = 0.6, WHITE_DAMAGE = 1, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 1)
 	butcher_results = list(/obj/item/food/meat/slab/robot = 22)
 	guaranteed_butcher_results = list(/obj/item/food/meat/slab/robot = 16, /obj/item/head_trophy/grungeon_cell = 1, /obj/item/keycard/grungeon = 1)
@@ -29,7 +30,7 @@
 	offsets_pixel_x = list("south" = -96, "north" = -96, "west" = -96, "east" = -96)
 	damage_effect_scale = 1.25
 	ranged_cooldown_time = 30
-	rapid = 50
+	rapid = 40
 	rapid_fire_delay = 0.4
 	projectilesound = 'sound/weapons/gun/smg/shot.ogg'
 	casingtype = /obj/item/ammo_casing/caseless/soda_mini
@@ -91,12 +92,16 @@
 		return FALSE
 	playsound(src, 'sound/magic/clockwork/invoke_general.ogg', 200, TRUE, 2)
 	napalm_cooldown = (world.time+napalm_cd_duration)
+	can_act = FALSE
 	SLEEP_CHECK_DEATH(12)
 	dir_shots(GLOB.cardinals)
 	dir_shots(GLOB.diagonals)
+	can_act = TRUE
 	return TRUE
 
 /mob/living/simple_animal/hostile/ordeal/grungeon_boss/AttackingTarget() //AoE attack to shove people far enough away that the boss can get their other attacks off//
+	if(!can_act)
+		return
 	can_act = FALSE
 	playsound(get_turf(src), attack_sound, 200, 0, 3)
 	SLEEP_CHECK_DEATH(15)

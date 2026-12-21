@@ -136,6 +136,7 @@
 	attack_sound = 'sound/effects/ordeals/green/saw.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
 	ranged = 1
+	enablePB = TRUE
 	ranged_cooldown_time = 15
 	projectiletype = /obj/projectile/ego_bullet/grungeon_rocket
 	projectilesound = 'sound/weapons/ego/cannon.ogg'
