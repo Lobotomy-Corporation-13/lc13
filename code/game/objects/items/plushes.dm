@@ -783,6 +783,17 @@
 	desc = "A plushie depicting an adorable ice fairy. It's cold to the touch."
 	icon_state = "fumo_cirno"
 
+/obj/item/toy/plush/director
+	name = "jang schna plushie"
+	desc = "A plushie depicting an idol, for some a saviour, for others a director."
+	icon_state = "jangschna"
+	squeak_override = list('sound/misc/yo_lunashi.ogg' = 1)
+
+/obj/item/toy/plush/director/menhera
+	name = "jang schna plushie"
+	desc = "A plushie depicting the degradation of the mind, the soul's innermost ruination in the form of an idol."
+	icon_state = "menhera"
+
 // Special
 /obj/item/toy/plush/bongy
 	name = "bongy plushie"
