@@ -53,7 +53,7 @@
 							JUSTICE_ATTRIBUTE = 40
 							)
 
-/obj/item/ego_weapon/city/district23/attack(mob/living/target, mob/living/carbon/human/user)
+/obj/item/ego_weapon/city/district23/attack(mob/living/target, mob/living/carbon/human/user)//I DON'T know if this overwrites the old heal
 	if(!CanUseEgo(user))
 		return
 	if(!(target.status_flags & GODMODE) && target.stat != DEAD)
@@ -67,7 +67,7 @@
 		user.adjustBruteLoss(-heal_amt)
 	..()
 
-/obj/item/ego_weapon/city/district23/prep_cook
+/obj/item/ego_weapon/city/district23/prep_cook//random 3rd guy
 	name = "district 23 meat tenderiser"
 	desc = "A meat tenderiser found in the backstreets of district 23. Looks brand new..."
 	special = "This weapon heals you on hit."
