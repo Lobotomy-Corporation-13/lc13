@@ -49,11 +49,10 @@
 	abno_additional_instructions = "<h1>You are Jangsan Tiger, A Tank Role Abnormality.</h1><br>\
 		<b>|Thick Fluffy Fur|: Projectiles will get stuck in your fur and cause zero harm if their damage is 300 or lower.<br>\
 		<br>\
-		|Plucked Flowers|: When attacking someone with 60 or lower on all stats you will bite their head off leading to instant death. <br>\
+		|Plucked Flowers|: Your fear ability causes any humans within 3 tile sightline of you to be paralyzed in fear.\
+		This fear causes armor-piercing WHITE damage and immobilize for 3 seconds.\
 		<br>\
-		|Beloved Mascot|: Your fear ability causes any targets with 60 stats or lower within 3 tile sightline of you to be paralyzed in fear.\
-		This fear causes armor-piercing WHITE damage and stun for 5 seconds, it is easily followed up by a bite.\
-		The fear ability will also mimic the voice of one random human being in a attempt to lure others into following you in the dark. \
+		|Beloved Mascot|: When using the fear ability it will mimic the voice of one random human being in a attempt to lure others into following you. \
 		</b>"
 
 //PLAYABLES ATTACKS
@@ -90,7 +89,7 @@
 /mob/living/simple_animal/hostile/rcorp_abno/easy/jangsan/proc/FearStun(mob/living/carbon/human/H)
 	H.apply_status_effect(/datum/status_effect/panicked_lvl_4)
 	H.adjustSanityLoss(30)
-	H.Immobilize(1 SECONDS)
+	H.Immobilize(3 SECONDS)
 	to_chat(target, span_warning("Is that what it really looks like? It's over... I can’t even move my legs..."))
 	return
 

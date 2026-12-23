@@ -86,30 +86,46 @@
 
 //Fifth Pack
 /obj/item/clothing/suit/armor/ego_gear/rabbit/raccoon
-	name = "\improper raccoon suit"
+	name = "\improper raccoon spy suit"
 	desc = "An armored combat suit worn by R-Corporation forwards reconnaissance units."
 	icon_state = "raccoon_armor"
 
 /obj/item/clothing/suit/armor/ego_gear/rabbit/raccooncap
-	name = "\improper raccoon leader suit"
+	name = "\improper raccoon captain suit"
 	desc = "An armored combat suit worn by R-Corporation forwards reconnaissance units. The large cloak helps break up the human form among the dark environments."
 	icon_state = "raccoon_captain"
 
 /obj/item/clothing/suit/armor/ego_gear/rabbit/roadrunner
-	name = "\improper roadrunner suit"
+	name = "\improper roadrunner skirmisher suit"
 	desc = "An armored combat suit worn by R-Corporation skirmishers."
 	icon_state = "roadrunner"
 	slowdown = -0.25
 
 /obj/item/clothing/suit/armor/ego_gear/rabbit/roadrunnercap
 	name = "\improper roadrunner captain suit"
-	desc = "An armored combat suit worn by R-Corporation skirmishers."
+	desc = "An armored combat suit worn by R-Corporation skirmishers. The long blades leave the impression of a orange flash as it's wearer strides along the field."
 	icon_state = "roadrunner_captain"
 	slowdown = -0.25
 
+/obj/item/clothing/suit/armor/ego_gear/rabbit/rooster
+	name = "\improper rooster suit"
+	desc = "An armored combat suit worn by R-Corporation weapons teams."
+	icon_state = "rooster_overwatch"
+
+//reminder to make rooster breacher and cap have footstep sounds and maybe higher armor/slowdown
+/obj/item/clothing/suit/armor/ego_gear/rabbit/roosterbreacher
+	name = "\improper rooster breacher suit"
+	desc = "An armored combat suit worn by R-Corporation weapons teams."
+	icon_state = "rooster_breacher"
+
+/obj/item/clothing/suit/armor/ego_gear/rabbit/roostercap
+	name = "\improper rooster captain suit"
+	desc = "An armored combat suit worn by R-Corporation weapons teams. The heavy armor of these suits makes even the smallest form seem as grand as a rhino."
+	icon_state = "rooster_captain"
+
 /obj/item/clothing/suit/armor/ego_gear/rabbit/rat
-	name = "\improper rat suit"
-	desc = "An armored combat suit worn by R-Corporation skirmishers."
+	name = "\improper rat forlorn suit"
+	desc = "An armored combat suit worn by R-Corporation disposables."
 	icon_state = "rat"
 
 //Rabbit specific NVs that break on removal

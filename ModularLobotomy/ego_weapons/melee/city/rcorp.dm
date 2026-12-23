@@ -181,7 +181,7 @@
 	//None of these fucking guys can use Rcorp guns
 	var/list/banned_roles = list("Raven Squad Captain", "Reindeer Squad Captain","Rhino Squad Captain",
 		"R-Corp Berserker Reindeer","R-Corp Medical Reindeer","R-Corp Gunner Rhino","R-Corp Hammer Rhino","R-Corp Scout Raven","R-Corp Support Raven",
-		"R-Corp Roadrunner", "Roadrunner Squad Leader")
+		"R-Corp Roadrunner", "Roadrunner Squad Leader", "R-Corp Rat Corpsman")
 
 /obj/item/gun/energy/e_gun/rabbit/Initialize()
 	. = ..()
@@ -344,6 +344,69 @@
 
 	//set all to 0
 	teleporting = FALSE
+
+/obj/item/ego_weapon/city/ratcrop //TF2 disciplinary action but for a rcorp medic
+	name = "R-Corp Hunting Crop"
+	desc = "Often laughed off as a relic of the smoke war the swagger stick practice was quickly abandoned by many packs, \
+	however it may still be found rarely used by more 'exotic' packs which will swear by the effectiveness of a carrot and stick to motivate a animal."
+	special = "As a rat specialist attack a ally to heal 20% of their sanity and buff their speed and resists, the buff has a cooldown of 5 seconds"
+	//placeholder icon
+	icon = 'icons/obj/items_and_weapons.dmi'
+	icon_state = "classic_baton"
+	inhand_icon_state = "classic_baton"
+	attack_verb_continuous = list("motivates", "encourages", "urges", "disciplines")
+	attack_verb_simple = list("motivate", "encourage", "urge", "discipline")
+	hitsound = 'sound/weapons/whip.ogg'
+	force = 30 //Low damage since you hit allies and some dont have armor, to compensate it gets attack speed
+	attack_speed = 0.5
+	var/defense_buff = 0.8
+	var/sanityhealmult = 0.2 //20% of target SP
+	var/timer = 5 SECONDS
+	var/timerleft = 0
+	var/list/allowed_roles = list("R-Corp Rat Corpsman", "R-Corp Rat Squad Leader",)
+
+
+/obj/item/ego_weapon/city/ratcrop/attack(mob/living/target, mob/living/user)
+	if(ishuman(target) && !isrcabnormalitymob(target)) //abnormality check due to pino
+		if(user?.mind?.assigned_role in allowed_roles)
+			Motivate(target)
+	. = ..()
+
+/obj/item/ego_weapon/city/ratcrop/proc/Motivate(mob/living/carbon/human/H, mob/living/user)
+	var/healamount = H.maxSanity * sanityhealmult
+	H.adjustSanityLoss(-healamount)
+	if(world.time >= timerleft)
+		timerleft = world.time + timer
+		H.physiology.red_mod *= defense_buff
+		H.physiology.white_mod *= defense_buff
+		H.physiology.black_mod *= defense_buff
+		H.physiology.pale_mod *= defense_buff
+		H.add_movespeed_modifier(/datum/movespeed_modifier/rcorp_crop)
+		addtimer(CALLBACK(src, PROC_REF(Return), H), 5 SECONDS)
+		to_chat(H, span_userdanger("CHARGE FOR THE 5TH!"))
+		//wanted to use a list var but apparently that isnt that simple when its a item referencing someone else
+		user.say(pick(
+			"GET UP AND MOVE!!",
+			"THE COMMANDER WILL KNOW NO FAILURE!!",
+			"RAVENS BEHIND US, ENEMIES AHEAD, ONE CHOICE!!",
+			"THIS IS NOTHING TO A TRUE PACK!!",
+			"IF YOU DONT DIE TODAY ILL KILL YOU TOMORROW!!",
+			"COWARDS SHOULD BE LEFT IN THE HATCHERIES!!",
+			"THE 5TH WILL NOT BE THE LAST!!",
+			"WE KNOW NO FEAR, ONLY INSTINCT!!",
+		))
+		playsound(src, 'sound/misc/whistle.ogg', 50, TRUE)
+
+/obj/item/ego_weapon/city/ratcrop/proc/Return(mob/living/carbon/human/H)
+	H.physiology.red_mod /= defense_buff
+	H.physiology.white_mod /= defense_buff
+	H.physiology.black_mod /= defense_buff
+	H.physiology.pale_mod /= defense_buff
+	H.remove_movespeed_modifier(/datum/movespeed_modifier/rcorp_crop)
+
+/datum/movespeed_modifier/rcorp_crop
+	variable = TRUE
+	multiplicative_slowdown = -0.2
 
 /obj/item/ego_weapon/city/rookpick //Warpick made for when Rooks spawn in RCE so they don't use fucking base SS13 ones
 	name = "R-4P R-Corp Warpick"
