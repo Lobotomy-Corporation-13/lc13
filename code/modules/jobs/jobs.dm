@@ -318,21 +318,6 @@ GLOBAL_LIST_INIT(association_positions, list(
 
 GLOBAL_LIST_INIT(city_antagonist_positions, list(
 	//NeoCity Major
-	"Oracle Proxy",
-	"Index Messenger",
-	"Index Proxy",
-	"Index Proselyte",
-
-	"Blade Lineage Cutthroat",
-	"Blade Lineage Salsu",
-	"Blade Lineage Ronin",
-	"Blade Lineage Roaming Salsu",
-
-	"Grand Inquisitor",
-	"N Corp Grosshammer",
-	"N Corp Mittlehammer",
-	"N Corp Kleinhammer",
-
 	"Thumb Sottocapo",
 	"Thumb Capo",
 	"Thumb Soldato",
@@ -347,20 +332,6 @@ GLOBAL_LIST_INIT(city_antagonist_positions, list(
 	"Kurokumo Kashira",
 	"Kurokumo Wakashu",
 
-	"Thumb East Capo",
-	"Thumb East Soldato",
-
-	"Big Brother",
-	"Younger Brother",
-	"Little Brother",
-
-	"Insurgence Nightwatch Agent",
-	"Insurgence Transport Agent",
-
-	"Oracle Proxy",
-	"Corporist Maestro",
-	"Ex Thumb Sottocapo",
-	"Ex Great Brother",
 ))
 
 
