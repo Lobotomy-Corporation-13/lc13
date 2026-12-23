@@ -464,8 +464,9 @@
 	ClearArmor()
 	return ..()
 
-/obj/item/ego_weapon/city/ring/fascia/proc/SetPhase(unleashed = FALSE)
-	if(unleashed)
+/obj/item/ego_weapon/city/ring/fascia/proc/SetPhase(phase2 = FALSE)
+	if(phase2)
+		unleashed = TRUE
 		name = phase2_name
 		desc = phase2_desc
 		icon_state = phase2_iconstate
@@ -475,7 +476,7 @@
 		name = initial(name)
 		desc = initial(desc)
 		icon_state = initial(icon_state)
-		inhand_icon_state = phase2_iconstate
+		inhand_icon_state = initial(icon_state)
 		special = initial(special)
 
 /// Stores the armor that summoned us and follows it if it is deleted
