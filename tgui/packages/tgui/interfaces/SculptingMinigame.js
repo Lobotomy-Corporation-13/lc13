@@ -245,7 +245,7 @@ const GameScreen = (props, context) => {
           disabled={!awaitingInput}
           fontSize="1.4em"
           icon="hammer"
-          content={awaitingInput ? 'SCULPT! (Click or Spacebar)' : 'Wait...'}
+          content={awaitingInput ? 'SCULPT!' : 'Wait...'}
           onClick={() => act('sculpt')}
           style={{
             background: awaitingInput
