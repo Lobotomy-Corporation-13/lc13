@@ -34,8 +34,9 @@
 	force = (force)*P.stacks/2
 	return
 
+/*
 /obj/item/ego_weapon/city/ironbrotherhood/2h
 	name = "Brotherhood chaingreatsword"
-
+*/
 
 
