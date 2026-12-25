@@ -2246,3 +2246,51 @@
 		return
 	R.add_undecaying_stacks(undecaying_stacks)
 	R.add_stacks(stacks)
+
+/datum/status_effect/stacking/paralyze
+	id = "paralyze"
+	status_type = STATUS_EFFECT_MULTIPLE
+	duration = -1
+	stack_decay = 1
+	tick_interval = 10
+	delay_before_decay = 5 SECONDS
+	max_stacks = 10
+	stacks = 0
+	consumed_on_threshold = FALSE
+	alert_type = /atom/movable/screen/alert/status_effect/paralyze
+	stacking_display_name = "paralyze"
+
+//This also impacts attack speed, see _ego_weapon.dm & items.dm (at some point I will genericise those)
+/atom/movable/screen/alert/status_effect/paralyze
+	name = "Paralyze"
+	desc = "Your body is wracked by paralytic shocks, your muscles cramp and slow!"
+	icon = 'ModularLobotomy/_Lobotomyicons/status_sprites.dmi'
+	icon_state = "rupture"
+
+/datum/status_effect/stacking/paralyze/on_apply()
+	. = ..()
+	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/paralyze, multiplicative_slowdown = stacks * 0.4)
+
+/datum/status_effect/stacking/paralyze/on_remove()
+	owner.remove_movespeed_modifier(/datum/movespeed_modifier/paralyze)
+	return ..()
+
+/datum/status_effect/stacking/paralyze/add_stacks(stacks_added)
+	. = ..()
+	owner.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/paralyze, multiplicative_slowdown = stacks * 0.4)
+
+/datum/status_effect/stacking/paralyze/can_have_status()
+	return (owner.stat != DEAD || !(owner.status_flags & GODMODE))
+
+/datum/movespeed_modifier/paralyze
+	multiplicative_slowdown = 0
+	variable = TRUE
+
+/mob/living/proc/apply_lc_paralyze(stacks, undecaying_stacks)
+	var/datum/status_effect/stacking/paralyze/R = src.has_status_effect(/datum/status_effect/stacking/paralyze)
+	if(!R)
+		R = src.apply_status_effect(/datum/status_effect/stacking/paralyze, stacks)
+		R.add_undecaying_stacks(undecaying_stacks)
+		return
+	R.add_undecaying_stacks(undecaying_stacks)
+	R.add_stacks(stacks)

@@ -61,9 +61,9 @@
 /turf/open/floor/carpet/black,
 /area/city/fixers)
 "j" = (
-/obj/structure/sinkframe{
-	dir = 1;
-	pixel_y = -10
+/obj/structure/sink{
+	pixel_y = -8;
+	dir = 1
 	},
 /turf/open/floor/carpet/black,
 /area/city/fixers)
