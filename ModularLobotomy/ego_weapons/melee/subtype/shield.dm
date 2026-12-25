@@ -264,5 +264,10 @@
 				continue
 			if(owner.stat == CONSCIOUS)
 				attack(L, owner)
+				ParryEffect(owner, L)
 				sleep(2)
+
 	return ..()
+
+/obj/item/ego_weapon/shield/parry/proc/ParryEffect(mob/living/carbon/human/owner, mob/living/carbon/human/target)
+	return
