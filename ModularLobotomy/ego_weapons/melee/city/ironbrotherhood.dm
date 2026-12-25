@@ -30,7 +30,7 @@
 	force = initial(force)
 
 /obj/item/ego_weapon/city/ironbrotherhood/proc/IronAttack(mob/living/target, mob/living/carbon/human/user)
-	var/datum/status_effect/stacking/paralyze/P = U.has_status_effect(/datum/status_effect/stacking/paralyze)
+	var/datum/status_effect/stacking/paralyze/P = user.has_status_effect(/datum/status_effect/stacking/paralyze)
 	force = (force)*P.stacks/2
 	return
 
