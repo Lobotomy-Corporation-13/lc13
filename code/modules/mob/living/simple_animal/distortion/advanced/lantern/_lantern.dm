@@ -109,7 +109,7 @@ If 2 more full logos are given, it will undistort.
 	var/fog_escape_time = 6 SECONDS
 	// the delay before the distortion teleports on top of you, after teleporting with the fog tile
 	var/follow_time = 3 SECONDS
-	var/chase_speed_ratio = 1.4
+	var/chase_speed_ratio = 1.1
 	// if the hunted target is futher then this amount of tiles, teleport on top of them
 	var/follow_distance = 15
 	var/follow_timer

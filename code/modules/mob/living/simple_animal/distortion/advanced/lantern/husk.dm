@@ -15,7 +15,7 @@
 	attack_verb_simple = "claw"
 	attack_sound = 'sound/weapons/slash.ogg'
 	stat_attack = HARD_CRIT
-	del_on_death = FALSE
+	del_on_death = TRUE
 	see_in_dark = 7
 	var/mob/living/simple_animal/hostile/distortion/advanced/lantern/owner
 	var/mob/living/carbon/body
@@ -114,12 +114,15 @@
 /mob/living/simple_animal/hostile/lantern_husk/npc/UpdateBurn()
 	SetBurnStage(decay / decay_max)
 
+// Drops parts still in a faction's queue. Once every part has been made, it drops duplicates of random parts instead.
 /mob/living/simple_animal/hostile/lantern_husk/npc/proc/Burst()
+	if(!owner)
+		qdel(src)
+		return
 	var/list/waiting = list()
-	if(owner)
-		for(var/datum/lantern_faction/story in owner.factions)
-			if(length(story.queue))
-				waiting += story
+	for(var/datum/lantern_faction/story in owner.factions)
+		if(length(story.queue))
+			waiting += story
 	if(length(waiting))
 		var/datum/lantern_faction/chosen = pick(waiting)
 		say(pick(chosen.lines))
@@ -127,6 +130,12 @@
 			var/part = pick(chosen.queue)
 			chosen.queue -= part
 			owner.Own(new /obj/item/lantern_fragment(get_turf(src), chosen, part))
+	else if(length(owner.factions))
+		var/datum/lantern_faction/duplicated = pick(owner.factions)
+		say(pick(duplicated.lines))
+		for(var/i in 1 to rand(parts_min, parts_max))
+			var/part = rand(1, length(duplicated.parts))
+			owner.Own(new /obj/item/lantern_fragment(get_turf(src), duplicated, part))
 	qdel(src)
 
 /mob/living/simple_animal/hostile/distortion/advanced/lantern/proc/SpawnHusks()
