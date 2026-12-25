@@ -76,7 +76,6 @@
 		/obj/item/canopic_jar,
 	)
 	//breach
-	var/can_act = TRUE
 	var/curse_cooldown
 	var/curse_cooldown_time = 12 SECONDS
 	var/quake_cooldown
@@ -357,7 +356,7 @@
 	if(istype(A,/obj/structure/statue/petrified))
 		playsound(A, 'sound/effects/break_stone.ogg', rand(10,50), TRUE)
 		A.visible_message(span_danger("[A] returns to normal!"), span_userdanger("You break free of the stone!"))
-		A.Destroy()
+		qdel(A)
 		qdel(src)
 		return TRUE
 

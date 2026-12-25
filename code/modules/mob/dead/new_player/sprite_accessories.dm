@@ -795,6 +795,62 @@
 	name = "Wisp"
 	icon_state = "hair_wisp"
 
+/datum/sprite_accessory/hair/cielmmz
+	name = "Name's sake system creator"
+	icon_state = "hair_cielmmz"
+
+/datum/sprite_accessory/hair/ventmmzx
+	name = "Biometallic M Protag"
+	icon_state = "hair_ventmmzx"
+
+/datum/sprite_accessory/hair/wily
+	name = "Crazed Roboticist"
+	icon_state = "hair_wilymm"
+
+/datum/sprite_accessory/hair/futuretrunks
+	name = "Future Traveller"
+	icon_state = "hair_futuretrunksdbz"
+
+/datum/sprite_accessory/hair/saga
+	name = "Gemini Saint"
+	icon_state = "hair_sagacdz"
+
+/datum/sprite_accessory/hair/seiya
+	name = "Pegasus saint"
+	icon_state = "hair_seiyacdz"
+
+/datum/sprite_accessory/hair/shun
+	name = "Andromeda Saint"
+	icon_state = "hair_shuncdz"
+
+/datum/sprite_accessory/hair/hyoga
+	name = "Cignus Saint"
+	icon_state = "hair_hyogacdz"
+
+/datum/sprite_accessory/hair/toplan
+	name = "Clone Hairdoo 1"
+	icon_state = "hair_pridefull1"
+
+/datum/sprite_accessory/hair/geburah
+	name = "Language Floor Patron"
+	icon_state = "hair_librarygeburah"
+
+/datum/sprite_accessory/hair/chesed
+	name = "Soc. Sciences Floor Patron"
+	icon_state = "hair_librarychesed"
+
+/datum/sprite_accessory/hair/mario
+	name = "Plumber Bro 1"
+	icon_state = "hair_plumberbro"
+
+/datum/sprite_accessory/hair/terry
+	name = "LoneWolf"
+	icon_state = "hair_terrybodgard"
+
+/datum/sprite_accessory/hair/terry
+	name = "Poetic Machine"
+	icon_state = "hair_angelaLC"
+
 /*
 /////////////////////////////////////
 /  =---------------------------=    /
@@ -857,6 +913,10 @@
 /datum/sprite_accessory/hair_gradient/wavy_spike
 	name = "Spiked Wavy"
 	icon_state = "wavy_spiked"
+
+/datum/sprite_accessory/hair_gradient/test_pelletstorm
+	name = "Pellet Storm"
+	icon_state = "test_pelletstorm"
 
 /////////////////////////////
 // Facial Hair Definitions //
@@ -1005,8 +1065,16 @@
 	icon_state = "facial_mutton"
 
 /datum/sprite_accessory/facial_hair/sideburn
+	name = "Evil Eggnog"
+	icon_state = "face_eggman"
+
+/datum/sprite_accessory/facial_hair/eggman
 	name = "Sideburns"
 	icon_state = "facial_sideburn"
+
+/datum/sprite_accessory/facial_hair/mmwily
+	name = "Crazed Roboticist"
+	icon_state = "face_mmwily"
 
 /datum/sprite_accessory/facial_hair/shaved
 	name = "Shaved"

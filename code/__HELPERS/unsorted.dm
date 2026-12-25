@@ -729,19 +729,28 @@ GLOBAL_LIST_INIT(WALLITEMS_INVERSE, typecacheof(list(
 		else
 			return "white"
 
-/proc/params2turf(scr_loc, turf/origin, client/C)
-	if(!scr_loc)
+// PORTED FROM TGSTATION: PR #64147
+// Note: In that PR, this proc is in code/__HELPERS/turfs.dm. We don't have that dm file here, so it's going where its predecessor was (params_to_turf/params2turf)
+///Returns a turf based on text inputs, original turf and viewing client
+/proc/parse_caught_click_modifiers(list/modifiers, turf/origin, client/viewing_client)
+	if(!modifiers)
 		return null
-	var/tX = splittext(scr_loc, ",")
-	var/tY = splittext(tX[2], ":")
-	var/tZ = origin.z
-	tY = tY[1]
-	tX = splittext(tX[1], ":")
-	tX = tX[1]
-	var/list/actual_view = getviewsize(C ? C.view : world.view)
-	tX = clamp(origin.x + text2num(tX) - round(actual_view[1] / 2) - 1, 1, world.maxx)
-	tY = clamp(origin.y + text2num(tY) - round(actual_view[2] / 2) - 1, 1, world.maxy)
-	return locate(tX, tY, tZ)
+
+	var/screen_loc = splittext(LAZYACCESS(modifiers, SCREEN_LOC), ",")
+	var/list/actual_view = getviewsize(viewing_client ? viewing_client.view : world.view)
+	var/click_turf_x = splittext(screen_loc[1], ":")
+	var/click_turf_y = splittext(screen_loc[2], ":")
+	var/click_turf_z = origin.z
+
+	var/click_turf_px = text2num(click_turf_x[2])
+	var/click_turf_py = text2num(click_turf_y[2])
+	click_turf_x = origin.x + text2num(click_turf_x[1]) - round(actual_view[1] / 2) - 1
+	click_turf_y = origin.y + text2num(click_turf_y[1]) - round(actual_view[2] / 2) - 1
+
+	var/turf/click_turf = locate(clamp(click_turf_x, 1, world.maxx), clamp(click_turf_y, 1, world.maxy), click_turf_z)
+	LAZYSET(modifiers, ICON_X, "[(click_turf_px - click_turf.pixel_x) + ((click_turf_x - click_turf.x) * world.icon_size)]")
+	LAZYSET(modifiers, ICON_Y, "[(click_turf_py - click_turf.pixel_y) + ((click_turf_y - click_turf.y) * world.icon_size)]")
+	return click_turf
 
 /proc/screen_loc2turf(text, turf/origin, client/C)
 	if(!text)
@@ -1525,7 +1534,8 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 /proc/fade_blurb(client/C, obj/T, fade_time = 5)
 	animate(T, alpha = 0, time = fade_time)
 	sleep(fade_time)
-	C.screen -= T
+	if(C)
+		C.screen -= T
 	qdel(T)
 
 /proc/show_letterbox(client/C, duration)
@@ -1605,3 +1615,37 @@ GLOBAL_DATUM_INIT(dview_mob, /mob/dview, new)
 	if(W || D || V || G)
 		return FALSE
 	return TRUE
+
+/*
+* A way of recognizing entities without
+* having to keep their refrences.
+*/
+/proc/AddIdentifier(atom/whazzit)
+	if(isturf(whazzit))
+		var/turf/U = whazzit
+		return "[U.x],[U.y],[U.z]"
+	if(isliving(whazzit))
+		var/mob/living/dude = whazzit
+		return dude.tag
+	if(isvehicle(whazzit))
+		var/obj/vehicle/ride = whazzit
+		var/following_ident = "[ride.x],[ride.y],[ride.z]"
+		var/driver = ride.return_drivers()
+		if(isliving(driver))
+			var/mob/living/guy = driver
+			following_ident = "[guy.tag]"
+
+		//Only identify by the driver
+		return "[ride]:[following_ident]"
+
+/*
+* Adds a temporary visual effect that only people on screen can see.
+* Entering view of it after its animation starts wont show anything.
+* May be a redundant proc. -IP
+*/
+/proc/FlickOnAtom(atom/A, icon_file, icon_file_state, flicktime = 10)
+	var/image/effect_flick = image(icon_file,A,icon_file_state,CLOSED_FIREDOOR_LAYER)
+	effect_flick.plane = GAME_PLANE
+	effect_flick.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
+	flick_overlay_view(effect_flick, A, flicktime)
+	return effect_flick

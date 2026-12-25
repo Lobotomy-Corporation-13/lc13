@@ -23,6 +23,7 @@
 		/datum/ego_datum/weapon/branch12/needing,
 		/datum/ego_datum/armor/branch12/needing,
 	)
+	//Ckeys
 	var/list/nerds = list()
 
 /mob/living/simple_animal/hostile/abnormality/branch12/need_you/AttemptWork(mob/living/carbon/human/user, work_type)
@@ -36,7 +37,7 @@
 				continue
 
 			to_chat(H, span_notice("You feel the strength of comrades lost."))
-			H.adjust_all_attribute_levels(get_user_level(user)*get_user_level(user))
+			H.adjust_all_attribute_levels(get_user_level(user)*2)
 		return FALSE
 
 	else if(user.ckey in nerds)

@@ -45,7 +45,6 @@
 			Nothing matters. <br>We will repeat this song and dance until the end of time.<br> I can only laugh at this pointless endeavor."),
 	)
 
-	var/can_act = TRUE
 	//Teleports
 	var/icon_inverted
 	var/teleport_cooldown
@@ -426,7 +425,7 @@
 		return ..()
 	var/girlpower = 0
 	for(var/obj/structure/statue/petrified/magicalgirl/StoneStatue in world) //Break any statues that are still up
-		StoneStatue.Destroy()
+		qdel(StoneStatue)
 	for(var/mob/living/simple_animal/hostile/abnormality/A in GLOB.abnormality_mob_list) //Delete the girls and spawn the loots
 		if(!is_type_in_list(A, SSlobotomy_events.JN_breached))
 			continue

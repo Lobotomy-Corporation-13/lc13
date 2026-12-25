@@ -8,6 +8,7 @@
 	portrait = "der_freischutz"
 	maxHealth = 900
 	health = 900
+	gender = MALE
 	ranged = TRUE
 	minimum_distance = 10
 	retreat_distance = 2
@@ -47,7 +48,6 @@
 		"Don't pay" = list(FALSE, "The man scowls. <br>\"Don't waste my time with such shaky conviction.\""),
 	)
 
-	var/can_act = TRUE
 	var/can_move = TRUE
 	var/already_fled = FALSE
 	var/bullet_cooldown

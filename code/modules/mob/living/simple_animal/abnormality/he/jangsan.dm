@@ -279,7 +279,7 @@
 		QDEL_NULL(head)
 		H.regenerate_icons()
 		visible_message(span_danger("\The [src] bites [H]'s head off!"))
-		new /obj/effect/gibspawner/generic/silent(get_turf(H))
+		new /obj/effect/bloodspawner/silent(get_turf(H))
 		new /obj/effect/halo(get_turf(H))
 		playsound(get_turf(src), 'sound/abnormalities/bigbird/bite.ogg', 50, 1, 2)
 		return
@@ -343,8 +343,8 @@
 /mob/living/simple_animal/hostile/abnormality/jangsan/bullet_act(obj/projectile/P)
 	if(P.damage <= bullet_threshold)
 		visible_message(span_userdanger("[P] is caught in [src]'s thick fur!"))
-		P.Destroy()
-		return
+		qdel(P)
+		return BULLET_ACT_BLOCK
 	return ..()
 
 //on-kill effect

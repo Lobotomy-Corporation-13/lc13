@@ -48,7 +48,10 @@
 	var/list/split = splittext(access_text,";")
 	for(var/x in split)
 		var/n = text2num(x)
-		if(n)
+		if(isnull(n))	//A freeform string access, e.g. "thumb_south"
+			if(length(x))
+				. += x
+		else if(n)
 			. += n
 
 //Call this before using req_access or req_one_access directly
@@ -390,7 +393,7 @@
 		"Robin Section Leader", "Robin Squad Sergeant", "Section A Robin", "Section B Robin", "Section C Robin", "R-Corp Rook",
 
 		//LC Labs
-		"Chief Medical Officer", "Surgeon", "Nurse Practitioner", "Pharmacist", "Emergency Medical Technician", "Lead Researcher", "Senior Researcher", "Information Systems Tech",
+		"Chief Medical Officer", "Surgeon", "Nurse Practitioner", "Pharmacist", "Emergency Medical Technician", "LCE Lead Researcher", "Lead Researcher", "Senior Researcher", "Information Systems Tech",
 		"Researcher", "LC Staff", "District Manager", "LC Asset Protection", "High Security Commander", "Low Security Commander", "High Security Officer", "Low Security Officer",
 		"Damage Mitigation Officer", "Damage Exasperation Officer", "Containment Engineer", "LC Chef", "LC Janitor", "Research Archivist", "Internal Police", "LC Specimen",
 		)

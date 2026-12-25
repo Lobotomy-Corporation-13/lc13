@@ -37,6 +37,7 @@
 		/obj/item/clothing/suit/armor/ego_gear/he/warp   			= /obj/item/clothing/suit/armor/ego_gear/realization/dimension_ripper,
 		/obj/item/clothing/suit/armor/ego_gear/he/aedd				= /obj/item/clothing/suit/armor/ego_gear/realization/experimentation,
 		/obj/item/clothing/suit/armor/ego_gear/he/prank				= /obj/item/clothing/suit/armor/ego_gear/realization/gift,
+		/obj/item/clothing/suit/armor/ego_gear/he/harmony			= /obj/item/clothing/suit/armor/ego_gear/realization/rhythm,
 		// WAW
 		/obj/item/clothing/suit/armor/ego_gear/waw/goldrush 		= /obj/item/clothing/suit/armor/ego_gear/realization/goldexperience,
 		/obj/item/clothing/suit/armor/ego_gear/waw/despair 			= /obj/item/clothing/suit/armor/ego_gear/realization/quenchedblood,
@@ -52,6 +53,8 @@
 		/obj/item/clothing/suit/armor/ego_gear/waw/heart			= /obj/item/clothing/suit/armor/ego_gear/realization/repentance,
 		/obj/item/clothing/suit/armor/ego_gear/waw/exuviae			= /obj/item/clothing/suit/armor/ego_gear/realization/nest,
 		/obj/item/clothing/suit/armor/ego_gear/waw/contempt			= /obj/item/clothing/suit/armor/ego_gear/realization/awe,
+		/obj/item/clothing/suit/armor/ego_gear/waw/heaven			= /obj/item/clothing/suit/armor/ego_gear/realization/sole_focus,
+		/obj/item/clothing/suit/armor/ego_gear/waw/ecstasy			= /obj/item/clothing/suit/armor/ego_gear/realization/dreaming,
 		// ALEPH
 		/obj/item/clothing/suit/armor/ego_gear/aleph/da_capo 		= /obj/item/clothing/suit/armor/ego_gear/realization/alcoda,
 		/obj/item/clothing/suit/armor/ego_gear/aleph/justitia 		= /obj/item/clothing/suit/armor/ego_gear/realization/head,
@@ -91,6 +94,8 @@
 
 /obj/structure/toolabnormality/realization/Destroy()
 	qdel(bough)
+	QDEL_NULL(f1)
+	QDEL_NULL(f2)
 	return ..()
 
 /obj/structure/toolabnormality/realization/proc/FilterLoop(loop_stage) //Takes a numeric argument for advancing the loop's stage in a cycle (1 > 2 > 3 > 1 > ...)

@@ -1,0 +1,424 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"am" = (
+/obj/structure/table/wood,
+/obj/structure/table/wood,
+/obj/item/food/pizza/meat{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"cY" = (
+/obj/structure/closet/cabinet,
+/obj/item/clothing/glasses/middle_sunglasses,
+/obj/item/clothing/glasses/middle_sunglasses,
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"dy" = (
+/obj/structure/chair/sofa/left{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"eg" = (
+/obj/structure/table/wood/fancy/purple,
+/obj/item/food/pizza/meat{
+	pixel_x = 1;
+	pixel_y = 9
+	},
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"eX" = (
+/obj/machinery/jukebox/middle{
+	dir = 4
+	},
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"fl" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/closed/indestructible/reinforced{
+	color = "purple"
+	},
+/area/city/backstreets_room)
+"gZ" = (
+/obj/structure/chair/sofa{
+	dir = 1
+	},
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"jj" = (
+/obj/structure/chair/greyscale{
+	dir = 1
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"jA" = (
+/obj/structure/table/wood/fancy/purple,
+/obj/item/storage/cans/sixbeer,
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"jB" = (
+/obj/structure/chair/comfy/black{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"jY" = (
+/obj/machinery/door/airlock/wood{
+	name = "Quarters";
+	req_access_txt = "151"
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"oj" = (
+/obj/item/coupon{
+	pixel_x = 3;
+	pixel_y = -20;
+	color = "#8644a5";
+	name = "mysterious coupon";
+	desc = "This curious coupon seems out of place among these trophies. There must be an interesting story behind it.";
+	anchored = 1
+	},
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"oD" = (
+/obj/structure/closet/crate/bin,
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"pm" = (
+/turf/open/floor/plasteel/stairs{
+	dir = 4
+	},
+/area/city/backstreets_room)
+"sw" = (
+/obj/structure/chair/sofa/corner{
+	dir = 1
+	},
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"uy" = (
+/obj/structure/bed/pod,
+/obj/item/bedsheet/rd{
+	name = "big brother's bedsheet"
+	},
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"wh" = (
+/turf/closed/indestructible/reinforced{
+	color = "purple"
+	},
+/area/city/backstreets_room)
+"wN" = (
+/obj/structure/dresser,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"xD" = (
+/obj/structure/chair/greyscale,
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"ye" = (
+/obj/machinery/door/airlock/wood{
+	name = "Meeting Hall";
+	req_access_txt = "151"
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"yB" = (
+/obj/structure/bed{
+	dir = 8
+	},
+/obj/item/bedsheet/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"Aq" = (
+/obj/machinery/shower{
+	dir = 8;
+	pixel_y = 3;
+	pixel_x = 4
+	},
+/obj/structure/fans/tiny,
+/turf/open/floor/mineral/titanium/tiled/purple,
+/area/city/backstreets_room)
+"AI" = (
+/obj/structure/closet/crate,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"Ci" = (
+/obj/machinery/light{
+	dir = 4;
+	pixel_x = 3;
+	pixel_y = 3;
+	nightshift_brightness = 10;
+	nightshift_enabled = 1;
+	nightshift_light_color = "#EE6644";
+	nightshift_light_power = 0.8
+	},
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"Cm" = (
+/turf/open/floor/mineral/titanium/tiled/purple,
+/area/city/backstreets_room)
+"CW" = (
+/turf/open/floor/mineral/titanium/purple,
+/turf/closed/indestructible/reinforced{
+	color = "purple"
+	},
+/area/city/backstreets_room)
+"Dh" = (
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"DE" = (
+/obj/structure/bed{
+	dir = 8
+	},
+/obj/item/bedsheet/rd,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"ER" = (
+/obj/structure/table/wood,
+/obj/structure/delivery_radio/middle{
+	pixel_x = 0;
+	pixel_y = 3
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"Fx" = (
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"Hz" = (
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"KI" = (
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+"Mi" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/food/drinks/beer{
+	pixel_x = -7;
+	pixel_y = 2
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"Mj" = (
+/obj/structure/chair/comfy/black{
+	dir = 8;
+	pixel_y = 4;
+	pixel_x = -5
+	},
+/turf/open/floor/mineral/titanium/tiled/purple,
+/area/city/backstreets_room)
+"QA" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/food/drinks/bottle/wine{
+	pixel_x = -9;
+	pixel_y = 16
+	},
+/obj/item/reagent_containers/food/drinks/drinkingglass{
+	pixel_x = -3;
+	pixel_y = 10
+	},
+/obj/item/stack/spacecash/c1000,
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"TJ" = (
+/obj/structure/curtain/cloth/fancy,
+/obj/machinery/door/airlock/wood{
+	name = "big brother's chambers";
+	req_access_txt = "151"
+	},
+/turf/open/floor/plating/ashplanet/rocky,
+/area/city/backstreets_room)
+"Vl" = (
+/obj/structure/closet/cabinet,
+/obj/item/documents/ncorporation,
+/obj/item/shears,
+/obj/machinery/light{
+	dir = 8;
+	pixel_x = 0;
+	pixel_y = 0
+	},
+/turf/open/floor/mineral/titanium/purple,
+/area/city/backstreets_room)
+"Wq" = (
+/obj/structure/chair/sofa/right{
+	dir = 1
+	},
+/obj/machinery/light,
+/turf/open/space/basic,
+/turf/open/floor/mineral/titanium/purple,
+/turf/open/floor/carpet/purple,
+/area/city/backstreets_room)
+
+(1,1,1) = {"
+Fx
+jB
+Fx
+wh
+wh
+pm
+wh
+Hz
+oD
+dy
+sw
+"}
+(2,1,1) = {"
+xD
+Mi
+jj
+wh
+wh
+pm
+wh
+eX
+Hz
+Hz
+gZ
+"}
+(3,1,1) = {"
+xD
+am
+jj
+wh
+wh
+pm
+wh
+Hz
+Hz
+Hz
+gZ
+"}
+(4,1,1) = {"
+xD
+ER
+jj
+wh
+Fx
+KI
+Fx
+Hz
+Hz
+Hz
+Wq
+"}
+(5,1,1) = {"
+Fx
+Fx
+Fx
+ye
+Fx
+Dh
+Fx
+Hz
+Hz
+Hz
+jA
+"}
+(6,1,1) = {"
+wh
+fl
+wh
+wh
+Fx
+KI
+Fx
+Ci
+Hz
+Hz
+eg
+"}
+(7,1,1) = {"
+DE
+KI
+DE
+wh
+Fx
+KI
+Fx
+CW
+CW
+CW
+CW
+"}
+(8,1,1) = {"
+AI
+KI
+AI
+wh
+Fx
+KI
+Fx
+wh
+Vl
+cY
+QA
+"}
+(9,1,1) = {"
+AI
+KI
+AI
+wh
+Fx
+KI
+Fx
+wh
+Cm
+Cm
+Mj
+"}
+(10,1,1) = {"
+KI
+KI
+KI
+jY
+Fx
+KI
+Fx
+TJ
+Cm
+KI
+oj
+"}
+(11,1,1) = {"
+yB
+yB
+yB
+wh
+Fx
+KI
+Fx
+wh
+Aq
+uy
+wN
+"}

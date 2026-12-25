@@ -62,7 +62,6 @@
 	var/rose_cooldown_time = 160 SECONDS
 	var/vine_cooldown
 	var/vine_cooldown_time = 45 SECONDS
-	var/can_act = TRUE
 
 //*** Basic Simple mob procs***//
 /mob/living/simple_animal/hostile/abnormality/rose_sign/Move()
@@ -436,7 +435,6 @@
 	health = 1000
 	ranged = TRUE
 	var/root_type = /obj/effect/roseRoot
-	var/can_act = TRUE
 
 /mob/living/simple_animal/hostile/rose_summoned/combat/CanAttack(atom/the_target)
 	if(prob(30))
@@ -524,8 +522,9 @@
 
 /obj/structure/rose_work/Destroy()
 	if(killed)
-		master.datum_reference.qliphoth_change(-1)
+		INVOKE_ASYNC(master.datum_reference, TYPE_PROC_REF(/datum/abnormality, qliphoth_change), -1)
 	master.work_roses -= src
+	master = null
 	return ..()
 
 //debuff definition

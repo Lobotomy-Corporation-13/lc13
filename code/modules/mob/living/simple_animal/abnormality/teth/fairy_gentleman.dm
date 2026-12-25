@@ -7,6 +7,7 @@
 	portrait = "fairy_gentleman"
 	maxHealth = 900
 	health = 900
+	gender = MALE
 	ranged = TRUE
 	rapid_melee = 1
 	melee_queue_distance = 2
@@ -55,7 +56,6 @@
 			The fairy walks away, stumbling along the way."),
 	)
 
-	var/can_act = TRUE
 	var/jump_cooldown = 0
 	var/jump_cooldown_time = 8 SECONDS
 	var/jump_damage = 30

@@ -17,7 +17,8 @@
 	/// Special tutorial abnormality behaviors
 	var/tutorial = FALSE
 	/// Work types will instead redirect to those, if listed
-	var/list/scramble_list = list()
+	/// Keep in mind while usually these are seperate for every console control core uses a singular alist for all
+	var/alist/scramble_list = alist()
 	///Linked Panel
 	var/obj/machinery/containment_panel/linked_panel
 	/// Accumulated abnormality chemical.
@@ -26,6 +27,9 @@
 	var/obj/effect/vfx = null
 	/// Extraction Officer Work bonus/penalty
 	var/work_bonus = 0
+	/// If mid work events occur
+	var/events_enabled = TRUE
+	var/list/event_list
 	/// Stored reference to Extraction Officer Tool
 	var/obj/item/extraction/key/EOTool = null
 	/// Console Upgrades
@@ -33,16 +37,27 @@
 		"abnochem" = 0,
 		"workrate" = 0,
 		"meltdown" = 0,
+		"radio" = 0,
+		"vitals" = 0,
+		"free work" = 0,
 		)
+
+	/// Gotta give this thing a radio for an upgrade
+	var/obj/item/radio/Radio
 
 /obj/machinery/computer/abnormality/Initialize()
 	. = ..()
 	GLOB.lobotomy_devices += src
 	flags_1 |= NODECONSTRUCT_1
+	Radio = new /obj/item/radio(src)
+	Radio.listening = 0
 
 /obj/machinery/computer/abnormality/Destroy()
 	GLOB.lobotomy_devices -= src
-	..()
+	EOTool = null
+	linked_panel = null
+	datum_reference = null
+	return ..()
 
 /obj/machinery/computer/abnormality/update_overlays()
 	. = ..()
@@ -83,9 +98,9 @@
 		upgrade_list += "[i]|"
 	. += upgrade_list
 
-/obj/machinery/computer/abnormality/ui_interact(mob/user)
+/obj/machinery/computer/abnormality/ui_interact(mob/user, via_notepad = FALSE)
 	. = ..()
-	if(isliving(user))
+	if(isliving(user) && !via_notepad)
 		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
 	if(!istype(datum_reference))
 		to_chat(user, span_boldannounce("The console has no information stored!"))
@@ -120,7 +135,7 @@
 		work_list = shuffle(work_list) // A minor annoyance, at most
 	for(var/wt in work_list)
 		var/work_display = "[wt] Work"
-		if(scramble_list[wt] != null)
+		if(wt in scramble_list)
 			work_display += "?"
 		var/datum/suppression/information/I = GetCoreSuppression(/datum/suppression/information)
 		if(!tutorial && istype(I))
@@ -185,7 +200,25 @@
 	add_fingerprint(usr)
 	updateUsrDialog()
 
+/obj/machinery/computer/abnormality/process()
+	if(..())
+		if(meltdown)
+			meltdown_time -= 1
+			if(meltdown_time <= 0)
+				qliphoth_meltdown_effect()
+
+/// We'll let people holding abnormality_work_notepad bypass the adjacency check if they're within 2 tiles and in LOS.
+/obj/machinery/computer/abnormality/adjacency_check(mob/living/user)
+	. = ..()
+	if(istype(user.get_active_held_item(), /obj/item/abnormality_work_notepad))
+		if(can_see(user, src, 1))
+			return TRUE
+
+/*-----------\
+|WORK RELATED|
+\-----------*/
 /obj/machinery/computer/abnormality/proc/start_work(mob/living/carbon/human/user, work_type)
+	//First Calculate if sanity is not going well
 	var/sanity_result
 	if(!datum_reference.stupid)
 		sanity_result = round(datum_reference.current.fear_level - get_user_level(user))
@@ -201,7 +234,7 @@
 			sanity_damage = user.maxSanity*0.6
 		if(4 to INFINITY)
 			sanity_damage = user.maxSanity
-	var/work_time = datum_reference.max_boxes
+
 	if(work_type in scramble_list)
 		work_type = scramble_list[work_type]
 	if(recorded)
@@ -209,6 +242,10 @@
 		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_WORK_STARTED, datum_reference, user, work_type)
 	if(linked_panel)
 		linked_panel.console_working()
+	if(!user.Adjacent(src))
+		var/obj/item/card/id/idcard = user.get_idcard()
+		var/title = idcard?.assignment ? idcard.assignment + " " : null
+		say("Work commenced by [title][user].")
 	if(!HAS_TRAIT(user, TRAIT_WORKFEAR_IMMUNE))
 		user.adjustSanityLoss(sanity_damage)
 	if(user.stat == DEAD || user.sanity_lost)
@@ -225,19 +262,24 @@
 			to_chat(user, span_danger("Calm down... Calm down..."))
 		if(3 to INFINITY)
 			to_chat(user, span_userdanger("I'm not ready for this!"))
+
 	var/was_melting = meltdown //to remember if it was melting down before the work started
 	meltdown = FALSE // Reset meltdown
 	if(was_melting)
 		SEND_SIGNAL(src, COMSIG_MELTDOWN_FINISHED, datum_reference, TRUE)
 		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MELTDOWN_FINISHED, datum_reference, TRUE)
+
 	update_icon()
+	//Now we are offically working
 	datum_reference.working = TRUE
+
 	var/work_chance = datum_reference.get_work_chance(work_type, user)
 	if(was_melting == MELTDOWN_GRAY)
 		work_chance -= 10
 	if(was_melting == MELTDOWN_CYAN)
 		work_chance -= 20
 	var/work_speed = 2 SECONDS / (1 + ((get_modified_attribute_level(user, TEMPERANCE_ATTRIBUTE) + datum_reference.understanding) / 100))
+
 	switch(work_bonus)
 		if(EXTRACTION_KEY)
 			if (GetFacilityUpgradeValue(UPGRADE_EXTRACTION_1))
@@ -248,21 +290,31 @@
 			work_speed *= 1.2 //20% slower work
 			if (GetFacilityUpgradeValue(UPGRADE_EXTRACTION_1))
 				work_chance += 5 //but +5% work chance
-	work_speed /= user.physiology.work_speed_mod
-	var/success_boxes = 0
-	var/total_boxes = 0
-	var/canceled = FALSE
+
+	//User Alterations
 	ADD_TRAIT(user, TRAIT_STUNIMMUNE, src)
 	ADD_TRAIT(user, TRAIT_PUSHIMMUNE, src)
 	user.density = FALSE // If they can be walked through they can't be switched! I didn't wanna add chairs because if there WAS it'd nullify the ability to DODGE issues that appear.
 	user.set_anchored(TRUE)
 	user.is_working = TRUE
+
+	var/work_time = datum_reference.max_boxes
 	// Initial chance and speed values before work started, in case they get overriden by abnormality
 	var/init_work_chance = work_chance
 	var/init_work_speed = work_speed
+
+	var/success_boxes = 0
+	var/total_boxes = 0
+	var/canceled = FALSE
+
+	WorkEvent(user, work_type)
+
 	while(total_boxes < work_time)
 		if(!CheckStatus(user))
 			break
+		if(user.physiology)
+			//I dont know if its a bad idea to make the abno check the work_speed_mod every worktick -IP
+			work_speed = init_work_speed / user.physiology.work_speed_mod
 		if(!datum_reference.stupid)
 			work_speed = datum_reference.current.SpeedWorktickOverride(user, work_speed, init_work_speed, work_type)
 		if(do_after(user, work_speed, src, IGNORE_HELD_ITEM))
@@ -316,25 +368,6 @@
 	user.is_working = FALSE
 	finish_work(user, work_type, success_boxes, work_speed, was_melting, canceled)
 
-/obj/machinery/computer/abnormality/proc/CheckStatus(mob/living/carbon/human/user)
-	if(user.sanity_lost)
-		return FALSE // Lost sanity
-
-	//If for some reason our goober cannot die
-	if(!HAS_TRAIT(user, TRAIT_NOSOFTCRIT))
-		if(user.health < 0)
-			return FALSE // Dying
-	if(!(datum_reference.current.status_flags & GODMODE))
-		return FALSE // Somehow it escaped
-	return TRUE
-
-/obj/machinery/computer/abnormality/proc/do_work(chance)
-	if(prob(chance))
-		playsound(src, 'sound/machines/synth_yes.ogg', 25, FALSE, -4)
-		return TRUE
-	playsound(src, 'sound/machines/synth_no.ogg', 25, FALSE, -4)
-	return FALSE
-
 /obj/machinery/computer/abnormality/proc/finish_work(mob/living/carbon/human/user, work_type, pe = 0, work_speed = 2 SECONDS, was_melting, canceled = FALSE)
 	if(recorded)
 		SEND_SIGNAL(user, COMSIG_WORK_COMPLETED, datum_reference, user, work_type)
@@ -355,22 +388,53 @@
 		else
 			audible_message(span_notice("Work Result: Bad"),\
 				span_notice("Work Result: Bad"))
+
+	if(mechanical_upgrades["radio"])
+		Radio.set_frequency(FREQ_COMMON)
+		Radio.talk_into(src, "[user.name] completed work on [datum_reference.GetName()] is completed. Result: [pe] PE generated.", FREQ_COMMON)
 	if(istype(user))
 		datum_reference.work_complete(user, work_type, pe, work_speed*datum_reference.max_boxes, was_melting, canceled)
-		if(recorded) //neither rabbit nor tutorial calls this
+		if(recorded && !mechanical_upgrades["free work"]) //neither rabbit nor tutorial calls this
 			SSlobotomy_corp.WorkComplete(pe, (meltdown_time <= 0))
 	chem_charges ++
 	meltdown_time = 0
 	datum_reference.working = FALSE
 	return TRUE
 
-/obj/machinery/computer/abnormality/process()
-	if(..())
-		if(meltdown)
-			meltdown_time -= 1
-			if(meltdown_time <= 0)
-				qliphoth_meltdown_effect()
+/obj/machinery/computer/abnormality/proc/CheckStatus(mob/living/carbon/human/user)
+	if(user.sanity_lost)
+		if(mechanical_upgrades["vitals"])
+			Radio.set_frequency(FREQ_COMMON)
+			Radio.talk_into(src, "WARNING: [user.name] has gone insane during work with [datum_reference.GetName()].", FREQ_COMMON)
+		return FALSE // Lost sanity
 
+	//If for some reason our goober cannot die
+	if(!HAS_TRAIT(user, TRAIT_NOSOFTCRIT))
+		if(user.health < 0)
+			return FALSE // Dying
+
+	if(user.health < 0)
+		if(mechanical_upgrades["vitals"])
+			Radio.set_frequency(FREQ_COMMON)
+			Radio.talk_into(src, "WARNING: [user.name] has gone into critical condition during work with [datum_reference.GetName()].", FREQ_COMMON)
+		return FALSE // Dying
+
+	if(!(datum_reference.current.status_flags & GODMODE))
+		return FALSE // Somehow it escaped
+	return TRUE
+
+/obj/machinery/computer/abnormality/proc/do_work(chance)
+	if(prob(chance))
+		playsound(src, 'sound/machines/synth_yes.ogg', 25, FALSE, -2)
+		FlickOnAtom(src,'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi',"work_hap")
+		return TRUE
+	FlickOnAtom(src,'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi',"work_mad")
+	playsound(src, 'sound/machines/synth_no.ogg', 25, FALSE, -2)
+	return FALSE
+
+/*---------------\
+|MELTDOWN RELATED|
+\---------------*/
 /obj/machinery/computer/abnormality/proc/start_meltdown(melt_type = MELTDOWN_NORMAL, min_time = 60, max_time = 90)
 	meltdown_time = rand(min_time, max_time) + (GetFacilityUpgradeValue(UPGRADE_ABNO_MELT_TIME) * \
 					(GetCoreSuppression(/datum/suppression/command) ? 0.5 : 1))
@@ -393,18 +457,19 @@
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MELTDOWN_FINISHED, datum_reference, FALSE)
 	return TRUE
 
-// Scrambles work types for this specific console
+/// Scrambles work types for this specific console
 /obj/machinery/computer/abnormality/proc/Scramble()
-	var/list/normal_works = shuffle(list(
-		ABNORMALITY_WORK_INSTINCT,
-		ABNORMALITY_WORK_INSIGHT,
-		ABNORMALITY_WORK_ATTACHMENT,
-		ABNORMALITY_WORK_REPRESSION,
-	))
-	var/list/choose_from = normal_works.Copy()
-	for(var/work in normal_works)
-		scramble_list[work] = pick(choose_from - work)
-		choose_from -= scramble_list[work]
+	scramble_list = alist() // This just ensures we aren't linked by control core and changing 20 computers at once
+	var/list/normal_works = list(ABNORMALITY_WORK_INSTINCT, ABNORMALITY_WORK_INSIGHT, ABNORMALITY_WORK_ATTACHMENT, ABNORMALITY_WORK_REPRESSION)
+	var/list/swapped_works = normal_works.Copy()
+	for(var/i in 1 to 3)
+		swapped_works.Swap(i, rand(i + 1, 4))
+		scramble_list[normal_works[i]] = swapped_works[i]
+	scramble_list[normal_works[4]] = swapped_works[4]
+
+/*---------\
+|MISC PROCS|
+\---------*/
 
 //Links to containment panel
 /obj/machinery/computer/abnormality/proc/LinkPanel(obj/machinery/panel)
@@ -455,6 +520,59 @@
 		return
 	upgrade_tech.forceMove(src)
 	mechanical_upgrades[upgrade_slot] = upgrade_tech
+
+//An event occurs during work.
+/obj/machinery/computer/abnormality/proc/WorkEvent(mob/living/carbon/user, type_of_work)
+	if(!event_list || !length(event_list))
+		MakeEvents()
+		if(!length(event_list))
+			return
+
+	//15% chance
+	if(prob(85))
+		return
+
+	var/new_event = GrabEvent(type_of_work)
+	if(!new_event)
+		return
+	var/datum/work_event/event_datum = new new_event
+	ADD_TRAIT(user, TRAIT_IMMOBILIZED, "work_event")
+	event_datum.returnEventInfo(user, src)
+	if(!user)
+		return
+	REMOVE_TRAIT(user, TRAIT_IMMOBILIZED, "work_event")
+
+/obj/machinery/computer/abnormality/proc/MakeEvents()
+	var/our_abnormality = datum_reference.abno_path
+	var/list/viable_events = list()
+	for(var/_event in subtypesof(/datum/work_event))
+		var/datum/work_event/A = _event
+		var/abno_typepath = initial(A.req_abno)
+		if(abno_typepath && abno_typepath != our_abnormality)
+			continue
+		viable_events += _event
+		viable_events[_event] = 10
+	event_list = viable_events
+
+/obj/machinery/computer/abnormality/proc/GrabEvent(worktype)
+	var/list/viable_events = event_list
+	var/list/default_worktypes = list(
+		ABNORMALITY_WORK_INSTINCT = 1,
+		ABNORMALITY_WORK_INSIGHT = 1,
+		ABNORMALITY_WORK_ATTACHMENT = 1,
+		ABNORMALITY_WORK_REPRESSION = 1,
+		)
+	if(worktype)
+		viable_events = list()
+		for(var/i in event_list)
+			var/datum/work_event/A = i
+			var/req_work = initial(A.evt_req_work)
+			if(req_work && req_work != worktype)
+				continue
+			if(!req_work && !default_worktypes[worktype])
+				continue
+			viable_events += i
+	return pickweight(viable_events)
 
 //special console just for training rabbit
 /obj/machinery/computer/abnormality/training_rabbit

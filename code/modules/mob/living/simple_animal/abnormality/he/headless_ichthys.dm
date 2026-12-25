@@ -53,7 +53,6 @@
 			The creature notices you, and prepares an attack. <br>It is impossible to evade, and you are torn to shreds."),
 	)
 
-	var/can_act = TRUE
 	var/jump_cooldown = 0
 	var/jump_cooldown_time = 8 SECONDS
 	var/jump_damage = 50
@@ -86,6 +85,11 @@
 	button_icon_state = "heart"
 	chosen_message = span_colossus("You will now fire a blood cannon.")
 	chosen_attack_num = 2
+
+/mob/living/simple_animal/hostile/abnormality/headless_ichthys/Destroy()
+	if(current_beam)
+		QDEL_NULL(current_beam)
+	return ..()
 
 // Attacks
 /mob/living/simple_animal/hostile/abnormality/headless_ichthys/proc/IchthysJump(mob/living/target)

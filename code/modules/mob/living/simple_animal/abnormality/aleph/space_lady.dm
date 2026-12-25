@@ -8,6 +8,7 @@
 	del_on_death = TRUE
 	maxHealth = 3200
 	health = 3200
+	gender = FEMALE
 	damage_coeff = list(RED_DAMAGE = 0.7, WHITE_DAMAGE = 0, BLACK_DAMAGE = 0, PALE_DAMAGE = 1)
 	faction = list("hostile")
 	can_breach = TRUE
@@ -51,7 +52,6 @@
 	var/explosion_timer = 2 SECONDS
 	var/explosion_state = 3
 	var/explosion_damage = 100
-	var/can_act = TRUE
 	var/negative_range = 10
 
 //She can't move or attack.

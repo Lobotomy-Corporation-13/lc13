@@ -5,7 +5,7 @@
 //	You do not need to raise this if you are adding new values that have sane defaults.
 //	Only raise this value when changing the meaning/format/name/layout of an existing value
 //	where you would want the updater procs below to run
-#define SAVEFILE_VERSION_MAX	38
+#define SAVEFILE_VERSION_MAX	39
 
 /*
 SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Carn
@@ -87,6 +87,18 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		if (!found_block_movement)
 			LAZYADD(key_bindings["Ctrl"], "block_movement")
 
+	if(current_version < 39)
+		//lcl_abno_pref changed from typepath -> bool to typepath -> priority level.
+		//Old TRUE (willing) becomes MEDIUM; old FALSE becomes NEVER, written as an
+		//EXPLICIT 0 rather than by omitting the key. An absent entry means "never seen
+		//this abno" and reconcile_lcl_prefs() fills those in as MEDIUM, so dropping the
+		//old FALSE entries would have silently re-enabled every abno the player had
+		//turned off.
+		var/list/converted = list()
+		for(var/key in lcl_abno_pref)
+			converted[key] = lcl_abno_pref[key] ? JP_MEDIUM : 0
+		lcl_abno_pref = converted
+
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	return
 
@@ -167,6 +179,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["max_chat_length"], max_chat_length)
 	READ_FILE(S["see_chat_non_mob"] , see_chat_non_mob)
 	READ_FILE(S["see_rc_emotes"] , see_rc_emotes)
+	READ_FILE(S["show_status_display"], show_status_display)
 	READ_FILE(S["broadcast_login_logout"] , broadcast_login_logout)
 
 	READ_FILE(S["tgui_fancy"], tgui_fancy)
@@ -188,6 +201,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["ghost_others"], ghost_others)
 	READ_FILE(S["preferred_map"], preferred_map)
 	READ_FILE(S["ignoring"], ignoring)
+	READ_FILE(S["player_ambience_volume"], player_ambience_volume)
 	READ_FILE(S["ghost_hud"], ghost_hud)
 	READ_FILE(S["inquisitive_ghost"], inquisitive_ghost)
 	READ_FILE(S["uses_glasses_colour"], uses_glasses_colour)
@@ -241,6 +255,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	max_chat_length = sanitize_integer(max_chat_length, 1, CHAT_MESSAGE_MAX_LENGTH, initial(max_chat_length))
 	see_chat_non_mob	= sanitize_integer(see_chat_non_mob, FALSE, TRUE, initial(see_chat_non_mob))
 	see_rc_emotes	= sanitize_integer(see_rc_emotes, FALSE, TRUE, initial(see_rc_emotes))
+	show_status_display = sanitize_integer(show_status_display, 0, 2, initial(show_status_display))
 	broadcast_login_logout = sanitize_integer(broadcast_login_logout, FALSE, TRUE, initial(broadcast_login_logout))
 	tgui_fancy		= sanitize_integer(tgui_fancy, FALSE, TRUE, initial(tgui_fancy))
 	tgui_lock		= sanitize_integer(tgui_lock, FALSE, TRUE, initial(tgui_lock))
@@ -255,6 +270,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	ambientocclusion	= sanitize_integer(ambientocclusion, FALSE, TRUE, initial(ambientocclusion))
 	auto_fit_viewport	= sanitize_integer(auto_fit_viewport, FALSE, TRUE, initial(auto_fit_viewport))
 	widescreenpref  = sanitize_integer(widescreenpref, FALSE, TRUE, initial(widescreenpref))
+	player_ambience_volume = sanitize_integer(player_ambience_volume, 0, 100, initial(player_ambience_volume))
 	pixel_size		= sanitize_float(pixel_size, PIXEL_SCALING_AUTO, PIXEL_SCALING_3X, 0.5, initial(pixel_size))
 	scaling_method  = sanitize_text(scaling_method, initial(scaling_method))
 	ghost_form		= sanitize_inlist(ghost_form, GLOB.ghost_forms, initial(ghost_form))
@@ -312,6 +328,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["max_chat_length"], max_chat_length)
 	WRITE_FILE(S["see_chat_non_mob"], see_chat_non_mob)
 	WRITE_FILE(S["see_rc_emotes"], see_rc_emotes)
+	WRITE_FILE(S["show_status_display"], show_status_display)
 	WRITE_FILE(S["broadcast_login_logout"], broadcast_login_logout)
 	WRITE_FILE(S["tgui_fancy"], tgui_fancy)
 	WRITE_FILE(S["tgui_lock"], tgui_lock)
@@ -332,6 +349,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["preferred_map"], preferred_map)
 	WRITE_FILE(S["ignoring"], ignoring)
 	WRITE_FILE(S["ghost_hud"], ghost_hud)
+	WRITE_FILE(S["player_ambience_volume"], player_ambience_volume)
 	WRITE_FILE(S["inquisitive_ghost"], inquisitive_ghost)
 	WRITE_FILE(S["uses_glasses_colour"], uses_glasses_colour)
 	WRITE_FILE(S["clientfps"], clientfps)
@@ -400,11 +418,16 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	READ_FILE(S["socks"], socks)
 	READ_FILE(S["backpack"], backpack)
 	READ_FILE(S["jumpsuit_style"], jumpsuit_style)
+	READ_FILE(S["work_notepad_type"], work_notepad_type)
 	READ_FILE(S["beret_enabled"], beret_enabled)
 	READ_FILE(S["sunglasses_enabled"], sunglasses_enabled)
 	READ_FILE(S["uplink_loc"], uplink_spawn_loc)
 	READ_FILE(S["playtime_reward_cloak"], playtime_reward_cloak)
 	READ_FILE(S["phobia"], phobia)
+	READ_FILE(S["pet_rat_color"], pet_rat_color)
+	READ_FILE(S["equipped_id_skin"], equipped_id_skin)
+	READ_FILE(S["district_origin"], district_origin)
+	READ_FILE(S["zone_origin"], zone_origin)
 	READ_FILE(S["randomise"],  randomise)
 	READ_FILE(S["feature_mcolor"], features["mcolor"])
 	READ_FILE(S["feature_ethcolor"], features["ethcolor"])
@@ -513,6 +536,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	skin_tone		= sanitize_inlist(skin_tone, GLOB.skin_tones)
 	backpack			= sanitize_inlist(backpack, GLOB.backpacklist, initial(backpack))
 	jumpsuit_style	= sanitize_inlist(jumpsuit_style, GLOB.jumpsuitlist, initial(jumpsuit_style))
+	work_notepad_type = sanitize_inlist(work_notepad_type, list(WORK_NOTEPAD_PREFERENCE_CLIPBOARD, WORK_NOTEPAD_PREFERENCE_TABLET, WORK_NOTEPAD_PREFERENCE_NONE), WORK_NOTEPAD_PREFERENCE_CLIPBOARD)
 	beret_enabled = sanitize_integer(beret_enabled, FALSE, TRUE, initial(beret_enabled))
 	sunglasses_enabled = sanitize_integer(sunglasses_enabled, FALSE, TRUE, initial(sunglasses_enabled))
 	uplink_spawn_loc = sanitize_inlist(uplink_spawn_loc, GLOB.uplink_spawn_loc_list, initial(uplink_spawn_loc))
@@ -537,6 +561,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	//Lore
 	terragov_relation = sanitize_inlist(terragov_relation, GLOB.relationship_prefs, initial(terragov_relation))
+	district_origin = sanitize_inlist(district_origin, GLOB.district_prefs, initial(district_origin))
+	zone_origin = sanitize_inlist(zone_origin, GLOB.wing_section_prefs, initial(zone_origin))
 
 	joblessrole	= sanitize_integer(joblessrole, 1, 3, initial(joblessrole))
 	//Validate job prefs
@@ -579,6 +605,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["socks"]			, socks)
 	WRITE_FILE(S["backpack"]			, backpack)
 	WRITE_FILE(S["jumpsuit_style"]			, jumpsuit_style)
+	WRITE_FILE(S["work_notepad_type"]		, work_notepad_type)
 	WRITE_FILE(S["beret_enabled"]			, beret_enabled)
 	WRITE_FILE(S["sunglasses_enabled"]			, sunglasses_enabled)
 	WRITE_FILE(S["uplink_loc"]			, uplink_spawn_loc)
@@ -586,6 +613,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["randomise"]		, randomise)
 	WRITE_FILE(S["species"]			, pref_species.id)
 	WRITE_FILE(S["phobia"], phobia)
+	WRITE_FILE(S["pet_rat_color"], pet_rat_color)
+	WRITE_FILE(S["equipped_id_skin"], equipped_id_skin)
+	WRITE_FILE(S["district_origin"], district_origin)
+	WRITE_FILE(S["zone_origin"], zone_origin)
 	WRITE_FILE(S["feature_mcolor"]					, features["mcolor"])
 	WRITE_FILE(S["feature_ethcolor"]					, features["ethcolor"])
 	WRITE_FILE(S["feature_lizard_tail"]			, features["tail_lizard"])

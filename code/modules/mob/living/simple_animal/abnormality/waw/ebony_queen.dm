@@ -10,6 +10,7 @@
 	portrait = "ebony_queen"
 	maxHealth = 2000
 	health = 2000
+	gender = FEMALE
 	pixel_x = -16
 	base_pixel_x = -16
 	blood_volume = 0
@@ -69,8 +70,6 @@
 	var/burst_cooldown
 	var/burst_cooldown_time = 10 SECONDS
 	var/barrage_range = 10
-
-	var/can_act = TRUE
 
 	ego_list = list(
 		/datum/ego_datum/weapon/ebony_stem,

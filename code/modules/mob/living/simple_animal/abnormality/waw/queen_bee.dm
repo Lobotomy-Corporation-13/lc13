@@ -5,6 +5,7 @@
 	icon_state = "queen_bee"
 	icon_living = "queen_bee"
 	portrait = "queen_bee"
+	gender = FEMALE
 	faction = list("hostile")
 	speak_emote = list("buzzes")
 
@@ -120,6 +121,7 @@
 	attack_sound = 'sound/weapons/bite.ogg'
 	speak_emote = list("buzzes")
 	var/created_bee_type = /mob/living/simple_animal/hostile/worker_bee
+	var/obj/item/organ/brain/original_brain //Pretty much only used by LCL Qbee, remembers who the original brain was before being turned into a bee, if any.
 
 /mob/living/simple_animal/hostile/worker_bee/Initialize()
 	. = ..()

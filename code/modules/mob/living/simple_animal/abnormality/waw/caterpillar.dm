@@ -20,7 +20,7 @@
 
 	can_breach = TRUE
 	threat_level = WAW_LEVEL
-	faction = list("neutral", "hostile")
+	faction = list("hostile")
 	start_qliphoth = 1
 	work_chances = list(
 		ABNORMALITY_WORK_INSTINCT = 75,
@@ -41,8 +41,22 @@
 	gift_type =  /datum/ego_gifts/caterpillar
 	abnormality_origin = ABNORMALITY_ORIGIN_WONDERLAB
 
+	observation_prompt = "You struggle through the containment chamber, a thick opressing pale haze obstructs every sense, you reach the source of the haze lighter in hand."
+	observation_choices = list(
+		"Light the candles" = list(TRUE, "You light the scented candles around the abnormality, the fog in the room parts revealing the caterpillar asleep...<br>The room smells like flowers..."),
+	)
+
 	var/darts_smoked	//how many times you didnt' work repression
 	var/can_counter = TRUE
+
+
+
+//These two overrides prevent it from attacking anyone.
+/mob/living/simple_animal/hostile/abnormality/caterpillar/FindTarget(list/possible_targets, HasTargetsList = 0)
+	return FALSE
+
+/mob/living/simple_animal/hostile/abnormality/caterpillar/AttackingTarget()
+	return FALSE
 
 //Set a smoker timer for 15 seconds
 /mob/living/simple_animal/hostile/abnormality/caterpillar/BreachEffect()

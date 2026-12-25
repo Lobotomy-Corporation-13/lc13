@@ -27,6 +27,8 @@
 	shotsleft = 8
 	reloadtime = 1.8 SECONDS
 	fire_sound = 'sound/weapons/gun/pistol/deagle.ogg'
+	reload_start_sound = 'sound/weapons/gun/pistol/mag_release.ogg'
+	reload_success_sound = 'sound/weapons/gun/pistol/slide_drop.ogg'
 	vary_fire_sound = FALSE
 	weapon_weight = WEAPON_HEAVY
 	fire_sound_volume = 70
@@ -54,22 +56,36 @@
 							TEMPERANCE_ATTRIBUTE = 40
 							)
 	var/homing = FALSE
-	fire_sound = 'sound/weapons/gun/shotgun/shot.ogg'
 
-/obj/item/ego_weapon/ranged/galaxy/attack_self(mob/user)
-	..()
+	reload_start_sound = 'sound/magic/teleport_diss.ogg'
+	reload_success_sound = 'sound/magic/mandswap.ogg'
+
+	fire_sound = 'sound/magic/staff_change.ogg'
+	alternate_fire_name = "Homing"
+	alternate_shotsleft = 10
+	alternate_projectile_path = /obj/projectile/ego_bullet/ego_galaxy/homing
+	alternate_fire_sound = 'sound/magic/charge.ogg'
+	alternate_fire_sound_volume = 70
+	alternate_toggle_sound = 'sound/magic/wand_teleport.ogg'
+	alternate_toggle_sound_volume = 65
+	alternate_toggle_enabled_message = span_notice("You channel your energy, enabling homing.")
+	alternate_toggle_disabled_message = span_notice("You release your energy, and turn off homing.")
+
+/obj/item/ego_weapon/ranged/galaxy/EnableAltfire(mob/user, silent = TRUE)
+	. = ..()
 	if(homing)
-		to_chat(user,span_warning("You release your energy, and turn off homing."))
 		fire_delay = 15
 		projectile_path = initial(projectile_path)
-		homing = FALSE
 		return
+
+/obj/item/ego_weapon/ranged/galaxy/DisableAltfire(mob/user, silent = TRUE)
+	. = ..()
 	if(!homing)
-		to_chat(user,span_warning("You channel your energy, enabling homing."))
 		fire_delay = 20
-		projectile_path = /obj/projectile/ego_bullet/ego_galaxy/homing
 		homing = TRUE
 		return
+
+
 
 /obj/item/ego_weapon/ranged/unrequited
 	name = "unrequited love"
@@ -152,11 +168,14 @@
 	icon_state = "harmony"
 	inhand_icon_state = "harmony"
 	special = "This weapon fires bouncing, piercing shots. On hitting an insane person, deals 4x damage and stops bouncing."
-	force = 30
+
+	force = 25
 	damtype = WHITE_DAMAGE
 	attack_speed = 1.8
 	projectile_path = /obj/projectile/ego_bullet/ego_harmony
 	fire_sound = 'sound/weapons/ego/harmony1.ogg'
+	reload_start_sound = 'sound/weapons/etherealhit.ogg'
+	reload_success_sound = 'sound/weapons/circsawhit.ogg'
 	vary_fire_sound = FALSE
 	weapon_weight = WEAPON_HEAVY
 	fire_sound_volume = 70
@@ -167,6 +186,19 @@
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 40
 							)
+
+	alternate_fire_name = "Musical Addiction"
+	alternate_pellets = 1
+	alternate_info = "This weapon fires fast piercing shots"
+	alternate_reload_type = RANGEDEGO_ALTERNATEFIRE_RELOADTYPE_SHARED_MAGAZINE
+	alternate_projectile_path = /obj/projectile/ego_bullet/ego_harmonyfast
+	alternate_fire_sound = 'sound/weapons/ego/harmony1.ogg'
+	alternate_fire_sound_volume = 70
+	alternate_toggle_sound = 'sound/machines/click.ogg'
+	alternate_toggle_sound_volume = 65
+	alternate_toggle_enabled_message = span_notice("You switch to piercing rounds.")
+	alternate_toggle_disabled_message = span_notice("You switch to bouncing rounds.")
+
 
 /obj/item/ego_weapon/ranged/transmission
 	name = "broken transmission"
@@ -179,6 +211,8 @@
 	fire_delay = 5
 	shotsleft = 10
 	reloadtime = 1.4 SECONDS
+	reload_start_sound = 'sound/weapons/gun/general/bolt_drop.ogg'
+	reload_success_sound = 'sound/weapons/gun/general/chunkyrack.ogg'
 	fire_sound = 'sound/weapons/gun/rifle/shot_alt.ogg'
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 40
@@ -310,6 +344,8 @@
 	shotsleft = 40
 	reloadtime = 2 SECONDS
 	fire_sound = 'sound/weapons/ego/ecstasy.ogg'
+	fire_sound = 'sound/abnormalities/hatredqueen/attack.ogg'
+	reload_start_sound = 'sound/magic/teleport_diss.ogg'
 	autofire = 0.08 SECONDS
 	attribute_requirements = list(
 							PRUDENCE_ATTRIBUTE = 40
@@ -325,6 +361,8 @@
 	attack_speed = 1.8
 	projectile_path = /obj/projectile/ego_bullet/ardor_star
 	weapon_weight = WEAPON_HEAVY
+	reload_start_sound = 'sound/weapons/gun/general/bolt_drop.ogg'
+	reload_success_sound = 'sound/weapons/gun/general/chunkyrack.ogg'
 	fire_sound = 'sound/weapons/gun/sniper/shot.ogg'
 	fire_delay = 15
 	shotsleft = 4
@@ -332,6 +370,19 @@
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 40
 							)
+
+	alternate_fire_name = "Hellterfly’s Dream"
+	alternate_shotsleft = 4
+	alternate_pellets = 1
+	alternate_info = "Ardor Blossom Star fires an explosive round"
+	alternate_reload_type = RANGEDEGO_ALTERNATEFIRE_RELOADTYPE_EMPTY_MAG
+	alternate_projectile_path = /obj/projectile/ego_bullet/ego_match/hellterfly
+	alternate_fire_sound = 'sound/weapons/gun/sniper/shot.ogg'
+	alternate_fire_sound_volume = 70
+	alternate_toggle_sound = 'sound/machines/click.ogg'
+	alternate_toggle_sound_volume = 65
+	alternate_toggle_enabled_message = span_notice("You prepare to fire your explosive round.")
+	alternate_toggle_disabled_message = span_notice("You unprepare your explosive round.")
 
 /obj/item/ego_weapon/ranged/pistol/deathdealer
 	name = "death dealer"
@@ -344,6 +395,8 @@
 	fire_delay = 8
 	shotsleft = 6
 	reloadtime = 1.3 SECONDS
+	reload_start_sound = null
+	reload_success_sound = 'sound/weapons/gun/revolver/load_bullet.ogg'
 	fire_sound = 'sound/weapons/gun/revolver/shot_alt.ogg'
 	vary_fire_sound = FALSE
 	var/list/ammotypes = list(
@@ -382,4 +435,6 @@
 	shotsleft = 30
 	reloadtime = 1.3 SECONDS
 	fire_sound = 'sound/weapons/gun/smg/mp7.ogg'
+	reload_start_sound = 'sound/weapons/gun/pistol/mag_release.ogg'
+	reload_success_sound = 'sound/weapons/gun/pistol/rack.ogg'
 	autofire = 0.14 SECONDS

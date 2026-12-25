@@ -1,6 +1,7 @@
 /mob/living/simple_animal/hostile/abnormality
 	name = "Abnormality"
 	desc = "An abnormality..? You should report this to the Head!"
+	gender = NEUTER
 	robust_searching = TRUE
 	ranged_ignores_vision = TRUE
 	stat_attack = HARD_CRIT
@@ -35,7 +36,7 @@
 	var/good_droprate = 0
 	var/neutral_droprate = 0
 	var/bad_droprate = 0
-	/// List of humans that witnessed the abnormality breaching
+	/// List of humans that witnessed the abnormality breaching, uses tags
 	var/list/breach_affected = list()
 	/// Copy-pasted from megafauna.dm: This allows player controlled mobs to use abilities
 	var/chosen_attack = 1
@@ -141,7 +142,7 @@
 
 	/// Bubbles and their speech
 	// Generic bubbles by agent level.
-	var/list/generic_bubbles = alist(
+	var/alist/generic_bubbles = alist(
 		1 = list("%PERSON looks nervously at %ABNO...", "%PERSON tries to stay focused."),
 		2 = list("%PERSON focuses on the task at hand.", "%PERSON follows the directions as trained."),
 		3 = list("%PERSON keeps an eye on %ABNO.", "%PERSON considers what they'll eat next."),
@@ -231,6 +232,8 @@
 
 /mob/living/simple_animal/hostile/abnormality/Destroy()
 	SHOULD_CALL_PARENT(TRUE)
+	breach_affected = null
+	attack_action_types = null
 	if(istype(datum_reference)) // Respawn the mob on death
 		datum_reference.current = null
 		addtimer(CALLBACK (datum_reference, TYPE_PROC_REF(/datum/abnormality, RespawnAbno)), 30 SECONDS)
@@ -316,11 +319,11 @@
 	if(fear_level <= 0)
 		return
 	for(var/mob/living/carbon/human/H in ohearers(7, src))
-		if(H in breach_affected)
+		if(H.tag in breach_affected)
 			continue
 		if(H.stat == DEAD)
 			continue
-		breach_affected += H
+		breach_affected += H.tag
 		if(HAS_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE))
 			to_chat(H, span_notice("This again...?"))
 			H.apply_status_effect(/datum/status_effect/panicked_lvl_0)
@@ -536,7 +539,7 @@ The variable's key needs to be non-numerical.*/
 		var/list/damage_types = work_damage_type
 		damage.icon_state = pick(damage_types)
 	var/damage_type = damage.icon_state
-	if(GLOB.damage_type_shuffler?.is_enabled && IsColorDamageType(damage_type))
+	if(SSmaptype.shuffler_active_for(src) && IsColorDamageType(damage_type))
 		damage.icon_state = GLOB.damage_type_shuffler.mapping_offense[damage_type]
 
 // Dictates whereas this type of work can be performed at the moment or not
@@ -671,6 +674,7 @@ The variable's key needs to be non-numerical.*/
 /mob/living/simple_animal/hostile/abnormality/spawn_gibs()
 	if(blood_volume <= 0)
 		return
+	//Abnormalities dont explode on mass most of the time so they can keep gibs.
 	return new /obj/effect/gibspawner/generic(drop_location(), src, get_static_viruses())
 
 // Actions

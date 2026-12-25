@@ -10,6 +10,7 @@
 	del_on_death = TRUE
 	maxHealth = 300	//She's a fast motherfucker.
 	health = 300
+	gender = FEMALE
 	rapid_melee = 2
 	move_to_delay = 1.2
 	damage_coeff = list(RED_DAMAGE = 1.2, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 2)
@@ -36,6 +37,7 @@
 	)
 	work_damage_amount = 5
 	work_damage_type = BLACK_DAMAGE
+	chem_type = /datum/reagent/abnormality/sin/lust
 
 	ego_list = list(
 		/datum/ego_datum/weapon/patch,
@@ -63,7 +65,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/lunar_rabbit/Initialize(atom/attacked_target)
 	.=..()
-	var/breachtime = 5 MINUTES + rand(1, 10 MINUTES) + datum_reference.transferable_simple * 3 MINUTES
+	var/breachtime = 5 MINUTES + rand(1, 10 MINUTES) + (datum_reference ? datum_reference.transferable_simple : 1) * 3 MINUTES
 	addtimer(CALLBACK(src, PROC_REF(BreachMe)), breachtime)
 
 /mob/living/simple_animal/hostile/abnormality/lunar_rabbit/proc/BreachMe(atom/attacked_target)
@@ -92,6 +94,7 @@
 				L.adjust_blindness(5)
 			if(4)
 				return
+	SLEEP_CHECK_DEATH(3)
 
 /mob/living/simple_animal/hostile/abnormality/lunar_rabbit/PostWorkEffect(mob/living/carbon/human/user, work_type, pe, work_time)
 	..()

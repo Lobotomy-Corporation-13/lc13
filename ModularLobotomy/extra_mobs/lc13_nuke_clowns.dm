@@ -31,7 +31,6 @@
 	loot = list(/obj/effect/mob_spawn/human/clown/corpse)
 	// pressure_resistance = 200
 
-	var/can_act = TRUE
 	var/scream_cooldown
 	var/scream_cooldown_time = 5 SECONDS
 	var/scream_damage = 15
@@ -140,6 +139,9 @@
 	var/meat_cooldown
 	var/meat_cooldown_time = 2.5 SECONDS
 	var/list/spawned_hearts = list()
+	/// If FALSE, killing this boss does not grant the city achievement.
+	/// Set FALSE by the Refraction Railway's refracted copy.
+	var/give_boss_achievement = TRUE
 
 /mob/living/simple_animal/hostile/mutant_clown/boss/AttackingTarget()
 	if(current_stage == 1)
@@ -174,17 +176,18 @@
 
 /mob/living/simple_animal/hostile/mutant_clown/boss/death(gibbed)
 	// Award achievement to all nearby players
-	for(var/mob/living/L in view(7, src))
-		if(L.stat || !L.client)
-			continue
-		L.client.give_award(/datum/award/achievement/lc13/city/mutant_clown_boss, L)
+	if(give_boss_achievement)
+		for(var/mob/living/L in view(7, src))
+			if(L.stat || !L.client)
+				continue
+			L.client.give_award(/datum/award/achievement/lc13/city/mutant_clown_boss, L)
 	. = ..()
 
 /mob/living/simple_animal/hostile/mutant_clown/boss/Destroy()
 	. = ..()
 	for(var/mob/living/simple_animal/hostile/mutant_clown/C in GLOB.mob_living_list)
 		if(C.current_stage == 1)
-			C.BreakMask()
+			INVOKE_ASYNC(C, TYPE_PROC_REF(/mob/living/simple_animal/hostile/mutant_clown, BreakMask))
 
 /mob/living/simple_animal/hostile/mutant_heart
 	name = "decaying heart"

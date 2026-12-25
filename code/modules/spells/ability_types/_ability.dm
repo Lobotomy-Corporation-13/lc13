@@ -17,6 +17,11 @@
 	var/cooldown = 0
 	/// Time added to cooldown on use.
 	var/cooldown_time = 0
+	//How many charges of this ability we have that dont require cooldown
+	// null means we dont use this mechanic.
+	var/abil_charges = 0
+	//Only contains tags or text identifiers
+	var/list/hit_identifiers = list()
 
 /obj/effect/proc_holder/ability/Initialize()
 	. = ..()
@@ -45,7 +50,7 @@
 	action.UpdateButtonIcon()
 
 /obj/effect/proc_holder/ability/proc/can_cast(mob/user = usr)
-	if(cooldown > world.time)
+	if(cooldown > world.time &&  abil_charges < 1)
 		return FALSE
 
 	if(!action || action.owner != user)
@@ -61,6 +66,12 @@
 
 /obj/effect/proc_holder/ability/proc/Perform(target, user)
 	cooldown = world.time + cooldown_time
+
+	if(abil_charges != null && abil_charges > 0)
+		cooldown = 0
+		abil_charges--
+		update_icon()
+
 	if(cooldown_time > 0)
 		remove_ranged_ability()
 	update_icon()
@@ -120,7 +131,7 @@
 	if(!ishuman(user))
 		return
 	if(isnull(hat))
-		Destroy()
+		qdel(src)
 		return
 	var/mob/living/carbon/human/H = user
 	var/obj/item/clothing/head/headgear = H.get_item_by_slot(ITEM_SLOT_HEAD)
@@ -132,8 +143,7 @@
 			H.dropItemToGround(headgear) // Drop the other hat, if it exists.
 		H.equip_to_slot(new hat, ITEM_SLOT_HEAD) // Equip the hat!
 		return
-	headgear.Destroy()
-	return
+	qdel(headgear)
 
 /obj/effect/proc_holder/ability/neck_ability
 	name = "Toggle Neckwear"
@@ -151,7 +161,7 @@
 	if(!ishuman(user))
 		return
 	if(isnull(neck))
-		Destroy()
+		qdel(src)
 		return
 	var/mob/living/carbon/human/H = user
 	var/obj/item/clothing/neck/neckwear = H.get_item_by_slot(ITEM_SLOT_NECK)
@@ -163,7 +173,7 @@
 			H.dropItemToGround(neckwear )
 		H.equip_to_slot(new neck, ITEM_SLOT_NECK)
 		return
-	neckwear.Destroy()
+	qdel(neckwear)
 	return
 
 /obj/effect/proc_holder/ability/mask_ability
@@ -182,7 +192,7 @@
 	if(!ishuman(user))
 		return
 	if(isnull(mask))
-		Destroy()
+		qdel(src)
 		return
 	var/mob/living/carbon/human/H = user
 	var/obj/item/clothing/mask/maskwear = H.get_item_by_slot(ITEM_SLOT_MASK)
@@ -194,5 +204,5 @@
 			H.dropItemToGround(maskwear)
 		H.equip_to_slot(new mask, ITEM_SLOT_MASK)
 		return
-	maskwear.Destroy()
+	qdel(maskwear)
 	return

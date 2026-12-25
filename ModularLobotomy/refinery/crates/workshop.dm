@@ -1,16 +1,17 @@
-//First set of city stuff. Cane, Streetlight, Yun office, Leaflet, The Udjat and Mirae Life Insurance, as well as generic Grade 1 fixers.
+//First set of city stuff. Cane, Streetlight, Yun office, Leaflet, Mirae Life Insurance, as well as generic Grade 1 fixers.
 /obj/structure/lootcrate/workshopleaf
 	name = "leaflet workshop crate"
 	desc = "A crate recieved from the city workshop. Open with a Crowbar."
 	icon_state = "crate_leaf"
 	rarechance = 30
 	veryrarechance = 5
+	ammochance = 50	//This is for the leaflet ammo.
 	lootlist =	list(
 		/obj/item/ego_weapon/city/yun,
 		/obj/item/ego_weapon/city/yun/shortsword,
 		/obj/item/ego_weapon/city/yun/chainsaw,
 		/obj/item/ego_weapon/city/yun/fist,
-		/obj/item/ego_weapon/city/zweihander/streetlight_baton,
+		/obj/item/ego_weapon/city/streetlight_baton,
 		/obj/item/ego_weapon/city/streetlight_bat,
 		/obj/item/ego_weapon/city/streetlight_greatsword,
 		/obj/item/ego_weapon/city/leaflet/round,
@@ -23,6 +24,7 @@
 		/obj/item/ego_weapon/city/cane/briefcase,
 		/obj/item/ego_weapon/city/cane/fist,
 		/obj/item/ego_weapon/city/leaflet/square,
+		/obj/item/ego_weapon/ranged/city/leaflet,
 	)
 
 	veryrareloot =	list(
@@ -30,7 +32,11 @@
 		/obj/item/ego_weapon/city/donghwan,
 		/obj/item/ego_weapon/city/mirae,
 		/obj/item/ego_weapon/city/mirae/page,
-		/obj/item/clothing/suit/armor/ego_gear/city/udjat,
+	)
+
+	//leaflet
+	ammoloot =	list(
+		/obj/item/ego_mag/leaflet,
 	)
 
 //Includes Molar, Hook Office, Misc fixers, Gaze Office and Jeong's Office, as well as color fixers
@@ -71,6 +77,9 @@
 	icon_state = "crate_zelkova"
 	veryrarechance = 20	//20% chance for rare stuff
 	rarechance = 40	//40% chance for weapons, rest is on armor.
+
+	ammochance = 50	//This is for the Fullstop Ammo.
+
 	lootlist =	list(
 		/obj/item/ego_weapon/city/dawn/sword,
 		/obj/item/ego_weapon/city/dawn/cello,
@@ -93,9 +102,15 @@
 	veryrareloot =	list(
 		/obj/item/ego_weapon/city/dawn/zwei,
 		/obj/item/ego_weapon/ranged/city/fullstop/deagle,
+		/obj/item/ego_weapon/ranged/city/fullstop/lmg,
 		/obj/item/clothing/suit/armor/ego_gear/city/dawnleader,
 		/obj/item/clothing/suit/armor/ego_gear/city/wedgeleader,
 		/obj/item/clothing/suit/armor/ego_gear/city/fullstopleader,
+	)
+
+	//Fullstop Ammo.
+	ammoloot =	list(
+		/obj/item/ego_mag/fullstop,
 	)
 
 //Rosespanner Workshop. Mostly cheap to actually take advantage of the Gearsystem

@@ -52,6 +52,12 @@
 	mappath = "_maps/RandomRooms/backstreets/small_south/locked_crate.dmm"
 	stock = 1
 
+/datum/map_template/random_room/backstreets/small_south/sandstone_summoning
+	name = "Sandstone Summoning - Small South"
+	room_id = "sandstone_summoning"
+	mappath = "_maps/RandomRooms/backstreets/small_south/sandstone_summoning.dmm"
+	stock = 1
+
 /datum/map_template/random_room/backstreets/small_south/rat_ssa
 	name = "Rat - Small South A"
 	room_id = "rat_ssa"
@@ -66,3 +72,8 @@
 	name = "Candlelit Dinner - Small South A"
 	room_id = "candlelit_dinner"
 	mappath = "_maps/RandomRooms/backstreets/small_south/candlelit_dinner.dmm"
+
+/datum/map_template/random_room/backstreets/small_east/boluslab_ssa
+    name = "Bolus Lab - Small South A"
+    room_id = "boluslab_ssa"
+    mappath = "_maps/RandomRooms/backstreets/small_east/boluslab_ssa.dmm"

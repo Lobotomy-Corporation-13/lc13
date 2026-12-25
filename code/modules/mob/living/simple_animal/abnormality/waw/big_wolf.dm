@@ -5,7 +5,7 @@
 /mob/living/simple_animal/hostile/abnormality/big_wolf
 	name = "Big and Will be Bad Wolf"
 	desc = "An abnormality taking the form of a large wolf."
-	icon = 'ModularLobotomy/_Lobotomyicons/64x64.dmi'
+	icon = 'ModularLobotomy/_Lobotomyicons/abnormality/big_wolf64x64.dmi'
 	icon_state = "big_wolf"
 	icon_living = "big_wolf"
 	icon_dead = "big_wolf_slain"
@@ -68,7 +68,6 @@
 			(The wolf seems unhappy)"),
 	)
 
-	var/can_act = TRUE
 	//For when the wolf becomes incorporal and flees.
 	var/last_reached_health = 75
 	//For some reason wolf's AI just turns off when there is if(fleeing_now)
@@ -77,6 +76,10 @@
 	var/hp_check_cooldown = 0
 	var/howl_cooldown = 0
 	var/howl_cooldown_time = BIGWOLF_COOLDOWN_HOWL
+	//If the wolf is fluffy or not
+	var/fluffy = FALSE
+
+	var/obj/effect/proc_holder/ability/aimed/dash/big_wolf/ourdash
 
 //Obligatory ability buttons for the dreaded player.
 /datum/action/innate/abnormality_attack/toggle/wolf_dash_toggle
@@ -109,10 +112,16 @@
 	StartCooldown()
 	return TRUE
 
+/mob/living/simple_animal/hostile/abnormality/big_wolf/Initialize()
+	.  = ..()
+	ourdash = new()
+	if(prob(30))
+		fluffy = TRUE
+		update_icon()
+
 /mob/living/simple_animal/hostile/abnormality/big_wolf/SuccessEffect(mob/living/carbon/human/user, work_type, pe)
 	. = ..()
 	if(work_type == ABNORMALITY_WORK_INSTINCT && user.stat != DEAD && locate(/mob/living) in contents)
-		flick("wolf_sad", src)
 		SpewStomach()
 	return ..()
 
@@ -120,7 +129,6 @@
 	. = ..()
 	datum_reference.qliphoth_change(-1)
 	EatWorker(user)
-	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/big_wolf/BreachEffect(mob/living/carbon/human/user, breach_type)
 	. = ..()
@@ -162,19 +170,22 @@
 	density = FALSE
 	animate(src, alpha = 0, time = 10 SECONDS)
 	QDEL_IN(src, 10 SECONDS)
-	..()
+	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/big_wolf/Move()
 	if(!can_act)
 		return FALSE
-	..()
+	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/big_wolf/update_icon_state()
+	var/alt_stuff = fluffy ? "_alt" : ""
 	if(IsContained())
-		icon = initial(icon)
+		icon = 'ModularLobotomy/_Lobotomyicons/abnormality/big_wolf64x64.dmi'
+		icon_state = "big_wolf[alt_stuff]"
 		pixel_x = initial(pixel_x)
 		base_pixel_x = initial(base_pixel_x)
-		icon_state = initial(icon_state)
+		if(length(contents))
+			icon_state = "wolf_full[alt_stuff]"
 	else
 		icon = 'ModularLobotomy/_Lobotomyicons/96x64.dmi'
 		pixel_x = -32
@@ -209,6 +220,13 @@
 	if(!client && can_act && howl_cooldown <= world.time && fleeing_now != TRUE)
 		Howl()
 
+/mob/living/simple_animal/hostile/abnormality/big_wolf/AttackingTarget(atom/attacked_target)
+	if(istype(attacked_target, /mob/living/simple_animal/hostile/abnormality/red_hood)) //Red takes triple damage from the wolf, becauser her resistances are high
+		var/mob/living/simple_animal/hostile/abnormality/red_hood/mercenary = attacked_target
+		var/bonus_damage_dealt = 2 * (rand(melee_damage_lower,melee_damage_upper))
+		mercenary.deal_damage(bonus_damage_dealt, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE))
+	return ..()
+
 /mob/living/simple_animal/hostile/abnormality/big_wolf/OpenFire(atom/A)
 	if(!can_act || fleeing_now == TRUE)
 		return
@@ -227,6 +245,11 @@
 		ScratchDash(A)
 
 //Stuff that is overrided when fleeing
+/mob/living/simple_animal/hostile/abnormality/big_wolf/FindTarget()
+	if(fleeing_now == TRUE)
+		return
+	return ..()
+
 /mob/living/simple_animal/hostile/abnormality/big_wolf/attacked_by(obj/item/I, mob/living/L)
 	if(fleeing_now == TRUE)
 		return
@@ -235,7 +258,7 @@
 /mob/living/simple_animal/hostile/abnormality/big_wolf/bullet_act(obj/projectile/P)
 	if(fleeing_now == TRUE)
 		return BULLET_ACT_BLOCK
-	..()
+	return ..()
 
 //Unique Procs
 /* Base Lobotomy Corp wolf will occasionally run away from combat when wounded.
@@ -288,6 +311,7 @@
 	ADD_TRAIT(L, TRAIT_IMMOBILIZED, type)
 	ADD_TRAIT(L, TRAIT_HANDS_BLOCKED, type)
 	L.forceMove(src)
+	update_icon()
 	return TRUE
 
 /* Spew Stomach procs when the wolf dies. Since people who ghost are essentially dead we do not drop
@@ -310,38 +334,18 @@
 			REMOVE_TRAIT(L, TRAIT_IMMOBILIZED, type)
 			REMOVE_TRAIT(L, TRAIT_HANDS_BLOCKED, type)
 		i.forceMove(spew_turf)
+	if(IsContained())
+		sleep(1 SECONDS)
+		icon_state = "wolf_sad"
+		sleep(3 SECONDS)
+		fluffy = TRUE
+		update_icon()
 
 //Combat Skills
 // Simple dash attack that deals 50 damage to all those nearby. This is optimized for AI rather than players.
 /mob/living/simple_animal/hostile/abnormality/big_wolf/proc/ScratchDash(dash_target)
 	ranged_cooldown = world.time + ranged_cooldown_time
-	can_act = FALSE
-	if(IsContained())
-		return
-	var/turf/target_turf = get_turf(dash_target)
-	var/list/hit_mob = list()
-	do_shaky_animation(2)
-	if(do_after(src, 1 SECONDS, target = src))
-		var/turf/wallcheck = get_turf(src)
-		var/enemy_direction = get_dir(src, target_turf)
-		for(var/i = 0 to 7)
-			if(get_turf(src) != wallcheck || stat == DEAD || IsContained())
-				break
-			wallcheck = get_step(src, enemy_direction)
-			if(!ClearSky(wallcheck))
-				break
-			//without this the attack happens instantly
-			sleep(1)
-			forceMove(wallcheck)
-			playsound(wallcheck, 'sound/abnormalities/doomsdaycalendar/Lor_Slash_Generic.ogg', 20, 0, 4)
-			for(var/turf/T in orange(get_turf(src), 1))
-				if(isclosedturf(T))
-					continue
-				new /obj/effect/temp_visual/slice(T)
-				hit_mob = HurtInTurf(T, hit_mob, 50, RED_DAMAGE, null, TRUE, FALSE, TRUE, hurt_structure = TRUE, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
-				for(var/mob/living/simple_animal/hostile/abnormality/red_hood/mercenary in hit_mob)
-					mercenary.deal_damage(100, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL)) //triple damge to red
-	can_act = TRUE
+	ourdash.Perform(dash_target, src)
 
 // Very simple ranged howl that applies white damage.
 /mob/living/simple_animal/hostile/abnormality/big_wolf/proc/Howl()
@@ -382,13 +386,6 @@
 		playsound(get_turf(src), 'sound/abnormalities/big_wolf/Wolf_Howl.ogg', 30, 0, 4)
 	cut_overlay(visual_overlay)
 	can_act = TRUE
-
-/mob/living/simple_animal/hostile/abnormality/big_wolf/AttackingTarget(atom/attacked_target)
-	if(istype(attacked_target, /mob/living/simple_animal/hostile/abnormality/red_hood)) //Red takes triple damage from the wolf, becauser her resistances are high
-		var/mob/living/simple_animal/hostile/abnormality/red_hood/mercenary = attacked_target
-		var/bonus_damage_dealt = 2 * (rand(melee_damage_lower,melee_damage_upper))
-		mercenary.deal_damage(bonus_damage_dealt, RED_DAMAGE, src, attack_type = (ATTACK_TYPE_MELEE))
-	return ..()
 
 #undef BIGWOLF_COOLDOWN_HOWL
 #undef BIGWOLF_COOLDOWN_DASH

@@ -3,7 +3,13 @@
 	if(!(flags & DAMAGE_FORCED) && (!PreDamageReaction(damage_amount, damage_type, source))) // If our forced argument isn't TRUE, then we expect to receive a TRUE from PreDamageReaction to continue the proc
 		return FALSE
 
-	. = dna.species.apply_damage(src, damage_amount, damage_type, source, flags, attack_type, blocked, def_zone, wound_bonus, bare_wound_bonus, sharpness)
+	if(QDELETED(src))
+		return FALSE
+
+	if(dna)
+		. = dna.species.apply_damage(src, damage_amount, damage_type, source, flags, attack_type, blocked, def_zone, wound_bonus, bare_wound_bonus, sharpness)
+	else
+		. = damage_amount
 
 	PostDamageReaction(., damage_type, flags & DAMAGE_UNTRACKABLE ? null : source)
 	return TRUE
@@ -14,7 +20,7 @@
 /mob/living/carbon/human/adjustRedLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(stat != DEAD)
 		DamageEffect(amount, RED_DAMAGE)
-	. = ..()
+	return ..()
 
 /mob/living/carbon/human/adjustWhiteLoss(amount, updating_health = TRUE, forced = FALSE, white_healable = FALSE)
 	var/damage_amt = amount
@@ -22,7 +28,9 @@
 		damage_amt *= -1
 	if(stat != DEAD)
 		DamageEffect(damage_amt, WHITE_DAMAGE)
-	if(HAS_TRAIT(src, TRAIT_BRUTESANITY))
+
+	//Do we have brute Sanity? Or is it COL?
+	if(HAS_TRAIT(src, TRAIT_BRUTESANITY) || SSmaptype.maptype == "city")
 		adjustBruteLoss(amount, forced = forced)
 	else
 		adjustSanityLoss(damage_amt, forced)
@@ -37,24 +45,27 @@
 	if(stat != DEAD)
 		DamageEffect(amount, BLACK_DAMAGE)
 	adjustBruteLoss(amount, forced = forced)
-	if(!HAS_TRAIT(src, TRAIT_BRUTESANITY))
+
+	//Black also only does physical on city
+	if(!HAS_TRAIT(src, TRAIT_BRUTESANITY) && SSmaptype.maptype != "city")
 		adjustSanityLoss(damage_amt, forced = forced)
+
 	return damage_amt
 
 /mob/living/carbon/human/adjustPaleLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(stat != DEAD)
 		DamageEffect(amount, PALE_DAMAGE)
-	. = ..()
+	return ..()
 
 /mob/living/carbon/human/adjustToxLoss(amount, updating_health = TRUE, forced = FALSE)
 	if(stat != DEAD)
 		DamageEffect(amount, TOX)
-	. = ..()
+	return ..()
 
 /mob/living/carbon/human/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE, required_status)
 	if(stat != DEAD)
 		DamageEffect(amount, FIRE)
-	. = ..()
+	return ..()
 
 //
 
@@ -85,7 +96,7 @@
 		sanity_lost = TRUE
 		apply_status_effect(/datum/status_effect/panicked)
 		var/highest_atr = PRUDENCE_ATTRIBUTE
-		if(LAZYLEN(attributes))
+		if(!(SSmaptype.maptype in SSmaptype.citymaps) && LAZYLEN(attributes))
 			var/highest_level = -1
 			for(var/i in shuffle(attributes))
 				var/datum/attribute/atr = attributes[i]

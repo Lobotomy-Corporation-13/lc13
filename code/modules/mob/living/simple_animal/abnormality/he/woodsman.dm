@@ -65,7 +65,6 @@
 	var/flurry_big = 60 // It was requested that he beats their ass harder
 	var/flurry_length = 3
 	var/flurry_width = 2
-	var/can_act = TRUE
 
 	// Combat map check
 	var/combat_map = FALSE
@@ -117,8 +116,7 @@
 		var/mob/living/simple_animal/hostile/abnormality/woodsman/W = owner
 		if (W.chained_target)
 			return FALSE
-	. = ..()
-
+	return ..()
 
 /obj/effect/proc_holder/spell/pointed/axe_throw
 	name = "Chain Axe throw"
@@ -159,18 +157,19 @@
 /obj/projectile/chainedaxe/fire(setAngle)
 	if(firer)
 		chain = firer.Beam(src, icon_state = "chain")
-	..()
-
-/obj/projectile/chainedaxe/Destroy()
-	qdel(chain)
 	return ..()
 
-/obj/projectile/chainedaxe/on_hit(atom/target, blocked = FALSE)
+/obj/projectile/chainedaxe/Destroy()
+	if(chain)
+		QDEL_NULL(chain)
+	return ..()
+
+/obj/projectile/chainedaxe/on_hit(atom/trg, blocked = FALSE)
 	. = ..()
-	if(istype(target, /mob/living/carbon/human))
-		var/mob/living/carbon/human/H = target
+	if(istype(trg, /mob/living/carbon/human))
+		var/mob/living/carbon/human/H = trg
 		var/mob/living/simple_animal/hostile/abnormality/woodsman/W = firer
-		if(istype(W) && get_dist(get_turf(target), get_turf(firer)) < 12)
+		if(istype(W) && get_dist(get_turf(trg), get_turf(firer)) < 12)
 			W.begin_chain_pull(H)
 
 /datum/action/innate/abnormality_attack/toggle/woodsman_flurry_toggle
@@ -194,15 +193,18 @@
 		initial_flurry_delay = flurry_delay
 		initial_flurry_pause = flurry_pause
 		initial_move_to_delay = move_to_delay
-		var/obj/effect/proc_holder/spell/pointed/axe_throw/AS = new /obj/effect/proc_holder/spell/pointed/axe_throw(src)
-		AddSpell(AS)
+	var/obj/effect/proc_holder/spell/pointed/axe_throw/AS = new /obj/effect/proc_holder/spell/pointed/axe_throw(src)
+	AddSpell(AS)
 
 /mob/living/simple_animal/hostile/abnormality/woodsman/Destroy()
-	QDEL_NULL(soundloop)
+	if(soundloop)
+		QDEL_NULL(soundloop)
 	return ..()
 
-/mob/living/simple_animal/hostile/abnormality/woodsman/proc/begin_chain_pull(mob/living/carbon/human/target)
-	chained_target = target
+/mob/living/simple_animal/hostile/abnormality/woodsman/proc/begin_chain_pull(mob/living/carbon/human/trg)
+	if(!isliving(trg) || !trg)
+		return
+	chained_target = trg
 	chain_pull_count = 0
 	var/datum/status_effect/chained/C = chained_target.has_status_effect(/datum/status_effect/chained)
 	if(!C)
@@ -223,7 +225,8 @@
 
 	var/current_dist = get_dist(get_turf(chained_target), get_turf(src))
 	if (current_dist < 2)
-		chained_target.Knockdown(3 SECONDS)
+		if(client)
+			chained_target.Knockdown(3 SECONDS)
 		release_target()
 		return
 
@@ -245,6 +248,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/woodsman/proc/pull_target(distance)
 	if(!chained_target)
+		update_chain_visuals()
 		return
 	if (chained_target.stat == DEAD)
 		release_target()
@@ -273,6 +277,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/woodsman/proc/release_target()
 	if(!chained_target)
+		update_chain_visuals()
 		return
 
 	chained_target.remove_status_effect(/datum/status_effect/chained)
@@ -427,15 +432,24 @@
 		return
 
 	if(flurry_cooldown <= world.time)
-		if(prob(75))
-			Woodsman_Flurry(target)
+		//1 in 4 chance to do nothing is essentially prob(75)
+		switch(rand(1,4))
+			if(1)
+				Woodsman_Flurry(target)
+			if(2)
+				begin_chain_pull(target)
+			if(3)
+				AxeThrow(target)
+			else
+				return
 
-/mob/living/simple_animal/hostile/abnormality/woodsman/proc/Woodsman_Flurry(target)
+
+/mob/living/simple_animal/hostile/abnormality/woodsman/proc/Woodsman_Flurry(trg)
 	if(flurry_cooldown > world.time)
 		return
-	if (get_dist(src, target) > 3)
+	if (get_dist(src, trg) > 3)
 		return
-	var/dir_to_target = get_cardinal_dir(get_turf(src), get_turf(target))
+	var/dir_to_target = get_cardinal_dir(get_turf(src), get_turf(trg))
 	var/turf/source_turf = get_turf(src)
 	var/turf/area_of_effect = list()
 	var/turf/middle_line = list()
@@ -532,6 +546,28 @@
 		icon_state = "woodsman_prepare"
 	icon_state = icon_living
 	can_act = TRUE
+
+//A Simpler Axe Throw.
+
+/mob/living/simple_animal/hostile/abnormality/woodsman/proc/AxeThrow()
+	playsound(get_turf(src), 'sound/abnormalities/woodsman/woodsman_prepare.ogg', 75, 0, 5)
+	icon_state = "woodsman_prepare"
+	can_act = FALSE
+	SLEEP_CHECK_DEATH(10)
+	var/obj/projectile/normalaxe/P = new(get_turf(src))
+	P.firer = src
+	P.preparePixelProjectile(target, src)
+	P.fire()
+	icon_state = icon_living
+	can_act = TRUE
+
+/obj/projectile/normalaxe
+	name = "woodsman axe"
+	icon_state = "wood_axe_animated"
+	damage_type = RED_DAMAGE
+	damage = 80	//It is very slow/
+	hitsound = 'sound/effects/splat.ogg'
+	color = COLOR_RED
 
 
 /mob/living/simple_animal/hostile/abnormality/woodsman/WorkChance(mob/living/carbon/human/user, chance, work_type)

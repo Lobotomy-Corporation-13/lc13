@@ -65,7 +65,6 @@
 	)
 
 //breach related
-	var/can_act = TRUE
 	var/transformed = FALSE
 	pet_bonus = "meows" //saves a few lines of code by allowing funpet() to be called by attack_hand()
 
@@ -228,8 +227,8 @@
 /mob/living/simple_animal/hostile/abnormality/norinori/bullet_act(obj/projectile/P)
 	if(transformed) //guns are ineffective on the split form
 		visible_message(span_userdanger("[src] swiftly dodges [P]!"))
-		P.Destroy()
-		return
+		qdel(P)
+		return BULLET_ACT_BLOCK
 	return ..()
 
 /mob/living/simple_animal/hostile/abnormality/norinori/LoseTarget()

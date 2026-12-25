@@ -6,6 +6,7 @@
 	name = "zweihander"
 	desc = "A zweihander used by the zwei association."
 	special = "Use in hand to buff your defense, and those of everyone around you."
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/zwei.dmi'
 	icon_state = "zwei"
 	force = 55
 	attack_speed = 2
@@ -110,6 +111,7 @@
 	name = "zwei association baton"
 	desc = "A riot club used by the zwei association."
 	special = "Attack a human to stun them after a period of time."
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/zwei.dmi'
 	icon_state = "zwei_baton"
 	inhand_icon_state = "zwei_baton"
 	force = 40
@@ -144,6 +146,7 @@
 	name = "zwei knight greatsword"
 	desc = "A bulky rectangular greatsword used by the zwei of the west."
 	special = "If used at 2 range you will lunge fowards then block, if you fail to lunge you will hesitate."
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/zwei.dmi'
 	icon_state = "zweiwest"
 	inhand_icon_state = "zweiwest"
 	force = 50
@@ -167,47 +170,27 @@
 	..()
 	if(!CanUseEgo(user))
 		return
-	if(target.stat == DEAD)
-		return
-
-	if(get_dist(target, user) < 2)//You need to use your range to trigger the guard
-		return
-
-	var/dodgelanding
-	if(user.dir == 1)
-		dodgelanding = locate(user.x, user.y + 1, user.z)
-	if(user.dir == 2)
-		dodgelanding = locate(user.x, user.y - 1, user.z)
-	if(user.dir == 4)
-		dodgelanding = locate(user.x + 1, user.y, user.z)
-	if(user.dir == 8)
-		dodgelanding = locate(user.x - 1, user.y, user.z)
-	user.throw_at(dodgelanding, 1, 1, spin = FALSE)
-
-	if(isliving(target))
-		if(get_dist(target, user) > 1)//If you try to use the greatsword like a spear you deserve this
-			user.changeNext_move(CLICK_CD_MELEE * 2)
-			user.Knockdown(2 SECONDS)
-			var/obj/item/held = user.get_active_held_item()
-			user.dropItemToGround(held)
-			to_chat(user, span_userdanger("Your swing is too wide leading you to lose your balance!"))
-			return
-
 	if(!isliving(target))
 		return
+	if(target.stat == DEAD)
+		return
+	if(get_dist(user, target) < reach)//You need to use your range to trigger the guard
+		return
+	for(var/i in 2 to get_dist(user, target))
+		step_towards(user,target)
+	if(get_dist(user, target) < 2)
+		user.Immobilize(2 SECONDS)
+		user.physiology.red_mod *= defense_buff
+		user.physiology.white_mod *= defense_buff
+		user.physiology.black_mod *= defense_buff
+		user.physiology.pale_mod *= defense_buff
+		user.changeNext_move(CLICK_CD_MELEE * 0.15)
+		to_chat(user, span_userdanger("You slam your greatsword onto the ground!"))
+		user.say("Greatsword Guard!")
 
-	user.Immobilize(2 SECONDS)
-	user.physiology.red_mod *= defense_buff
-	user.physiology.white_mod *= defense_buff
-	user.physiology.black_mod *= defense_buff
-	user.physiology.pale_mod *= defense_buff
-	user.changeNext_move(CLICK_CD_MELEE * 0.15)
-	to_chat(user, span_userdanger("You slam your greatsword onto the ground!"))
-	user.say("Greatsword Guard!")
+		playsound(src, 'sound/weapons/ego/shield1.ogg', 50, TRUE)
 
-	playsound(src, 'sound/weapons/ego/shield1.ogg', 50, TRUE)
-
-	addtimer(CALLBACK(src, PROC_REF(Return), user), 2 SECONDS)
+		addtimer(CALLBACK(src, PROC_REF(Return), user), 2 SECONDS)
 
 /obj/item/ego_weapon/city/zweiwest/proc/Return(mob/living/carbon/human/user)
 	user.physiology.red_mod /= defense_buff

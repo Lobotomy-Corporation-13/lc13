@@ -1,27 +1,67 @@
 /obj/item/ego_weapon/city/kcorp
 	name = "K corp baton"
 	desc = "A green baton used by K corp employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kcorp.dmi'
 	icon_state = "kbatong"
 	inhand_icon_state = "kbatong"
 	force = 22
 	damtype = RED_DAMAGE
 	attack_verb_continuous = list("bashes", "crushes")
 	attack_verb_simple = list("bash", "crush")
+	var/lifesteal = FALSE
+	var/cost = 10
+	var/heal = 10
+
+/obj/item/ego_weapon/city/kcorp/dropped(mob/user)
+	.=..()
+	lifesteal = FALSE
+
+/obj/item/ego_weapon/city/kcorp/attack(mob/living/target, mob/living/carbon/human/user)
+	..()
+	if(lifesteal == TRUE)
+		user.adjustBruteLoss(-heal)
+		user.adjustSanityLoss(cost)
+		if(user.sanityhealth <= cost)
+			lifesteal = FALSE
+			to_chat(user, span_notice("Your Kcorp Impact Serum System is deactivated."))
+
+/obj/item/ego_weapon/city/kcorp/attack_self(mob/living/carbon/human/user)
+	..()
+	if(!CanUseEgo(user))
+		return
+	if(user.sanityhealth > cost && lifesteal == FALSE)
+		lifesteal = TRUE
+		to_chat(user, span_notice("You activate your Kcorp Impact Serum System."))
+		return
+	else if(lifesteal == TRUE)
+		lifesteal = FALSE
+		to_chat(user, span_notice("You deactivate your Kcorp Impact Serum System."))
+		return
+	else
+		to_chat(user, span_notice("Your Kcorp Impact Serum System requires recharge."))
 
 /obj/item/ego_weapon/city/kcorp/axe
 	name = "K corp axe"
 	desc = "A green axe used by K corp employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon_state = "kaxe"
 	inhand_icon_state = "kaxe"
-	force = 35
+	force = 50
+	stuntime = 5
+	swingstyle = WEAPONSWING_LARGESWEEP
 	attack_speed = 1.7
 	attack_verb_continuous = list("bashes", "crushes", "cleaves")
 	attack_verb_simple = list("bash", "crush", "cleave")
+	cost = 15
+	heal = 20
+
 
 //High level Kcorp weapons are grade 5
 /obj/item/ego_weapon/city/kcorp/spear
 	name = "K corp spear"
 	desc = "A green spear used by K corp Code 3 employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon_state = "kspear"
 	inhand_icon_state = "kspear"
 	lefthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_left_64x64.dmi'
@@ -36,6 +76,8 @@
 	hitsound = 'sound/weapons/fixer/generic/kcorp1.ogg'
 	attack_verb_continuous = list("whacks", "slashes")
 	attack_verb_simple = list("whack", "slash")
+	cost = 20
+	heal = 15
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 80,
 							PRUDENCE_ATTRIBUTE = 60,
@@ -46,6 +88,7 @@
 /obj/item/ego_weapon/city/kcorp/dspear
 	name = "K corp blast spear"
 	desc = "A double bladed spear used by K corp Code 3 employees."
+	special = "Use in hand to activate the Kcorp Impact Serum System, healing you on hits for a sanity cost."
 	icon_state = "kdualspear"
 	inhand_icon_state = "kdualspear"
 	lefthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_left_64x64.dmi'
@@ -60,6 +103,8 @@
 	hitsound = 'sound/weapons/fixer/generic/kcorp1.ogg'
 	attack_verb_continuous = list("whacks", "slashes")
 	attack_verb_simple = list("whack", "slash")
+	cost = 5
+	heal = 5
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 80,
 							PRUDENCE_ATTRIBUTE = 60,
@@ -72,7 +117,7 @@
 	name = "K corp riot shield"
 	desc = "A riot shield used by K corp employees."
 	special = "Slows down the user significantly."
-	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons.dmi'
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kcorp.dmi'
 	icon_state = "kshield"
 	lefthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_left.dmi'
 	righthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_right.dmi'
@@ -93,7 +138,7 @@
 	name = "Kcorp pistol"
 	desc = "A lime green pistol used by Kcorp."
 	icon_state = "kpistol"
-	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons.dmi'
+	icon = 'ModularLobotomy/_Lobotomyicons/lc13_weapons/kcorp.dmi'
 	inhand_icon_state = "kpistol"
 	lefthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_left.dmi'
 	righthand_file = 'ModularLobotomy/_Lobotomyicons/lc13_right.dmi'
@@ -128,6 +173,7 @@
 	inhand_icon_state = "ksmg"
 	force = 17
 	fire_sound = 'sound/weapons/gun/smg/mp7.ogg'
+	weapon_weight = WEAPON_MEDIUM
 	autofire = 0.08 SECONDS
 	fire_delay = 1
 	shotsleft = 40
@@ -151,6 +197,7 @@
 	shotsleft = 6
 	reloadtime = 1.8 SECONDS
 	fire_sound = 'sound/weapons/gun/general/grenade_launch.ogg'
+	weapon_weight = WEAPON_MEDIUM
 	fire_sound_volume = 70
 	attribute_requirements = list(
 							FORTITUDE_ATTRIBUTE = 80,

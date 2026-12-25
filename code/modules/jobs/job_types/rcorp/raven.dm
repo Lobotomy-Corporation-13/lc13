@@ -96,7 +96,9 @@
 	belt = /obj/item/ego_weapon/city/rabbit_blade/raven
 	r_pocket = /obj/item/pinpointer/nuke/rcorp
 	backpack_contents = list(
-		/obj/item/grenade/smokebomb = 1)
+		/obj/item/grenade/smokebomb = 1,
+		/obj/item/grenade/qliphothsmoke = 1, //temporary for testing
+		/obj/item/grenade/lobotomy/all = 1,)
 
 /datum/outfit/job/raven/support
 	name = "R-Corp Support Raven"
@@ -107,13 +109,16 @@
 		/obj/item/powered_gadget/detector_gadget/abnormality = 1,
 		/obj/item/powered_gadget/vitals_projector = 1,
 		/obj/item/powered_gadget/handheld_taser = 1,
-		/obj/item/grenade/smokebomb = 1)
+		/obj/item/grenade/smokebomb = 1,
+		/obj/item/grenade/lobotomy/all = 1,
+		)
 
 /datum/outfit/job/raven/captain
 	name = "Raven Squad Captain"
 	jobtype = /datum/job/rcorp_captain/raven
 	glasses = /obj/item/clothing/glasses/hud/health/night/rabbit
 	head = /obj/item/clothing/head/rabbit_helmet/raven
+	mask = /obj/item/clothing/mask/gas/sechailer
 	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/ravencap
 	suit_store = null
 	ears = /obj/item/radio/headset/heads/headset_information

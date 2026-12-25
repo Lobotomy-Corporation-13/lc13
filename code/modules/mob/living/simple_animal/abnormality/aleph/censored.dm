@@ -54,7 +54,6 @@
 			You're not ready to build the future."),
 	)
 
-	var/can_act = TRUE
 	var/ability_damage = 150
 	var/ability_cooldown
 	var/ability_cooldown_time = 10 SECONDS
@@ -158,7 +157,7 @@
 	SLEEP_CHECK_DEATH(3)
 	new /obj/effect/temp_visual/censored(get_turf(src))
 	for(var/i = 1 to 3)
-		new /obj/effect/gibspawner/generic/silent(get_turf(src))
+		new /obj/effect/bloodspawner/silent(get_turf(src))
 		SLEEP_CHECK_DEATH(5.5)
 	var/mob/living/simple_animal/hostile/mini_censored/C = new(get_turf(src))
 	if(!QDELETED(H))
@@ -227,7 +226,7 @@
 			datum_reference.qliphoth_change(1)
 			user.death()
 			for(var/i = 1 to 3)
-				new /obj/effect/gibspawner/generic/silent(get_turf(src))
+				new /obj/effect/bloodspawner/silent(get_turf(src))
 				sleep(5.4)
 			QDEL_NULL(user)
 		else
@@ -310,11 +309,11 @@
 // Applies fear damage to everyone in range, copied from abnormalities
 /mob/living/simple_animal/hostile/mini_censored/proc/FearEffect()
 	for(var/mob/living/carbon/human/H in view(7, src))
-		if(H in breach_affected)
+		if(H.tag in breach_affected)
 			continue
 		if(HAS_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE))
 			continue
-		breach_affected += H
+		breach_affected += H.tag
 		H.adjustSanityLoss(20)
 		if(H.sanity_lost)
 			continue

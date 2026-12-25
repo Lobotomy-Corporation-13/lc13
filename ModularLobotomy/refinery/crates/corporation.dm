@@ -5,6 +5,7 @@
 	icon_state = "crate_lc"
 	rarechance = 25
 	veryrarechance = 10
+	ammochance = 20
 	lootlist =	list(
 		/obj/item/powered_gadget/detector_gadget/abnormality,
 		/obj/item/powered_gadget/slowingtrapmk1,
@@ -15,14 +16,22 @@
 		/obj/item/clothing/glasses/meson,
 		/obj/item/powered_gadget/vitals_projector,
 		/obj/item/powered_gadget/enkephalin_injector,
-	)
-
-	//Stuff that LC stocks, but isn't made by LC. Like the R corp Ordeal finder and W-Corp hand tele.
-	//Lore reasons tm
-	rareloot =	list(
 		/obj/item/powered_gadget/detector_gadget/ordeal,
 		/obj/item/managerbullet,
 		/obj/item/powered_gadget/teleporter,
+	)
+
+	//This is for Unique trait stuff.
+	rareloot =	list(
+		/obj/item/department_chip/control,
+		/obj/item/department_chip/command,
+		/obj/item/department_chip/info,
+		/obj/item/department_chip/safety,
+		/obj/item/department_chip/welfare,
+		/obj/item/department_chip/extraction,
+		/obj/item/department_chip/records,
+		/obj/item/department_chip/discipline,
+		/obj/item/department_chip,
 	)
 
 	//Injectors and rare extractors, quite desireable as they are quite expensive.
@@ -31,7 +40,11 @@
 		/obj/item/trait_injector/clerk_fear_immunity_injector,
 		/obj/item/trait_injector/officer_upgrade_injector,
 		/obj/item/ego_gift_extractor,
-		/obj/item/device/plushie_extractor,
+		/obj/item/plushie_extractor,
+	)
+
+	ammoloot =	list(
+		/obj/item/storage/box/lobotomygrenades,
 	)
 
 //K Corporation
@@ -83,6 +96,7 @@
 
 	rareloot =	list(
 		/obj/item/ego_weapon/city/ncorp_nail,
+		/obj/item/ego_weapon/city/ncorp_nail/thrown,
 		/obj/item/ego_weapon/city/ncorp_nail/big,
 		/obj/item/ego_weapon/city/ncorp_brassnail,
 		/obj/item/ego_weapon/city/ncorp_brassnail/big,
@@ -150,33 +164,59 @@
 	name = "S Corp Crate"
 	desc = "A crate recieved from the mysterious S-Corp. Open with a Crowbar."
 	icon_state = "crate_shrimp"
-	veryrarechance = 5
+	rarechance = 30	//the NON-Soders
+	veryrarechance = 10
 	cosmeticchance = 5
+	ammochance = 100	//You ALWAYS get a free soda. So sometimes you get two!
 	lootlist =	list(
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_red,
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_white,
 		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_purple,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/milk,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/ultimate,
+	)
+
+	rareloot =	list(
 		/obj/item/ego_weapon/ranged/sodashotty,
 		/obj/item/ego_weapon/ranged/sodarifle,
 		/obj/item/ego_weapon/ranged/sodasmg,
 		/obj/item/ego_weapon/ranged/shrimp/assault,
-	)
-
-	rareloot =	list(
-		/obj/item/ego_weapon/ranged/shrimp/minigun,
 		/obj/item/grenade/spawnergrenade/shrimp,
 		/obj/item/trait_injector/shrimp_injector,
 	)
 
 	veryrareloot = list(
+		/obj/item/ego_weapon/ranged/shrimp/minigun,
 		/obj/item/grenade/spawnergrenade/shrimp/super,
-		/obj/item/grenade/spawnergrenade/shrimp/hostile,
 		/obj/item/reagent_containers/pill/shrimptoxin,
 		/obj/item/fishing_rod/wellcheers,
 	)
 
 	cosmeticloot = list(
 		/mob/living/simple_animal/hostile/shrimp,
+	)
+
+	ammoloot =	list(
+		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_red,
+		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_white,
+		/obj/item/reagent_containers/food/drinks/soda_cans/wellcheers_purple,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/milk,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/ultimate,
+
+		//Sometimes you get the bad stuff tho
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cocaine,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/lean,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/whale,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cocktail,
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/hootch,
 	)
 
 //W Corporation
@@ -199,6 +239,7 @@
 		/obj/item/ego_weapon/city/wcorp/dagger,
 		/obj/item/ego_weapon/city/wcorp/hammer,
 		/obj/item/ego_weapon/city/wcorp/hatchet,
+		/obj/item/clothing/suit/armor/ego_gear/wcorp/recon,
 	)
 
 	veryrareloot = list(
@@ -206,10 +247,42 @@
 		/obj/item/ego_weapon/city/wcorp/shield/spear,
 		/obj/item/ego_weapon/city/wcorp/shield/club,
 		/obj/item/ego_weapon/city/wcorp/shield/axe,
+		/obj/item/clothing/suit/armor/ego_gear/wcorp/heavy,
 	)
 
 	cosmeticloot = list(
 		/obj/item/clothing/head/ego_hat/wcorp,
 		/obj/item/clothing/under/suit/lobotomy/wcorp,
+		/obj/item/clothing/under/suit/lobotomy/wsenior,
 		/obj/item/powered_gadget/teleporter,
+	)
+
+
+/obj/structure/lootcrate/h_corp
+	name = "H-Corporation Bolus Crate"
+	desc = "A crate recieved from H-Corporation. Open with a Crowbar."
+	icon_state = "crate_hcorp"
+	rarechance = 30
+	cosmeticchance = 100
+	lootlist =	list(
+		/obj/item/bolus/simple,
+	)
+
+		//This should serve you well most of the time
+	rareloot =	list(
+		/obj/item/bolus/charred,
+		/obj/item/bolus/mossy,
+		/obj/item/bolus/soaked,
+		/obj/item/bolus/rust,
+		/obj/item/bolus/clay,
+	)
+
+	//They Guaranteed get 1 bolus and a box of essences
+	cosmeticloot = list(
+		/obj/item/storage/box/hcorpfire,
+		/obj/item/storage/box/hcorpwater,
+		/obj/item/storage/box/hcorpearth,
+		/obj/item/storage/box/hcorpmetal,
+		/obj/item/storage/box/hcorpwood,
+		/obj/item/storage/box/hcorpvariety,
 	)

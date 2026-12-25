@@ -20,6 +20,7 @@
 
 	maxHealth = 2000
 	health = 2000
+	gender = FEMALE
 	damage_coeff = list(RED_DAMAGE = 0.7, WHITE_DAMAGE = 1.2, BLACK_DAMAGE = 0.3, PALE_DAMAGE = 1.5)
 	stat_attack = HARD_CRIT
 	ranged_cooldown_time = 12
@@ -76,7 +77,6 @@
 	var/death_counter = 0
 	/// Reduce qliphoth if not enough people have died for too long
 	var/counter_amount = 0
-	var/can_act = TRUE
 	var/teleport_cooldown
 	var/teleport_cooldown_time = 30 SECONDS
 	var/beam_cooldown
@@ -187,6 +187,18 @@
 	chosen_message = span_colossus("You will now use normal attacks.")
 	chosen_attack_num = 5
 
+/mob/living/simple_animal/hostile/abnormality/hatred_queen/Destroy()
+	spawned_effects.Cut()
+	beats_hit = null
+	if(current_beam)
+		QDEL_NULL(current_beam)
+	if(beamloop)
+		QDEL_NULL(beamloop)
+	if(wand)
+		QDEL_NULL(wand)
+	UnregisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH)
+	return ..()
+
 /mob/living/simple_animal/hostile/abnormality/hatred_queen/Initialize()
 	. = ..()
 	beamloop = new(list(src), FALSE)
@@ -218,11 +230,8 @@
 	var/obj/effect/qoh_sygil/S = new(get_turf(src))
 	S.icon_state = "qoh2"
 	addtimer(CALLBACK(S, TYPE_PROC_REF(/obj/effect/qoh_sygil, fade_out)), 5 SECONDS)
-	UnregisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH)
 	if(friendly)
 		src.say("I swore I would protect everyone to the end…")
-	if(wand)
-		qdel(wand)
 	..()
 	animate(src, alpha = 0, time = 10 SECONDS)
 	QDEL_IN(src, 10 SECONDS)

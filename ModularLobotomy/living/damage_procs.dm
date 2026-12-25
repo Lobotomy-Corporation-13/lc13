@@ -26,6 +26,19 @@ sharpness - Irrelevant in most cases.
 		var/new_damage_type = shuffler.mapping_offense[damage_type]
 		damage_type = new_damage_type
 
+	if(source && isliving(source) && !(attack_type & (ATTACK_TYPE_ENVIRONMENT | ATTACK_TYPE_STATUS))) // Apply Extra Damage (Offense Level Up/Down) for non-status, non-environmental sourced damage.
+		var/mob/living/attacker = source
+		damage_amount *= (1 + (attacker.extra_damage / 100))
+		switch(damage_type)
+			if(RED_DAMAGE)
+				damage_amount *= (1 + (attacker.extra_damage_red / 100))
+			if(WHITE_DAMAGE)
+				damage_amount *= (1 + (attacker.extra_damage_white / 100))
+			if(BLACK_DAMAGE)
+				damage_amount *= (1 + (attacker.extra_damage_black / 100))
+			if(PALE_DAMAGE)
+				damage_amount *= (1 + (attacker.extra_damage_pale / 100))
+
 	if(alive && (!(flags & DAMAGE_FORCED)) && (!PreDamageReaction(damage_amount, damage_type, source, attack_type))) // If our forced argument isn't TRUE, then we expect to receive a TRUE from PreDamageReaction to continue the proc.
 		return FALSE
 
@@ -34,6 +47,20 @@ sharpness - Irrelevant in most cases.
 	var/signal_return = SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMGE, damage_amount, damage_type, def_zone, source, flags, attack_type)
 	if(signal_return & COMPONENT_MOB_DENY_DAMAGE)
 		return FALSE
+
+	// Arayashiki 支離滅裂 passive: while the receiver has Muga 無我, scale incoming damage down by
+	// (Muga on self + Sever the Thread 切絲 on attacker)%, capped at 90%.
+	var/datum/status_effect/muga/_aya_muga = has_status_effect(/datum/status_effect/muga)
+	if(_aya_muga && _aya_muga.muga > 0)
+		var/_aya_reduction = _aya_muga.muga
+		if(isliving(source))
+			var/mob/living/_aya_atk = source
+			var/datum/status_effect/stacking/sever_the_thread/_aya_st = _aya_atk.has_status_effect(/datum/status_effect/stacking/sever_the_thread)
+			if(_aya_st)
+				_aya_reduction += _aya_st.stacks
+		_aya_reduction = min(90, _aya_reduction)
+		if(_aya_reduction > 0)
+			damage_amount = damage_amount * (1 - _aya_reduction / 100)
 
 	// Automatically run an armour check for the provided damage type if we weren't already provided with a blocked value, and if we aren't taking BRUTE damage.
 	if((isnull(blocked)) && (damage_type != BRUTE))

@@ -116,6 +116,27 @@ GLOBAL_LIST_EMPTY(lcorp_upgrades)
 	new /obj/item/understandingbooster(get_turf(requester))
 	..()
 
+//The department chips
+/datum/data/lc13research/departmentchips
+	research_name = "Department Agent Chips"
+	research_desc = "Allows you to buy chips that give you some sweet sweet agent buffs."
+	cost = AVERAGE_RESEARCH_PRICE
+	corp = L_CORP_REP
+
+/datum/data/lc13research/departmentchips/ResearchEffect(obj/structure/representative_console/requester)
+	..()
+	ItemUnlock(requester.order_list, "Control Agent Chip",	/obj/item/department_chip/control, 500)
+	ItemUnlock(requester.order_list, "Information Agent Chip",	/obj/item/department_chip/info, 500)
+	ItemUnlock(requester.order_list, "Training Agent Chip",	/obj/item/department_chip, 500)
+	ItemUnlock(requester.order_list, "Safety Agent Chip",	/obj/item/department_chip/safety, 500)
+	ItemUnlock(requester.order_list, "Command Agent Chip",	/obj/item/department_chip/command, 500)
+	ItemUnlock(requester.order_list, "Welfare Agent Chip",	/obj/item/department_chip/welfare, 500)
+	ItemUnlock(requester.order_list, "Disciplinary Agent Chip",	/obj/item/department_chip/discipline, 500)
+	ItemUnlock(requester.order_list, "Extraction Agent Chip",	/obj/item/department_chip/extraction, 500)
+	ItemUnlock(requester.order_list, "Records Agent Chip",	/obj/item/department_chip/records, 500)
+
+
+
 //Level 2 Clerks
 /datum/data/lc13research/clerkbuff
 	research_name = "Clerk Advanced Training"
@@ -126,7 +147,7 @@ GLOBAL_LIST_EMPTY(lcorp_upgrades)
 /datum/data/lc13research/clerkbuff/ResearchEffect(obj/structure/representative_console/requester)
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
 		if(H?.mind?.assigned_role in GLOB.service_positions)
-			if(SSmaptype.chosen_trait == FACILITY_TRAIT_ABNO_BLITZ)
+			if(SSlobotomy_corp.BlitzActive())
 				H.set_attribute_limit(60)
 				H.adjust_all_attribute_levels(60)
 				return
@@ -160,7 +181,7 @@ GLOBAL_LIST_EMPTY(lcorp_upgrades)
 /datum/data/lc13research/plushie_extractor/ResearchEffect(obj/structure/representative_console/requester)
 	if(repeat_cooldown > world.time)
 		return
-	new /obj/item/device/plushie_extractor(get_turf(requester))
+	new /obj/item/plushie_extractor(get_turf(requester))
 	requester.visible_message(span_notice("The [requester] lights up as it teleports in the Extractor."))
 	repeat_cooldown = world.time + (10 SECONDS)
 

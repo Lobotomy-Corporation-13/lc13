@@ -514,6 +514,7 @@
 	visible_image = image(icon, src, visible_icon_state, layer)
 	visible_image.override = TRUE
 	visible_image.filters += filter(type="drop_shadow", x=0, y=0, size = 1, offset = 1, color=rgb(240, 240, 240)) // Players were struggling to find them over darker enemies
+	RegisterSignal(src, COMSIG_MOVABLE_PRE_THROW, PROC_REF(DenyThrow))
 	QDEL_IN(src, duration) // It's a temporary thing.
 
 /mob/da_capo_musicnote/attackby(obj/item/W, mob/user, params)
@@ -522,8 +523,14 @@
 	if(istype(W, /obj/item/ego_weapon/da_capo))
 		return W.attack(src, user)
 
+/// Stops Sirocco from stealing the damn thing
+/mob/da_capo_musicnote/proc/DenyThrow()
+	SIGNAL_HANDLER
+	return COMPONENT_CANCEL_THROW
+
 /mob/da_capo_musicnote/Destroy(force)
 	Cleanup(TRUE) // We call this with TRUE so it doesn't try to qdel itself again, we're already destroying it
+	UnregisterSignal(src, COMSIG_MOVABLE_PRE_THROW)
 	return ..()
 
 /// We call this proc when a note is hit by Da Capo.
@@ -2559,7 +2566,10 @@
 	inhand_y_dimension = 64
 	force = 89 // Change lance_force too
 	swingstyle = WEAPONSWING_THRUST
-	swingcolor = COLOR_PERVERSION_LANCE
+	swingcolor = null
+	forced_swingcolor = TRUE
+	custom_thrust_state = "pvthrust"
+	custom_sweep_state = "pvswipe_"
 	damtype = BLACK_DAMAGE
 	attack_speed = 1.6 // Change lance_attack_speed too
 	attack_verb_continuous = list("pierces", "skewers", "perforates", "impales", "gores")
@@ -2712,9 +2722,7 @@
 	return ..()
 
 /obj/item/ego_weapon/perversion/GetSwingColor()
-	var/color
-	sheathed ? (color = lance_swingcolor) : (color = katana_swingcolor)
-	return color
+	return null
 
 /obj/item/ego_weapon/perversion/examine(mob/user)
 	. = ..()
@@ -2806,7 +2814,6 @@
 	icon_state = lance_icon_state
 	lefthand_file = lance_inhands_list["left"]
 	righthand_file = lance_inhands_list["right"]
-	swingcolor = lance_swingcolor
 	user.regenerate_icons()
 
 	// Text
@@ -2833,7 +2840,6 @@
 	icon_state = katana_icon_state
 	lefthand_file = katana_inhands_list["left"]
 	righthand_file = katana_inhands_list["right"]
-	swingcolor = katana_swingcolor
 	user.regenerate_icons()
 
 	// Text
@@ -2879,7 +2885,7 @@
 // Root any nearby enemies with Contempt in sight. We'll store their status effects in a list so we can delete them later.
 /obj/item/ego_weapon/perversion/proc/DrawAttackRootContempt(mob/living/carbon/human/user)
 	for(var/mob/living/L in viewers(cascading_gaze_radius, user))
-		if(!(L.has_status_effect(STATUS_EFFECT_CONTEMPT)))
+		if(!(L.has_status_effect(STATUS_EFFECT_CONTEMPT)) || L.status_flags & GODMODE)
 			continue
 		if(user.faction_check_mob(L))
 			continue
@@ -2922,16 +2928,23 @@
 /datum/status_effect/perversion_weapon_root/on_apply()
 	. = ..()
 	TrapVictim()
-	animate(owner, 0.3 SECONDS, pixel_y = owner.pixel_y + 16)
 	attached_vfx = new(get_turf(owner))
+	// We buckle to stop mobs from running away like rats because their AI gets toggled on randomly for whatever reason. It also stops them from getting knocked out of our reach.
+	attached_vfx.buckle_mob(owner, force = TRUE, check_loc = FALSE)
+	// Animating them being lifted up
+	animate(owner, 0.3 SECONDS, pixel_y = owner.pixel_y + 16)
 
 /datum/status_effect/perversion_weapon_root/on_remove()
 	. = ..()
 	FreeVictim()
-	animate(owner, 0.2 SECONDS, pixel_y = owner.pixel_y - 16)
+	animate(owner, 0.2 SECONDS, pixel_y = owner.base_pixel_y)
 
 /datum/status_effect/perversion_weapon_root/Destroy(force)
-	QDEL_NULL(attached_vfx) // This must be here and not on_remove because on_remove is not called if the owner is qdeleted on death
+	// These things must be here and not on_remove because on_remove is not called if the owner is qdeleted on death
+	attached_vfx.unbuckle_all_mobs(force = TRUE)
+	if(owner && !ishuman(owner))
+		owner.set_glide_size() // ... Buckling, unbuckling mobs changes their glide size.
+	QDEL_NULL(attached_vfx)
 	return ..()
 
 /obj/effect/perversion_weapon_root_vfx
@@ -2999,7 +3012,7 @@
 	for(var/turf/T in cascading_gaze_affected_turfs)
 		var/sent_visual = FALSE
 		for(var/mob/living/L in T)
-			if((L in shared_hitlist) || (user.faction_check_mob(L)) || (L.stat >= DEAD))
+			if((L in shared_hitlist) || (user.faction_check_mob(L)) || (L.stat >= DEAD) || (L.status_flags & GODMODE))
 				continue
 
 			shared_hitlist |= L
@@ -3073,7 +3086,7 @@
 
 	if(should_do_slash_visual)
 		var/obj/effect/temp_visual/slice/temp = new(T)
-		temp.color = swingcolor
+		temp.color = COLOR_PERVERSION_KATANA
 		temp.transform *= (finisher ? 2.2 : 1.6)
 
 // Called when some projectile gets intercepted by a projectile blocking effect, or when a projectile somehow hits the user during the attack.
@@ -3094,13 +3107,14 @@
 		original_proj_damtype = gotcha.damage_type
 
 	// Destroy the projectile.
+	gotcha.on_hit(place_of_intercept) // Give certain things a chance to set off AoEs...
 	qdel(gotcha)
 	playsound(place_of_intercept, 'sound/weapons/ego/clash1.ogg', 75, TRUE, 8)
 
 	// VFX
 	SendSlashDecoyVisual(place_of_intercept, owner, FALSE, FALSE)
 	var/obj/effect/temp_visual/dir_setting/slash/temp = new(place_of_intercept, pick(SOUTH, NORTH))
-	temp.color = swingcolor
+	temp.color = COLOR_PERVERSION_KATANA
 	temp.transform *= 2
 	do_sparks(3, FALSE, place_of_intercept)
 
@@ -3302,6 +3316,8 @@
 /* ------------------------ COMBAT ------------------------ */
 // Basic proc used to apply this weapon's version of Gaze. Will not apply Gaze if they already have Contempt.
 /obj/item/ego_weapon/perversion/proc/ApplyGaze(mob/living/target, stacks_to_apply)
+	if(!target || !isliving(target) || target.status_flags & GODMODE)
+		return
 	var/datum/status_effect/stacking/perversion_weapon_gaze/gazing = target.has_status_effect(STATUS_EFFECT_GAZE)
 	var/datum/status_effect/display/perversion_weapon_contempt/contempting = target.has_status_effect(STATUS_EFFECT_CONTEMPT)
 	if(contempting)
@@ -3445,7 +3461,7 @@
 					target.remove_status_effect(STATUS_EFFECT_CONTEMPT)
 					target.remove_status_effect(STATUS_EFFECT_GAZE)
 					var/obj/effect/temp_visual/slice/temp = new(target_turf_before_possibly_obliterated)
-					temp.color = swingcolor
+					temp.color = COLOR_PERVERSION_KATANA
 					temp.transform *= 2
 					temp.layer = POINT_LAYER
 				SetComboState(0, target, user)
@@ -3502,6 +3518,7 @@
 
 			if((get_dist(user, victim) < 2))
 				victim.attackby(src, user)
+				get_thrust_turfs(victim, user) // To get the VFX
 
 		// We are currently in Katana form.
 		else
@@ -3540,6 +3557,7 @@
 			user.visible_message(span_danger("[user] dashes towards [victim] with [src]!"))
 			if((get_dist(user, victim) < 2))
 				victim.attackby(src, user)
+				get_sweep_turfs(victim, user) // To get the VFX
 
 			SetComboState(1, victim, user)
 
@@ -3577,10 +3595,12 @@
 				continue
 			if(L.stat >= DEAD)
 				continue
-
+			if(L.status_flags & GODMODE)
+				continue
 			shared_hitlist |= L
 
-			new /obj/effect/temp_visual/dir_setting/bloodsplatter(T3, pick(GLOB.alldirs))
+			var/atom/bloodsplatter_vfx = new /obj/effect/temp_visual/dir_setting/bloodsplatter(T3, pick(GLOB.alldirs))
+			bloodsplatter_vfx.transform *= 1.4
 
 			L.deal_damage(final_damage, damtype, source = user, attack_type = (ATTACK_TYPE_MELEE | ATTACK_TYPE_SPECIAL))
 			if(L && L.health > 0)
@@ -3650,7 +3670,7 @@
 
 		shared_hitlist |= T
 		var/obj/vfx = new /obj/effect/temp_visual/slice(T)
-		vfx.color = swingcolor
+		vfx.color = COLOR_PERVERSION_KATANA
 
 		for(var/mob/living/L in T)
 			if(L in shared_hitlist)
@@ -3658,6 +3678,8 @@
 			if(user.faction_check_mob(L))
 				continue
 			if(L.stat >= DEAD)
+				continue
+			if(L.status_flags & GODMODE)
 				continue
 
 			shared_hitlist |= L
@@ -3762,3 +3784,4 @@
 #undef STATUS_EFFECT_CONTEMPT
 #undef COLOR_PERVERSION_LANCE
 #undef COLOR_PERVERSION_KATANA
+

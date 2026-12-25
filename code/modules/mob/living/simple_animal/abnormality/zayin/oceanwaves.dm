@@ -15,6 +15,7 @@
 		ABNORMALITY_WORK_INSIGHT = 70,
 		ABNORMALITY_WORK_ATTACHMENT = 50,
 		ABNORMALITY_WORK_REPRESSION = 50,
+		"Purchase EGO Gift" = 100
 	)
 	work_damage_amount = 5
 	work_damage_type = RED_DAMAGE
@@ -52,6 +53,7 @@
 	)
 
 	var/list/goodsoders = list(
+		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/unlabeled,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/cola,
 		/obj/item/reagent_containers/food/drinks/soda_cans/oceanwave/coffee,
@@ -68,6 +70,21 @@
 	var/currentvend
 
 //Shrimple work stuff
+
+/mob/living/simple_animal/hostile/abnormality/oceanicwaves/AttemptWork(mob/living/carbon/human/user, work_type)
+	if(work_type == "Purchase EGO Gift")
+		//Get a random EGO gift, but lower your maximum stats
+		var/list/gifts = subtypesof(/datum/ego_gifts)
+		var/chosen_type = pick(gifts)
+		var/datum/ego_gifts/new_gift = new chosen_type()
+		manual_emote("hums and distributes an EGO gift...")
+
+		user.adjust_attribute_limit(-4)
+		user.Apply_Gift(new_gift)
+		return FALSE
+
+	return TRUE
+
 /mob/living/simple_animal/hostile/abnormality/oceanicwaves/SuccessEffect(mob/living/carbon/human/user, work_type, pe)
 	. = ..()
 	//Randomize the soders then vend.
@@ -75,6 +92,7 @@
 	for(var/upgradecheck in GLOB.jcorp_upgrades)
 		if(upgradecheck == "Abno Luck")
 			jcorp_modifier = 1
+			user.client?.give_award(/datum/award/achievement/abno/oceanic_boost, user)
 	switch(rand(1, 10)+jcorp_modifier)
 		if(1 to 2)
 			currentvend = pick(badsoders)
@@ -92,6 +110,7 @@
 	for(var/upgradecheck in GLOB.jcorp_upgrades)
 		if(upgradecheck == "Abno Luck")
 			jcorp_modifier = 2
+			user.client?.give_award(/datum/award/achievement/abno/oceanic_boost, user)
 	switch(rand(1, 10)+jcorp_modifier)
 		if(1 to 4)
 			currentvend = pick(badsoders)
@@ -109,6 +128,7 @@
 	for(var/upgradecheck in GLOB.jcorp_upgrades)
 		if(upgradecheck == "Abno Luck")
 			jcorp_modifier = 2
+			user.client?.give_award(/datum/award/achievement/abno/oceanic_boost, user)
 	switch(rand(1, 10)+jcorp_modifier)
 		if(1 to 6)
 			currentvend = pick(badsoders)
@@ -224,7 +244,6 @@
 	desc = "A sketchy can of orange soda."
 	icon_state = "oceanbreeze"
 	inhand_icon_state = "cola"
-	list_reagents = list(/datum/reagent/consumable/wellcheers_purple/oceanwave = 30)
 	list_reagents = list(
 		/datum/reagent/consumable/sodawater = 20,
 		/datum/reagent/consumable/wellcheers_purple/oceanwave = 10,

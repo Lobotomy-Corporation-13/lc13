@@ -10,21 +10,6 @@ GLOBAL_LIST_INIT(command_positions, list(
 	"Department Head",
 	"Agent Captain",
 
-	// City heads
-	"Doctor",
-	"Hana Administrator",
-	"Association Section Director",
-	"Association Assistant Director",
-	"Subsidary Office Director",
-	"Index Messenger",
-	"Blade Lineage Cutthroat",
-	"Grand Inquisitor",
-	"Thumb Sottocapo",
-	"Kurokumo Kashira",
-	"Thumb East Capo",
-	"Big Brother",
-	"Insurgence Nightwatch Agent",
-
 	// R-corp Officers
 	"Ground Commander",
 	"Lieutenant Commander",
@@ -34,6 +19,7 @@ GLOBAL_LIST_INIT(command_positions, list(
 	"Support Officer",
 	"Operations Commander",
 	"Executive Officer",
+	"R-Corp Medical Officer",
 
 	// R-corp Captains
 	"Rabbit Squad Captain",
@@ -61,12 +47,39 @@ GLOBAL_LIST_INIT(command_positions, list(
 	// LCB Labs
 	"District Manager",
 	"LC Asset Protection",
+	"LCA Udjat Leader",
+	"LCE Lead Researcher",
 	"Chief Medical Officer",
 	"Lead Researcher",
-	"High Security Commander",
-	"Low Security Commander",
 
+	//Lobotomy Dream/Enkrush
+	"LCE Operations Officer",
+	"LCE Recovery Officer",
+	"LCE Agent Captain",
+
+	//Fixer Office
 	"Office Director",
+
+	// City heads
+	"Doctor",
+
+	//NeoCity Major
+	"Liu South Section 5 Director",
+	"Big Brother",
+	"Thumb Sottocapo",
+	"Udjat Captain",
+	"Grand Inquisitor",
+
+	//NeoCity Minor
+	"Blade Lineage Cutthroat",
+	"Dawn Office Operator",
+	"Full Stop Operator",
+	"Kurokumo Kashira",
+	"Shi South Section 2 Director",
+	"Streetlight Office Operator",
+	"Devyat North Section 3 Director",
+	"Zwei Veteran Fixer",
+	"Wedge Office Operator",
 	))
 
 
@@ -78,15 +91,14 @@ GLOBAL_LIST_INIT(engineering_positions, list(
 GLOBAL_LIST_INIT(medical_positions, list(
 	// LCB Labs
 	"Chief Medical Officer",
-	"Surgeon",
 	"Nurse Practitioner",
-	"Pharmacist",
-	"Emergency Medical Technician",
 
 	// City
+	"Clinic Director",
+	"Clinic Staff",
+	"Clinic Field Agent",
 	"Doctor",
 	"Nurse",
-	"Paramedic",
 	"Medical Fixer Assistant",
 	"Prosthetics Surgeon",
 
@@ -97,12 +109,10 @@ GLOBAL_LIST_INIT(medical_positions, list(
 
 GLOBAL_LIST_INIT(science_positions, list(
 	// LCB Labs
+	"LCE Lead Researcher",
+	"LCE Researcher",
+	"LCE Clerk",
 	"Lead Researcher",
-	"Senior Researcher",
-	"Information Systems Tech",
-	"Research Archivist",
-	"Researcher",
-	"LC Staff",
 	))
 
 
@@ -115,8 +125,12 @@ GLOBAL_LIST_INIT(service_positions, list(
 	"Agent Support Clerk",
 	"Facility Support Clerk",
 
+	//Lobotomy Dream/Enkrush
+	"LCE Recovery Clerk",
+	"LCE Operations Clerk",
+
+	//City
 	"Proshetics Surgeon",
-	"HHPP Chef",
 	"Civilian",
 	"Backstreets Butcher",
 	"Carnival",
@@ -124,16 +138,14 @@ GLOBAL_LIST_INIT(service_positions, list(
 	"Main Office Representative",
 	"Fishhook Office Fixer",
 
-	// LCB Labs
-	"LC Chef",
-	"LC Janitor",
-
-
 	//R-Corp Sixth Pack
 	"R-Corp Acquisitions Specialist",
 	"R-Corp Production Specialist",
 	"R-Corp Raven MP",
 	"R-Corp Messenger Raven",
+
+	//Neocity
+	"HHPP Chef",
 	))
 
 
@@ -152,14 +164,13 @@ GLOBAL_LIST_INIT(security_positions, list(
 	"Agent Intern",
 
 	// LCB Labs
-	"High Security Commander",
-	"Low Security Commander",
-	"High Security Officer",
-	"Low Security Officer",
-	"Damage Mitigation Officer",
-	"Damage Exasperation Officer",
-	"Internal Police",
+	"LCA Udjat Leader",
+	"LCA Udjat Agent",
 	"LC Specimen", //Not really a 'security role', but putting it as a silicon/nonhuman feels wrong.
+
+	//Lobotomy Dream/Enkrush
+	"LCE Recovery Agent",
+	"LCE Operations Agent",
 
 	//Sixth Pack
 	"Robin Section Leader",
@@ -168,6 +179,12 @@ GLOBAL_LIST_INIT(security_positions, list(
 	"Section B Robin",
 	"Section C Robin",
 	"R-Corp Rook",
+
+	//Neocity
+	"Grand Inquisitor",
+	"N Corp Grosshammer",
+	"N Corp Mittlehammer",
+	"N Corp Kleinhammer",
 	))
 
 
@@ -183,6 +200,7 @@ GLOBAL_LIST_INIT(w_corp_positions, list(
 	"W-Corp L2 Type B Support Agent",
 	"W-Corp L2 Type C Weapon Specialist",
 	"W-Corp L2 Type D Spear Agent",
+	"W-Corp L2 Type E Heavy Armor Specialist",
 	"W-Corp L1 Cleanup Agent",
 ))
 
@@ -253,6 +271,27 @@ GLOBAL_LIST_INIT(fixer_positions, list(
 	"Rat", // most fitting, somehow
 
 	"Office Fixer",
+
+	//Neocity Major
+	"Udjat Captain",
+	"Udjat Heavy Gunner",
+	"Udjat Heavy Infantry",
+	"Udjat Light Infantry",
+
+	//Neocity Minor
+	"Dawn Office Operator",
+	"Dawn Office Veteran",
+	"Dawn Office Junior",
+
+	"Full Stop Operator",
+	"Full Stop Sniper",
+	"Full Stop Rifleman",
+
+	"Streetlight Office Operator",
+	"Streetlight Office Fixer",
+
+	"Wedge Office Operator",
+	"Wedge Office Fixer",
 ))
 
 GLOBAL_LIST_INIT(association_positions, list(
@@ -260,40 +299,39 @@ GLOBAL_LIST_INIT(association_positions, list(
 	"Association Veteran",
 	"Association Fixer",
 	"Roaming Association Fixer",
+
+	//Neocity Major
+	"Liu South Section 5 Director",
+	"Liu Veteran Fixer",
+	"Liu Fixer",
+
+	//Neocity Minor
+	"Shi South Section 2 Director",
+	"Shi Fixer",
+
+	"Zwei Fixer",
+	"Zwei Veteran Fixer",
+
+	"Devyat North Section 3 Director",
+	"Devyat Fixer",
 ))
 
 GLOBAL_LIST_INIT(city_antagonist_positions, list(
-	"Index Messenger",
-	"Index Proxy",
-	"Index Proselyte",
-
-	"Blade Lineage Cutthroat",
-	"Blade Lineage Salsu",
-	"Blade Lineage Ronin",
-	"Blade Lineage Roaming Salsu",
-
-	"Grand Inquisitor",
-	"N Corp Grosshammer",
-	"N Corp Mittlehammer",
-	"N Corp Kleinhammer",
-
+	//NeoCity Major
 	"Thumb Sottocapo",
 	"Thumb Capo",
 	"Thumb Soldato",
 
-	"Kurokumo Kashira",
-	"Kurokumo Hosa",
-	"Kurokumo Wakashu",
-
-	"Thumb East Capo",
-	"Thumb East Soldato",
-
 	"Big Brother",
-	"Younger Brother",
 	"Little Brother",
 
-	"Insurgence Nightwatch Agent",
-	"Insurgence Transport Agent",
+	//Neocity Minor
+	"Blade Lineage Cutthroat",
+	"Blade Lineage Salsu",
+
+	"Kurokumo Kashira",
+	"Kurokumo Wakashu",
+
 ))
 
 

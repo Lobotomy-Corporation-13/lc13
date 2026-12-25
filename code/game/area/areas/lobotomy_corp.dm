@@ -270,34 +270,143 @@
 	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 	outdoors = TRUE
 	var/in_city = TRUE
+	/// Color used on the city map display for this area type
+	var/map_color = "#8899aa"
 
 /area/city/house
 	name = "Employee Housing"
+	icon_state = "dorms"
 	outdoors = FALSE
+	map_color = "#66aa66"
 
 /area/city/shop
-	name = "Employee Services"
+	name = "Shop"
+	icon_state = "fitness"
 	outdoors = FALSE
+	map_color = "#ccaa33"
 
 /area/city/outskirts
 	name = "Outskirts"
+	outdoors = TRUE
 	in_city = FALSE
 
 /area/city/outskirts/rcorp_base
 	name = "R-Corp Base"
+	outdoors = FALSE
 	in_city = FALSE
 
 /area/city/fixers
 	name = "Fixer Office"
+	icon_state = "quart_office"
 	outdoors = FALSE
+	map_color = "#5588cc"
+
+/area/city/hana
+	name = "Hana Office"
+	outdoors = FALSE
+	icon_state = "mainroom_records"
+	map_color = "#3355bb"
+
+/area/city/hhpp
+	name = "HamHamPangPang"
+	outdoors = FALSE
+	icon_state = "kitchen"
+	map_color = "#dd8833"
+
+/area/city/bar
+	name = "The Alibi"
+	outdoors = FALSE
+	icon_state = "bar"
+	map_color = "#bb7744"
+
+/area/city/bar
+	name = "The Alibi"
+	outdoors = FALSE
+	icon_state = "bar"
+	map_color = "#bb7744"
+
+/area/city/workshop
+	name = "Workshop"
+	outdoors = FALSE
+	icon_state = "quart"
+	map_color = "#44aaaa"
+
+/area/city/clinic
+	name = "Clinic"
+	outdoors = FALSE
+	icon_state = "medbay1"
+	map_color = "#cc5588"
+
+/area/city/carnival
+	name = "Carnival Base"
+	outdoors = FALSE
+	icon_state = "syndie-control"
+	map_color = "#cc4444"
+
+/area/city/antag_base
+	name = "Abandoned Hideout"
+	outdoors = FALSE
+	icon_state = "syndie-elite"
+	map_color = "#aa3344"
+
+/area/city/assoc_base
+	name = "Association Office"
+	outdoors = FALSE
+	icon_state = "security"
+	map_color = "#77aadd"
+
+/area/city/roaming_base
+	name = "Roaming Fixers Office"
+	outdoors = FALSE
+	icon_state = "investigate_office"
+	map_color = "#55bbaa"
+
+/area/city/bistro
+	name = "The Bistro"
+	outdoors = FALSE
+	icon_state = "cafeteria"
+	map_color = "#bb9955"
+
+/area/city/library
+	name = "Library"
+	outdoors = FALSE
+	icon_state = "library"
+	map_color = "#9966bb"
+
+/area/city/alleyways
+	name = "Alleyways"
+	outdoors = TRUE
+	icon_state = "abandoned_g_den"
+	map_color = "#777788"
+
+/area/city/alleyway_room
+	name = "Alleyway Room"
+	outdoors = FALSE
+	icon_state = "vacant_room"
+	map_color = "#888899"
+
+/area/city/lake
+	name = "Water"
+	outdoors = TRUE
+	icon_state = "awaycontent16"
+	map_color = "#1872cc"
+
+/area/city/bus_stop
+	name = "Bus Stop"
+	outdoors = TRUE
+	icon_state = "gateway"
+	map_color = "#cccc18"
 
 //Areas for ruins
 
 /area/city/backstreets_checkpoint
 	name = "Ruins Checkpoint"
+	outdoors = TRUE
+	map_color = "#999977"
 
 /area/city/backstreets_alley
 	name = "Ruins Alley"
+	outdoors = TRUE
 	icon_state = "hallA"
 	in_city = FALSE
 
@@ -309,6 +418,7 @@
 
 /area/city/backstreets_room/resurgence_village
 	name = "Resurgence Clan Village"
+	outdoors = TRUE
 	ambientsounds = list('sound/ambience/resurgence_village1.ogg')
 	in_city = FALSE
 
@@ -416,12 +526,32 @@
 	sound_environment = SOUND_ENVIRONMENT_CAVE
 	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
 
-/area/test_range
-	name = "Test Range"
+/area/test_range_arena
+	name = "Test Range Arena - Undefined"
 	requires_power = FALSE
 	has_gravity = STANDARD_GRAVITY
 	sound_environment = SOUND_ENVIRONMENT_CAVE
-	dynamic_lighting = DYNAMIC_LIGHTING_FORCED
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
+
+/area/test_range_arena/proc/GetArenaName()
+	var/sliced_text = splicetext_char(name, 1, 20, "")
+	return sliced_text
+
+/area/test_range_arena/classic
+	name = "Test Range Arena - Classic"
+
+/area/test_range_arena/battlefield
+	name = "Test Range Arena - Battlefield"
+
+/area/test_range_arena/ouroboros
+	name = "Test Range Arena - Ouroboros"
+
+/area/test_range_lobby
+	name = "Test Range Lobby"
+	requires_power = FALSE
+	has_gravity = STANDARD_GRAVITY
+	sound_environment = SOUND_ENVIRONMENT_CAVE
+	dynamic_lighting = DYNAMIC_LIGHTING_DISABLED
 
 /area/tinkerer_factory
 	name = "Tinkerer's Factory"
@@ -447,3 +577,11 @@
 	// Apply the conversion locked status effect if they don't already have it
 	if(!H.has_status_effect(/datum/status_effect/conversion_locked))
 		H.apply_status_effect(/datum/status_effect/conversion_locked)
+
+/area/refraction
+	name = "Refraction Railway"
+	icon_state = "blue"
+	requires_power = FALSE
+	has_gravity = STANDARD_GRAVITY
+	sound_environment = SOUND_ENVIRONMENT_CAVE
+	dynamic_lighting = DYNAMIC_LIGHTING_FORCED

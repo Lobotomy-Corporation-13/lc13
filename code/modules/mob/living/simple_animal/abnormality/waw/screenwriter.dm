@@ -1,9 +1,9 @@
 #define STATUS_EFFECT_ACTOR /datum/status_effect/actor
 //Coded by Coxswain, Sprited by Quack
 /*
-Bit of a complicated abnormality, but to put to sum it up,
-it debuffs random players and then summons a murderer to kill them one at a time.
-Defeating the murderer also surpresses the abnormality.
+* Bit of a complicated abnormality, but to put to sum it up,
+* it debuffs random players and then summons a murderer to kill them one at a time.
+* Defeating the murderer also surpresses the abnormality.
 */
 /mob/living/simple_animal/hostile/abnormality/screenwriter
 	name = "Poor Screenwriter's Note"
@@ -13,6 +13,7 @@ Defeating the murderer also surpresses the abnormality.
 	portrait = "screenwriter"
 	maxHealth = 4000
 	health = 4000
+	del_on_death = FALSE
 	damage_coeff = list(RED_DAMAGE = 1.3, WHITE_DAMAGE = 0.5, BLACK_DAMAGE = 1.3, PALE_DAMAGE = 1.5)
 	faction = list("hostile")
 	threat_level = WAW_LEVEL
@@ -52,10 +53,12 @@ Defeating the murderer also surpresses the abnormality.
 	)
 
 	pet_bonus = "shuffles" //saves a few lines of code by allowing funpet() to be called by attack_hand()
-	var/mob/living/simple_animal/hostile/actor/A
+	var/mob/living/simple_animal/hostile/actor/our_actor
 	var/happy = FALSE
 	var/melting
 	var/preferred_work_type
+	/// Are we ending the scenario and deleting?
+	var/ending = FALSE
 
 //Init stuff
 /mob/living/simple_animal/hostile/abnormality/screenwriter/PostSpawn()
@@ -69,15 +72,32 @@ Defeating the murderer also surpresses the abnormality.
 /mob/living/simple_animal/hostile/abnormality/screenwriter/CanAttack(atom/the_target)
 	return FALSE
 
-/mob/living/simple_animal/hostile/abnormality/screenwriter/Destroy()
-	if(A)
-		A.death()
+/mob/living/simple_animal/hostile/abnormality/screenwriter/death(gibbed)
+	if(ending)
+		return
+	ending = TRUE
+	. = ..()
+	INVOKE_ASYNC(src, PROC_REF(do_death_anim))
+
+/mob/living/simple_animal/hostile/abnormality/screenwriter/proc/do_death_anim()
+	if(our_actor)
+		our_actor.death()
+		our_actor = null
+	sleep(3 SECONDS)
 	EndScenario()
+	qdel(src)
+
+/mob/living/simple_animal/hostile/abnormality/screenwriter/Destroy()
+	if(!ending)
+		ending = TRUE
+		if(our_actor)
+			qdel(our_actor)
+		EndScenario()
 	return ..()
 
 //Work stuff
 /mob/living/simple_animal/hostile/abnormality/screenwriter/AttemptWork(mob/living/carbon/human/user, work_type)
-	if(A)
+	if(our_actor)
 		to_chat(user, span_warning("The abnormality ignores you!"))
 		return FALSE
 	if(work_type == preferred_work_type || !preferred_work_type)
@@ -122,9 +142,9 @@ Defeating the murderer also surpresses the abnormality.
 
 //Breach
 /mob/living/simple_animal/hostile/abnormality/screenwriter/ZeroQliphoth(mob/living/carbon/human/user)
-	if(QDELETED(A))
-		A = null
-	if(A)
+	if(QDELETED(our_actor))
+		our_actor = null
+	if(our_actor)
 		return
 	MeltdownEffect()
 	return
@@ -135,8 +155,8 @@ Defeating the murderer also surpresses the abnormality.
 
 /mob/living/simple_animal/hostile/abnormality/screenwriter/proc/MeltdownEffect()
 	var/turf/actor_location = pick(GLOB.department_centers) //Spawn the murderer
-	A = new (actor_location)
-	RegisterSignal(A, COMSIG_LIVING_DEATH, PROC_REF(EndScenario))
+	our_actor = new (actor_location)
+	RegisterSignal(our_actor, COMSIG_LIVING_DEATH, PROC_REF(EndScenario))
 	var/list/potentialmarked = list()
 	var/list/marked = list()
 	var/mob/living/carbon/human/Y
@@ -174,7 +194,9 @@ Defeating the murderer also surpresses the abnormality.
 		S.AssignRole()
 
 /mob/living/simple_animal/hostile/abnormality/screenwriter/proc/EndScenario()
-	sleep(30)
+	if(our_actor)
+		UnregisterSignal(our_actor, COMSIG_LIVING_DEATH)
+		our_actor = null
 	sound_to_playing_players_on_level('sound/abnormalities/screenwriter/finish.ogg', 25, zlevel = z)
 	for(var/mob/living/carbon/human/L in GLOB.player_list) // cleanse debuffs
 		if(faction_check_mob(L, FALSE) || L.stat >= HARD_CRIT || L.sanity_lost || z != L.z) // Dead or in hard crit, insane, or on a different Z level.
@@ -182,7 +204,6 @@ Defeating the murderer also surpresses the abnormality.
 		var/datum/status_effect/actor/S = L.has_status_effect(/datum/status_effect/actor)
 		if(S)
 			qdel(S)
-	UnregisterSignal(A, COMSIG_LIVING_DEATH)
 
 //Overlays
 /mob/living/simple_animal/hostile/abnormality/screenwriter/proc/SpawnIcon()
@@ -296,7 +317,7 @@ Defeating the murderer also surpresses the abnormality.
 	add_overlay(mutable_appearance('icons/effects/32x64.dmi', "abandoned", -ABOVE_MOB_LAYER))
 
 // Patrol Code
-/mob/living/simple_animal/hostile/actor/patrol_select() //Hunt down the "victim"s
+/mob/living/simple_animal/hostile/actor/SelectPatrolLocation() //Hunt down the "victim"s
 	var/mob/living/carbon/human/potential_target
 	for(var/mob/living/carbon/human/L in GLOB.player_list)
 		if(faction_check_mob(L, FALSE) || L.stat >= HARD_CRIT || L.sanity_lost || z != L.z) // Dead or in hard crit, insane, or on a different Z level.
@@ -306,13 +327,11 @@ Defeating the murderer also surpresses the abnormality.
 			continue
 		potential_target = L
 		if(S.role == "victim") //We found 'em!
-			patrol_to(get_turf(L))
-			return
+			return get_turf(L)
 	if(potential_target)
 		var/datum/status_effect/actor/S = potential_target.has_status_effect(/datum/status_effect/actor)
 		S.ChangeToVictim()
-		patrol_to(get_turf(potential_target))
-		return
+		return get_turf(potential_target)
 	return ..()
 
 /mob/living/simple_animal/hostile/actor/PickTarget(list/Targets)
@@ -354,8 +373,8 @@ Defeating the murderer also surpresses the abnormality.
 	visible_message(span_nicegreen("You hear gunfire from the distance, and [src] collapses to the ground!"))
 	density = FALSE
 	animate(src, alpha = 0, time = 5 SECONDS)
+	. = ..()
 	QDEL_IN(src, 5 SECONDS)
-	..()
 
 //AI
 /datum/ai_controller/insane/suicide/scene
