@@ -155,3 +155,7 @@ SUBSYSTEM_DEF(city_factions)
 		if(faction.category == category)
 			count++
 	return count >= cap
+
+//Returns Active Factions
+/datum/controller/subsystem/city_factions/proc/ReturnActiveFactions()
+	return active_factions
