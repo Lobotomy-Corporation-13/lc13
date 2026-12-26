@@ -119,7 +119,7 @@
 			var/turf/vortex_turf = pick(possible_turf_list)
 			if(vortex_turf.z != z)
 				break
-			var/obj/effect/ambient_danger/dragonvortex/D = new(vortex_turf, faction)
+			var/obj/effect/moving_point/ambient_danger/dragonvortex/D = new(vortex_turf, TRUE, faction)
 			D.MovePattern()
 		storm_cooldown = world.time + storm_cooldown_delay
 	return
@@ -298,13 +298,13 @@
 			if(i == 4)
 				use_pattern = seco_pattern
 				vortex_turf = locate(x, y - 3, z)
-			new /obj/effect/ambient_danger/dragonvortex(vortex_turf, faction, use_pattern)
+			new /obj/effect/moving_point/ambient_danger/dragonvortex(vortex_turf, TRUE, faction, use_pattern)
 			continue
 
 		var/turf/deploy = get_step(our_turf, pop(directions))
 		if(deploy.density)
 			continue
-		new /obj/effect/ambient_danger/dragonvortex(deploy, faction, direction_pattern)
+		new /obj/effect/moving_point/ambient_danger/dragonvortex(deploy, TRUE, faction, direction_pattern)
 	return direction_pattern
 
 /mob/living/simple_animal/hostile/abnormality/yinglong/proc/FormatPattern()
@@ -550,7 +550,7 @@
 /*-------------\
 |Ambient Danger|
 \-------------*/
-/obj/effect/ambient_danger/dragonvortex
+/obj/effect/moving_point/ambient_danger/dragonvortex
 	name = "dragon vortex"
 	icon = 'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi'
 	icon_state = "drgvortex"
@@ -559,7 +559,7 @@
 	damage = 30
 	damage_type = WHITE_DAMAGE
 
-/obj/effect/ambient_danger/dragonvortex/Suffer(atom/A)
+/obj/effect/moving_point/ambient_danger/dragonvortex/Suffer(atom/A)
 	. = ..()
 	if(!.)
 		return
