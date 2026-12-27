@@ -8,6 +8,9 @@
 	desc = "A box containing the essential tools of the Corporist trade."
 	icon_state = "secbox"
 	illustration = null
+	/// Has to be small to fit in the pocket, which the Corporist Maestro outfit spawns it in.
+	w_class = WEIGHT_CLASS_SMALL
+	component_type = /datum/component/storage/concrete/corporist_toolkit
 
 /obj/item/storage/box/corporist_toolkit/PopulateContents()
 	new /obj/item/shears(src)
@@ -15,6 +18,11 @@
 	new /obj/item/reagent_containers/blood(src)
 	new /obj/item/reagent_containers/blood(src)
 	new /obj/item/wrench(src)
+
+// So we don't have Corporists abusing the pocket-sized box for BIG storage gains (HUGE powergaming concern, very important!!!)
+/datum/component/storage/concrete/corporist_toolkit
+	can_hold = list(/obj/item/shears = TRUE, /obj/item/reagent_containers/syringe = TRUE, /obj/item/reagent_containers/blood = TRUE, /obj/item/wrench = TRUE)
+	exception_hold = list(/obj/item/shears = TRUE, /obj/item/reagent_containers/syringe = TRUE, /obj/item/reagent_containers/blood = TRUE, /obj/item/wrench = TRUE)
 
 /obj/structure/corporist_artwork
 	name = "crude sculpture"
