@@ -146,6 +146,8 @@
 	. = ..()
 	if(ishuman(user))
 		beneficial = FALSE
+	if(IsContained() || stat == DEAD)
+		return
 	user.apply_lc_fragile(3)
 	if(speak_chance)
 		if(prob(speak_chance*2))

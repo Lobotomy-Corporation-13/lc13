@@ -277,8 +277,8 @@
 //If it gets melee'd, it has a chance to spin, knocking enemies back.
 
 /mob/living/simple_animal/hostile/abnormality/helper/attacked_by(obj/item/I, mob/living/user)
-	..()
-	if(charging)
+	. = ..()
+	if(charging || IsContained() || stat == DEAD)
 		return
 	if(prob(27))
 		spin_start()

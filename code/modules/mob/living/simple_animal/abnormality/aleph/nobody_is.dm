@@ -789,10 +789,10 @@
 	..()
 
 /mob/living/simple_animal/hostile/abnormality/nobody_is/attacked_by(obj/item/I, mob/living/user)
-	if(oberon_mode)
+	if(oberon_mode && !IsContained() && stat != DEAD)
 		var/mob/living/simple_animal/hostile/abnormality/titania/abno_host = host_memory ? host_memory.resolve() : null
 		abno_host.attacked_by(I, user)
-	..()
+	return ..()
 
 //A simple test function to force oberon to happen without killing the reflected
 
