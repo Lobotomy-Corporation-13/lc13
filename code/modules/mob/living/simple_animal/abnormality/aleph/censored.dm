@@ -37,6 +37,20 @@
 	work_damage_type = BLACK_DAMAGE
 	chem_type = /datum/reagent/abnormality/sin/gluttony
 
+	generic_bubbles = alist(
+		1 = list("%PERSON Imediately Panics!", "You feel your mind colapsing!"),
+		2 = list("%PERSON Loses their mind!", "You feel your mind copalsing!", "Or you decide to count down from ten but fail to remember what ten even is..."),
+		3 = list("%PERSON Starts Crying Uncontrolably, (CENSORED)", "You feel your mind copalsing!", "Or you decide to count down from ten but fail to remember what ten even is...", "%PERSON thought they were the best option", "You are %ABNO 's next target"),
+		4 = list("%PERSON is overwelmed!", "%PERSON Tries to comprehend what '(DATA EXPUNGED)'", "Y-you cant understand! oh no!", "Or you decide to count down from ten but fail to remember what ten even is...", "%PERSON thought they were the best option", "You are %ABNO 's next target", "You forgot for a moment that only you can see this"),
+		5 = list("(CENSORED) is (CENSORED) to (CENSORED)", "%ABNO appears to be besides a familiar (CENSORED).", "'This is just like the process of (CENSORED).'", "Or you decide to count down from ten but fail to remember what ten even is...", "(CENSORED)", "%PERSON Feels a little sick", "The cries... Can you hear them? It reminds me of (CENSORED)..."),
+	)
+	work_bubbles = list(
+		ABNORMALITY_WORK_INSTINCT = list("Observing (CENSORED) movements", "Setting the (CENSORED) level on the filter"),
+		ABNORMALITY_WORK_INSIGHT = list("(CENSORED) Stays at the other side of the cell", "Checking Abnormality's (CENSORED)."),
+		ABNORMALITY_WORK_ATTACHMENT = list("Writing down the (CENSORED) prefferences from the abnormality.", "It likes pineapple pizza", "%PERSON draws (CENSOREd) and $%ABNO . the drawing is burnt to the ground"),
+		ABNORMALITY_WORK_REPRESSION = list("(CENSORED)", "(REDACTED)"),
+	)
+
 	ego_list = list(
 		/datum/ego_datum/weapon/censored,
 		/datum/ego_datum/armor/censored,
