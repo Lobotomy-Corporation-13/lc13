@@ -14,7 +14,7 @@
 	var/gibtime = 40 // Time from starting until meat appears
 	var/meat_produced = 0
 	var/ignore_clothing = FALSE
-
+	var/preserve_head = FALSE
 
 /obj/machinery/gibber/Initialize()
 	. = ..()
@@ -196,11 +196,25 @@
 		skin = new typeofskin
 
 	log_combat(user, occupant, "gibbed")
+	if(preserve_head)
+		preserve_occupant_head(mob_occupant)
 	mob_occupant.death(1)
 	mob_occupant.ghostize()
 	set_occupant(null)
 	qdel(mob_occupant)
 	addtimer(CALLBACK(src, PROC_REF(make_meat), skin, allmeat, meat_produced, gibtype, diseases), gibtime)
+
+/obj/machinery/gibber/proc/preserve_occupant_head(mob/living/mob_occupant)
+	if(!ishuman(mob_occupant))
+		return
+
+	var/mob/living/carbon/human/gibee = mob_occupant
+	var/obj/item/bodypart/head/head = gibee.get_bodypart(BODY_ZONE_HEAD)
+	if(!head)
+		return
+
+	head.drop_limb()
+	head.forceMove(get_turf(src))
 
 /obj/machinery/gibber/proc/make_meat(obj/item/stack/sheet/animalhide/skin, list/obj/item/food/meat/slab/allmeat, meat_produced, gibtype, list/datum/disease/diseases)
 	playsound(src.loc, 'sound/effects/splat.ogg', 50, TRUE)
@@ -222,6 +236,11 @@
 	pixel_x = base_pixel_x //return to its spot after shaking
 	operating = FALSE
 	update_icon()
+
+/obj/machinery/gibber/city
+	name = "Backstreet butcher's gibber"
+	desc = "A gibber designed to keep the victim's head and brain intact."
+	preserve_head = TRUE //Should be able to keep the head now?????
 
 //auto-gibs anything that bumps into it
 /obj/machinery/gibber/autogibber
