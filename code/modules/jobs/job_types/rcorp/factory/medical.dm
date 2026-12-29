@@ -11,7 +11,7 @@
 	maptype = "rcorp_factory"
 
 	outfit = /datum/outfit/job/medical_officer
-	display_order = 8
+	display_order = 1.5
 
 	access = list(ACCESS_MEDICAL)
 	minimal_access = list(ACCESS_MEDICAL)

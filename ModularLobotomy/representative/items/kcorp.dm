@@ -26,6 +26,7 @@
 	icon_state = "kcorp_syringe2"
 	slot_flags = ITEM_SLOT_POCKETS
 	w_class = WEIGHT_CLASS_SMALL
+	custom_price = 1500
 
 /obj/item/krevive/attack(mob/living/M, mob/user)
 	to_chat(user, span_notice("You inject the syringe."))

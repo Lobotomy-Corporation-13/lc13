@@ -17,7 +17,8 @@
 	/// Special tutorial abnormality behaviors
 	var/tutorial = FALSE
 	/// Work types will instead redirect to those, if listed
-	var/list/scramble_list = list()
+	/// Keep in mind while usually these are seperate for every console control core uses a singular alist for all
+	var/alist/scramble_list = alist()
 	///Linked Panel
 	var/obj/machinery/containment_panel/linked_panel
 	/// Accumulated abnormality chemical.
@@ -134,7 +135,7 @@
 		work_list = shuffle(work_list) // A minor annoyance, at most
 	for(var/wt in work_list)
 		var/work_display = "[wt] Work"
-		if(scramble_list[wt] != null)
+		if(wt in scramble_list)
 			work_display += "?"
 		var/datum/suppression/information/I = GetCoreSuppression(/datum/suppression/information)
 		if(!tutorial && istype(I))
@@ -148,13 +149,6 @@
 	popup.set_content(dat)
 	popup.open()
 	return
-
-/// We'll let people holding abnormality_work_notepad bypass the adjacency check if they're within 2 tiles and in LOS.
-/obj/machinery/computer/abnormality/adjacency_check(mob/living/user)
-	. = ..()
-	if(istype(user.get_active_held_item(), /obj/item/abnormality_work_notepad))
-		if(can_see(user, src, 1))
-			return TRUE
 
 /obj/machinery/computer/abnormality/Topic(href, href_list)
 	. = ..()
@@ -206,6 +200,23 @@
 	add_fingerprint(usr)
 	updateUsrDialog()
 
+/obj/machinery/computer/abnormality/process()
+	if(..())
+		if(meltdown)
+			meltdown_time -= 1
+			if(meltdown_time <= 0)
+				qliphoth_meltdown_effect()
+
+/// We'll let people holding abnormality_work_notepad bypass the adjacency check if they're within 2 tiles and in LOS.
+/obj/machinery/computer/abnormality/adjacency_check(mob/living/user)
+	. = ..()
+	if(istype(user.get_active_held_item(), /obj/item/abnormality_work_notepad))
+		if(can_see(user, src, 1))
+			return TRUE
+
+/*-----------\
+|WORK RELATED|
+\-----------*/
 /obj/machinery/computer/abnormality/proc/start_work(mob/living/carbon/human/user, work_type)
 	//First Calculate if sanity is not going well
 	var/sanity_result
@@ -357,35 +368,6 @@
 	user.is_working = FALSE
 	finish_work(user, work_type, success_boxes, work_speed, was_melting, canceled)
 
-/obj/machinery/computer/abnormality/proc/CheckStatus(mob/living/carbon/human/user)
-	if(user.sanity_lost)
-		if(mechanical_upgrades["vitals"])
-			Radio.set_frequency(FREQ_COMMON)
-			Radio.talk_into(src, "WARNING: [user.name] has gone insane during work with [datum_reference.GetName()].", FREQ_COMMON)
-		return FALSE // Lost sanity
-
-	//If for some reason our goober cannot die
-	if(!HAS_TRAIT(user, TRAIT_NOSOFTCRIT))
-		if(user.health < 0)
-			return FALSE // Dying
-
-	if(user.health < 0)
-		if(mechanical_upgrades["vitals"])
-			Radio.set_frequency(FREQ_COMMON)
-			Radio.talk_into(src, "WARNING: [user.name] has gone into critical condition during work with [datum_reference.GetName()].", FREQ_COMMON)
-		return FALSE // Dying
-
-	if(!(datum_reference.current.status_flags & GODMODE))
-		return FALSE // Somehow it escaped
-	return TRUE
-
-/obj/machinery/computer/abnormality/proc/do_work(chance)
-	if(prob(chance))
-		playsound(src, 'sound/machines/synth_yes.ogg', 25, FALSE, -2)
-		return TRUE
-	playsound(src, 'sound/machines/synth_no.ogg', 25, FALSE, -2)
-	return FALSE
-
 /obj/machinery/computer/abnormality/proc/finish_work(mob/living/carbon/human/user, work_type, pe = 0, work_speed = 2 SECONDS, was_melting, canceled = FALSE)
 	if(recorded)
 		SEND_SIGNAL(user, COMSIG_WORK_COMPLETED, datum_reference, user, work_type)
@@ -419,13 +401,40 @@
 	datum_reference.working = FALSE
 	return TRUE
 
-/obj/machinery/computer/abnormality/process()
-	if(..())
-		if(meltdown)
-			meltdown_time -= 1
-			if(meltdown_time <= 0)
-				qliphoth_meltdown_effect()
+/obj/machinery/computer/abnormality/proc/CheckStatus(mob/living/carbon/human/user)
+	if(user.sanity_lost)
+		if(mechanical_upgrades["vitals"])
+			Radio.set_frequency(FREQ_COMMON)
+			Radio.talk_into(src, "WARNING: [user.name] has gone insane during work with [datum_reference.GetName()].", FREQ_COMMON)
+		return FALSE // Lost sanity
 
+	//If for some reason our goober cannot die
+	if(!HAS_TRAIT(user, TRAIT_NOSOFTCRIT))
+		if(user.health < 0)
+			return FALSE // Dying
+
+	if(user.health < 0)
+		if(mechanical_upgrades["vitals"])
+			Radio.set_frequency(FREQ_COMMON)
+			Radio.talk_into(src, "WARNING: [user.name] has gone into critical condition during work with [datum_reference.GetName()].", FREQ_COMMON)
+		return FALSE // Dying
+
+	if(!(datum_reference.current.status_flags & GODMODE))
+		return FALSE // Somehow it escaped
+	return TRUE
+
+/obj/machinery/computer/abnormality/proc/do_work(chance)
+	if(prob(chance))
+		playsound(src, 'sound/machines/synth_yes.ogg', 25, FALSE, -2)
+		FlickOnAtom(src,'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi',"work_hap")
+		return TRUE
+	FlickOnAtom(src,'ModularLobotomy/_Lobotomyicons/tegu_effects32x48.dmi',"work_mad")
+	playsound(src, 'sound/machines/synth_no.ogg', 25, FALSE, -2)
+	return FALSE
+
+/*---------------\
+|MELTDOWN RELATED|
+\---------------*/
 /obj/machinery/computer/abnormality/proc/start_meltdown(melt_type = MELTDOWN_NORMAL, min_time = 60, max_time = 90)
 	meltdown_time = rand(min_time, max_time) + (GetFacilityUpgradeValue(UPGRADE_ABNO_MELT_TIME) * \
 					(GetCoreSuppression(/datum/suppression/command) ? 0.5 : 1))
@@ -448,18 +457,19 @@
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MELTDOWN_FINISHED, datum_reference, FALSE)
 	return TRUE
 
-// Scrambles work types for this specific console
+/// Scrambles work types for this specific console
 /obj/machinery/computer/abnormality/proc/Scramble()
-	var/list/normal_works = shuffle(list(
-		ABNORMALITY_WORK_INSTINCT,
-		ABNORMALITY_WORK_INSIGHT,
-		ABNORMALITY_WORK_ATTACHMENT,
-		ABNORMALITY_WORK_REPRESSION,
-	))
-	var/list/choose_from = normal_works.Copy()
-	for(var/work in normal_works)
-		scramble_list[work] = pick(choose_from - work)
-		choose_from -= scramble_list[work]
+	scramble_list = alist() // This just ensures we aren't linked by control core and changing 20 computers at once
+	var/list/normal_works = list(ABNORMALITY_WORK_INSTINCT, ABNORMALITY_WORK_INSIGHT, ABNORMALITY_WORK_ATTACHMENT, ABNORMALITY_WORK_REPRESSION)
+	var/list/swapped_works = normal_works.Copy()
+	for(var/i in 1 to 3)
+		swapped_works.Swap(i, rand(i + 1, 4))
+		scramble_list[normal_works[i]] = swapped_works[i]
+	scramble_list[normal_works[4]] = swapped_works[4]
+
+/*---------\
+|MISC PROCS|
+\---------*/
 
 //Links to containment panel
 /obj/machinery/computer/abnormality/proc/LinkPanel(obj/machinery/panel)

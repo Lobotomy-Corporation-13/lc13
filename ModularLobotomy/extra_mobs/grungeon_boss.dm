@@ -17,20 +17,21 @@
 	faction = list("green_ordeal")
 	gender = NEUTER
 	mob_biotypes = MOB_ROBOTIC
-	maxHealth = 20000
-	health = 20000
-	melee_damage_lower = 5
-	melee_damage_upper = 5
+	maxHealth = 12500
+	health = 12500
+	melee_damage_lower = 25
+	melee_damage_upper = 25
 	ranged = TRUE
-	damage_coeff = list(RED_DAMAGE = 0.5, WHITE_DAMAGE = 0.8, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 1)
+	enablePB = TRUE
+	damage_coeff = list(RED_DAMAGE = 0.6, WHITE_DAMAGE = 1, BLACK_DAMAGE = 1.2, PALE_DAMAGE = 1)
 	butcher_results = list(/obj/item/food/meat/slab/robot = 22)
-	guaranteed_butcher_results = list(/obj/item/food/meat/slab/robot = 16, /obj/item/head_trophy/grungeon_cell = 1)
+	guaranteed_butcher_results = list(/obj/item/food/meat/slab/robot = 16, /obj/item/head_trophy/grungeon_cell = 1, /obj/item/keycard/grungeon = 1)
 	death_sound = 'sound/effects/ordeals/green/midnight_dead.ogg'
 	offsets_pixel_x = list("south" = -96, "north" = -96, "west" = -96, "east" = -96)
 	damage_effect_scale = 1.25
+	ranged_cooldown_time = 30
 	rapid = 40
 	rapid_fire_delay = 0.4
-	ranged_cooldown_time = 15
 	projectilesound = 'sound/weapons/gun/smg/shot.ogg'
 	casingtype = /obj/item/ammo_casing/caseless/soda_mini
 	var/datum/beam/current_beam = null
@@ -91,12 +92,16 @@
 		return FALSE
 	playsound(src, 'sound/magic/clockwork/invoke_general.ogg', 200, TRUE, 2)
 	napalm_cooldown = (world.time+napalm_cd_duration)
+	can_act = FALSE
 	SLEEP_CHECK_DEATH(12)
 	dir_shots(GLOB.cardinals)
 	dir_shots(GLOB.diagonals)
+	can_act = TRUE
 	return TRUE
 
 /mob/living/simple_animal/hostile/ordeal/grungeon_boss/AttackingTarget() //AoE attack to shove people far enough away that the boss can get their other attacks off//
+	if(!can_act)
+		return
 	can_act = FALSE
 	playsound(get_turf(src), attack_sound, 200, 0, 3)
 	SLEEP_CHECK_DEATH(15)
@@ -128,7 +133,7 @@
 	density = 0
 	mob_biotypes = MOB_ROBOTIC
 	death_sound = 'sound/effects/ordeals/green/dusk_dead.ogg'
-	var/spawn_progress = 18 //spawn ready to produce robots
+	var/spawn_progress = 16 //spawn ready to produce robots
 	var/list/spawned_mobs = list()
 	var/producing = FALSE
 
@@ -254,3 +259,8 @@
 	explosion(loc, 0, 0, 1)
 	qdel(D)
 	qdel(src)
+
+/obj/item/keycard/grungeon //Vault door keycard
+	name = "vault keycard"
+	desc = "A keycard, slightly marred by burn marks. Opens the Vault in the Outskirts Factory."
+	puzzle_id = 32

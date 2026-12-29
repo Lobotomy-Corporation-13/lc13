@@ -17,6 +17,8 @@ const logger = createLogger('chatRenderer');
 // that is still trackable.
 const SCROLL_TRACKING_TOLERANCE = 24;
 
+// LOBOTOMYCORPORATION EDIT START - no longer used, see mount()
+/*
 const findNearestScrollableParent = startingNode => {
   const body = document.body;
   let node = startingNode;
@@ -31,6 +33,8 @@ const findNearestScrollableParent = startingNode => {
   }
   return window;
 };
+*/
+// LOBOTOMYCORPORATION EDIT END
 
 const createHighlightNode = (text, color) => {
   const node = document.createElement('span');
@@ -148,8 +152,14 @@ class ChatRenderer {
     else {
       this.rootNode = node;
     }
-    // Find scrollable parent
-    this.scrollNode = findNearestScrollableParent(this.rootNode);
+    // LOBOTOMYCORPORATION EDIT START - look up the chat pane by id, as tg
+    // does since #94514. The old scrollbar check ran while the panel was still
+    // 0x0 at startup, found no scrollbar, fell back to `window`, and chat then
+    // never auto-scrolled.
+    // // Find scrollable parent
+    // this.scrollNode = findNearestScrollableParent(this.rootNode);
+    this.scrollNode = document.getElementById('chat-pane');
+    // LOBOTOMYCORPORATION EDIT END
     this.scrollNode.addEventListener('scroll', this.handleScroll);
     setImmediate(() => {
       this.scrollToBottom();
@@ -379,6 +389,39 @@ class ChatRenderer {
     // Notify listeners that we have processed the batch
     if (notifyListeners) {
       this.events.emit('batchProcessed', countByType);
+    }
+  }
+
+  // Server-driven prune of the oldest N% of messages (used by
+  // Arayashiki's chat-erasure feature). The count is computed from the
+  // client's current message total, so the rate scales with how much
+  // chat history the player actually has - a sparse chat erodes
+  // slowly, a long one fast.
+  pruneOldestPercent(percent) {
+    if (!this.isReady() || !percent || percent <= 0) {
+      return;
+    }
+    const total = this.messages.length;
+    if (total <= 0) {
+      return;
+    }
+    const count = Math.max(1, Math.floor(total * Math.min(100, percent) / 100));
+    const visibleDrop = Math.min(count, this.visibleMessages.length);
+    for (let i = 0; i < visibleDrop; i++) {
+      const message = this.visibleMessages[i];
+      if (message?.node && message.node !== 'pruned' && this.rootNode.contains(message.node)) {
+        this.rootNode.removeChild(message.node);
+      }
+      if (message) {
+        message.node = 'pruned';
+      }
+    }
+    this.visibleMessages = this.visibleMessages.slice(visibleDrop);
+    this.messages = this.messages.filter(m => m.node !== 'pruned');
+    const remainingDrop = count - visibleDrop;
+    if (remainingDrop > 0 && this.messages.length > 0) {
+      const dropCount = Math.min(remainingDrop, this.messages.length);
+      this.messages = this.messages.slice(dropCount);
     }
   }
 

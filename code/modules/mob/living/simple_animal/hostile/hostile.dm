@@ -8,6 +8,7 @@ GLOBAL_LIST_EMPTY(marked_players)
 	area_index = MOB_HOSTILE_INDEX
 	var/atom/target
 	var/ranged = FALSE
+	var/enablePB = FALSE // Allows POINTBLANKS, ovveriding the check for them.
 	var/rapid = 0 //How many shots per volley.
 	var/rapid_fire_delay = 2 //Time between rapid fire shots
 
@@ -898,6 +899,8 @@ GLOBAL_LIST_EMPTY(marked_players)
 
 // Called by automated_action and causes the AI to go idle if it returns false. This proc is pretty big.
 /mob/living/simple_animal/hostile/proc/MoveToTarget(list/possible_targets)
+	if(!can_act)
+		return TRUE
 	stop_automated_movement = 1
 	/*Stop automated movement is only used for wander code.
 		The two checks after this are if we dont have a
@@ -1046,9 +1049,10 @@ GLOBAL_LIST_EMPTY(marked_players)
 		return
 	if(!target)
 		return
-	var/in_range = melee_reach > 1 ? target.Adjacent(targets_from) || (get_dist(src, A) <= melee_reach && (target in view(src, melee_reach))) : target.Adjacent(targets_from)
-	if(in_range)
-		return
+	if(!enablePB)
+		var/in_range = melee_reach > 1 ? target.Adjacent(targets_from) || (get_dist(src, A) <= melee_reach && (target in view(src, melee_reach))) : target.Adjacent(targets_from)
+		if(in_range)
+			return
 
 	if(CheckFriendlyFire(A))
 		return
@@ -1225,6 +1229,9 @@ GLOBAL_LIST_EMPTY(marked_players)
 	patience_last_interaction = world.time
 
 /mob/living/simple_animal/hostile/proc/LosePatience()
+	// FindTarget() finds nothing while can_act is FALSE, check again once free
+	if(!can_act)
+		return
 	if(!FindTarget())
 		LoseTarget()
 

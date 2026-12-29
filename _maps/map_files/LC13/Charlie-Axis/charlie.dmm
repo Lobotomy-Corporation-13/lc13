@@ -4444,6 +4444,10 @@
 	},
 /turf/open/floor/plasteel,
 /area/department_main/information)
+"Ba" = (
+/obj/machinery/announcement_system,
+/turf/open/floor/circuit/telecomms/mainframe,
+/area/facility_hallway/south)
 "Bb" = (
 /obj/effect/turf_decal/siding/purple/corner,
 /obj/effect/turf_decal/siding/purple/corner{
@@ -43544,7 +43548,7 @@ kp
 kG
 Lk
 jq
-PD
+jq
 PD
 PD
 PD
@@ -43800,8 +43804,8 @@ jq
 cG
 fp
 gs
+Ba
 jq
-PD
 PD
 PD
 PD
@@ -44058,7 +44062,7 @@ iw
 jU
 LF
 jq
-PD
+jq
 PD
 PD
 PD

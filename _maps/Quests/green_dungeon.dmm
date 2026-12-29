@@ -13,6 +13,11 @@
 	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
+"ah" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/light,
+/turf/open/floor/mineral/plastitanium,
+/area/city/outskirtsfactory)
 "ak" = (
 /obj/structure/railing/corner{
 	dir = 1
@@ -23,12 +28,6 @@
 	dir = 4
 	},
 /turf/open/floor/facility/dark,
-/area/city/outskirtsfactory)
-"al" = (
-/obj/structure/sigsystem/connector{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "ar" = (
 /obj/structure/closet/crate,
@@ -103,7 +102,7 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "bw" = (
-/obj/machinery/light/small/red{
+/obj/machinery/light/small{
 	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium,
@@ -119,20 +118,16 @@
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "bE" = (
-/obj/machinery/light/red{
-	dir = 8
+/obj/machinery/light{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
-"bQ" = (
-/obj/structure/sigsystem/connector{
-	happens_once = 1
-	},
-/turf/open/floor/facility/dark,
-/area/city/outskirtsfactory)
 "bR" = (
-/obj/machinery/light/red{
-	dir = 1
+/obj/machinery/light{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
@@ -151,10 +146,7 @@
 	pixel_x = 9;
 	pixel_y = 8
 	},
-/obj/item/ego_weapon/painprocess{
-	pixel_y = -5;
-	pixel_x = -6
-	},
+/obj/item/ego_weapon/painprocess,
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "ca" = (
@@ -182,7 +174,7 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "cB" = (
-/obj/machinery/light/small/red{
+/obj/machinery/light/small{
 	dir = 8
 	},
 /obj/effect/turf_decal/siding/green{
@@ -215,7 +207,7 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "dn" = (
-/obj/machinery/light/small/red{
+/obj/machinery/light/small{
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -235,8 +227,9 @@
 /turf/open/floor/plating,
 /area/city/outskirtsfactory)
 "dL" = (
-/obj/machinery/light/small/red{
-	dir = 4
+/obj/machinery/light/small{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
@@ -249,18 +242,6 @@
 	},
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
-"ef" = (
-/obj/structure/railing{
-	resistance_flags = 115;
-	name = "wing-grade railing";
-	desc = "Indestructible railing created in a vain attempt of fool-proofing the wing's workplace.";
-	mouse_opacity = 0;
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/oil/slippery,
-/turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
 "et" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/pod/dark,
@@ -270,10 +251,11 @@
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "eB" = (
-/obj/machinery/door/poddoor/shutters/indestructible{
-	lockpickable = 0
+/obj/machinery/door/keycard{
+	puzzle_id = 32;
+	desc = "A high security vault door. This door only opens when a keycard is swiped. It looks virtually indestructable.";
+	name = "vault door"
 	},
-/obj/structure/sigsystem/activator,
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "eH" = (
@@ -363,12 +345,15 @@
 /area/city/outskirtsfactory)
 "gG" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light/small/red,
+/obj/machinery/light/small{
+	bulb_colour = "#FF3232"
+	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "gK" = (
-/obj/machinery/light/small/red{
-	dir = 8
+/obj/machinery/light/small{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
@@ -390,10 +375,6 @@
 /obj/structure/sigsystem/tower/button{
 	pixel_x = 28;
 	signal_code = 09
-	},
-/obj/structure/sigsystem/tower{
-	signal_code = 09;
-	dir = 1
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
@@ -435,7 +416,7 @@
 /area/city/outskirtsfactory)
 "hK" = (
 /obj/structure/sigsystem/connector{
-	delay_time = 100;
+	delay_time = 30;
 	dir = 4
 	},
 /turf/closed/indestructible/syndicate,
@@ -473,7 +454,6 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/oil/slippery,
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "iE" = (
@@ -527,8 +507,9 @@
 /area/city/outskirtsfactory)
 "jY" = (
 /obj/effect/decal/cleanable/blood/gibs/old,
-/obj/machinery/light/small/red{
-	dir = 4
+/obj/machinery/light/small{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
@@ -593,18 +574,6 @@
 	name = "asphalt"
 	},
 /area/city/outskirtsfactory)
-"lJ" = (
-/obj/structure/sigsystem/tower{
-	signal_code = 92
-	},
-/turf/open/floor/mineral/gold,
-/area/city/outskirtsfactory)
-"lP" = (
-/mob/living/simple_animal/hostile/ordeal/green_bot,
-/obj/machinery/light,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/pod/dark,
-/area/city/outskirtsfactory)
 "lW" = (
 /obj/structure/plasticflaps/opaque{
 	resistance_flags = 64
@@ -646,8 +615,9 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "mV" = (
-/obj/machinery/light/small/red{
-	dir = 4
+/obj/machinery/light/small{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
@@ -667,13 +637,10 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
-"nI" = (
-/obj/effect/decal/cleanable/oil/slippery,
-/turf/open/floor/facility,
-/area/city/outskirtsfactory)
 "nQ" = (
-/obj/machinery/light/small/red{
-	dir = 8
+/obj/machinery/light/small{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
@@ -686,15 +653,6 @@
 "oy" = (
 /mob/living/simple_animal/hostile/ordeal/green_bot_rocket,
 /turf/open/floor/pod/dark,
-/area/city/outskirtsfactory)
-"oS" = (
-/obj/machinery/door/poddoor/shutters/indestructible{
-	lockpickable = 0;
-	resistance_flags = 64;
-	id = "furnaceaccess"
-	},
-/obj/structure/sigsystem/activator,
-/turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "pe" = (
 /obj/effect/turf_decal/siding/thinplating/light{
@@ -736,14 +694,10 @@
 	dir = 1;
 	happens_once = 1
 	},
-/obj/machinery/light/small/red,
-/turf/open/floor/circuit/red,
-/area/city/outskirtsfactory)
-"pY" = (
-/obj/structure/sigsystem/connector{
-	dir = 8
+/obj/machinery/light/small{
+	bulb_colour = "#FF3232"
 	},
-/turf/open/floor/mineral/plastitanium,
+/turf/open/floor/circuit/red,
 /area/city/outskirtsfactory)
 "qg" = (
 /obj/effect/decal/cleanable/blood/footprints,
@@ -764,12 +718,8 @@
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "qr" = (
-/obj/structure/sigsystem/tower{
-	signal_code = 92
-	},
-/obj/structure/sigsystem/tower{
-	signal_code = 92
-	},
+/obj/structure/sigsystem/tower,
+/obj/structure/sigsystem/tower,
 /obj/structure/sigsystem/tower{
 	signal_code = 55
 	},
@@ -808,13 +758,6 @@
 	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
-"qO" = (
-/obj/structure/sigsystem/tower/button{
-	signal_code = 92;
-	signal_range = 3
-	},
-/turf/closed/indestructible/syndicate,
-/area/city/outskirtsfactory)
 "qP" = (
 /obj/structure/sigsystem/connector/split{
 	dir = 4
@@ -828,7 +771,9 @@
 	},
 /area/city/outskirtsfactory)
 "rf" = (
-/obj/machinery/light/red,
+/obj/machinery/light{
+	bulb_colour = "#FF3232"
+	},
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "rg" = (
@@ -859,13 +804,6 @@
 /turf/open/floor/plating/ashplanet{
 	name = "asphalt"
 	},
-/area/city/outskirtsfactory)
-"sn" = (
-/obj/item/caution{
-	pixel_y = 7;
-	pixel_x = -3
-	},
-/turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "sp" = (
 /obj/machinery/computer/shuttle/mining{
@@ -903,7 +841,6 @@
 /area/city/outskirtsfactory)
 "sI" = (
 /obj/structure/sigsystem/connector{
-	delay_time = 90;
 	dir = 1;
 	happens_once = 1
 	},
@@ -972,8 +909,9 @@
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "uZ" = (
-/obj/machinery/light/red{
-	dir = 1
+/obj/machinery/light{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/pod/light,
@@ -1063,14 +1001,15 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "wY" = (
-/obj/machinery/light/red{
-	dir = 8
+/obj/machinery/light{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "xs" = (
-/obj/machinery/light/small/red{
+/obj/machinery/light/small{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
@@ -1108,7 +1047,9 @@
 	},
 /area/city/outskirtsfactory)
 "yh" = (
-/obj/machinery/light/small/red,
+/obj/machinery/light/small{
+	bulb_colour = "#FF3232"
+	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "yi" = (
@@ -1123,17 +1064,9 @@
 	},
 /turf/closed/indestructible/syndicate,
 /area/city/outskirtsfactory)
-"yr" = (
-/obj/structure/sigsystem/connector{
-	dir = 4;
-	delay_time = 30
-	},
-/turf/open/floor/pod/dark,
-/area/city/outskirtsfactory)
 "yt" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/sigsystem/connector{
-	delay_time = 90;
 	dir = 1;
 	happens_once = 1
 	},
@@ -1152,7 +1085,7 @@
 	},
 /obj/structure/sigsystem/connector{
 	dir = 1;
-	delay_time = 250
+	delay_time = 150
 	},
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
@@ -1234,8 +1167,9 @@
 /turf/open/floor/facility,
 /area/city/outskirtsfactory)
 "Av" = (
-/obj/machinery/light/red{
-	dir = 1
+/obj/machinery/light{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /obj/effect/turf_decal/stripes{
 	dir = 1
@@ -1260,21 +1194,17 @@
 	name = "asphalt"
 	},
 /area/city/outskirtsfactory)
-"Bh" = (
-/obj/structure/sigsystem/connector{
-	dir = 4
-	},
-/turf/open/floor/mineral/plastitanium/red,
-/area/city/outskirtsfactory)
 "BI" = (
-/obj/machinery/light/red{
-	dir = 4
+/obj/machinery/light{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "BK" = (
-/obj/machinery/light/red{
-	dir = 4
+/obj/machinery/light{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
@@ -1303,8 +1233,9 @@
 /obj/effect/turf_decal/siding/red{
 	dir = 1
 	},
-/obj/machinery/light/small/red{
-	dir = 1
+/obj/machinery/light/small{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/circuit/red,
 /area/city/outskirtsfactory)
@@ -1366,14 +1297,15 @@
 /turf/open/floor/plating/asteroid/basalt,
 /area/city/outskirtsfactory)
 "CE" = (
-/obj/machinery/light/red{
-	dir = 4
+/obj/machinery/light{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "CN" = (
-/obj/machinery/light/small/red{
+/obj/machinery/light/small{
 	dir = 4
 	},
 /obj/effect/turf_decal/siding/green{
@@ -1382,7 +1314,9 @@
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "CZ" = (
-/obj/machinery/light/small/red,
+/obj/machinery/light/small{
+	bulb_colour = "#FF3232"
+	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "De" = (
@@ -1398,8 +1332,9 @@
 /turf/open/floor/plating/asteroid/basalt,
 /area/city/outskirtsfactory)
 "DA" = (
-/obj/machinery/light/red{
-	dir = 1
+/obj/machinery/light{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
@@ -1426,9 +1361,7 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "DY" = (
-/obj/structure/sigsystem/deployer{
-	atom_path = /mob/living/simple_animal/hostile/ordeal/grungeon_spawner
-	},
+/mob/living/simple_animal/hostile/ordeal/grungeon_spawner,
 /turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Ed" = (
@@ -1473,8 +1406,9 @@
 /area/city/outskirtsfactory)
 "EQ" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light/small/red{
-	dir = 1
+/obj/machinery/light/small{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
@@ -1536,15 +1470,6 @@
 	},
 /turf/open/floor/circuit,
 /area/city/outskirtsfactory)
-"FF" = (
-/obj/structure/destructible/cult/forge{
-	resistance_flags = 64;
-	desc = "A forge used in crafting various parts.";
-	name = "forge"
-	},
-/obj/machinery/light,
-/turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
 "FX" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 4
@@ -1574,7 +1499,7 @@
 	name = "wing-grade railing";
 	desc = "Indestructible railing created in a vain attempt of fool-proofing the wing's workplace.";
 	mouse_opacity = 0;
-	dir = 1
+	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
@@ -1593,8 +1518,9 @@
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "GE" = (
-/obj/machinery/light/red{
-	dir = 1
+/obj/machinery/light{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
@@ -1624,15 +1550,6 @@
 	resistance_flags = 64
 	},
 /turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
-"Hg" = (
-/obj/machinery/light/small/red{
-	dir = 4
-	},
-/obj/structure/sigsystem/connector{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Hi" = (
 /turf/open/floor/mineral/gold,
@@ -1719,10 +1636,6 @@
 /turf/open/floor/facility,
 /area/city/outskirtsfactory)
 "It" = (
-/obj/structure/sigsystem/tower/button{
-	pixel_y = 27;
-	signal_code = 26
-	},
 /obj/structure/sigsystem/announcer{
 	message_range = 5;
 	message = "Unauthorized access detected. Door opening delayed."
@@ -1779,14 +1692,16 @@
 /turf/open/floor/facility/dark,
 /area/city/outskirtsfactory)
 "Kk" = (
-/obj/machinery/light/small/red{
-	dir = 8
+/obj/machinery/light/small{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/pod/light,
 /area/city/outskirtsfactory)
 "Kl" = (
-/obj/machinery/light/red{
-	dir = 8
+/obj/machinery/light{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
@@ -1830,18 +1745,6 @@
 /mob/living/simple_animal/hostile/ordeal/green_bot_rocket,
 /turf/open/floor/plating,
 /area/city/outskirtsfactory)
-"KU" = (
-/obj/machinery/door/poddoor/shutters/indestructible{
-	lockpickable = 0;
-	resistance_flags = 64;
-	id = "furnaceaccess"
-	},
-/obj/structure/sigsystem/activator,
-/obj/structure/sigsystem/connector{
-	dir = 8
-	},
-/turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
 "KW" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/door/poddoor/shutters/indestructible{
@@ -1868,13 +1771,6 @@
 	},
 /obj/machinery/light/small,
 /turf/open/floor/pod/dark,
-/area/city/outskirtsfactory)
-"Lj" = (
-/obj/structure/sigsystem/connector/split{
-	dir = 4;
-	happens_once = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "Lm" = (
 /obj/machinery/door/poddoor/shutters/indestructible{
@@ -2006,12 +1902,23 @@
 	},
 /area/city/outskirtsfactory)
 "Pb" = (
-/mob/living/simple_animal/hostile/ordeal/green_bot,
+/obj/machinery/conveyor/auto{
+	dir = 4;
+	resistance_flags = 64;
+	tamperproof = 1
+	},
+/obj/structure/railing{
+	resistance_flags = 115;
+	name = "wing-grade railing";
+	desc = "Indestructible railing created in a vain attempt of fool-proofing the wing's workplace.";
+	mouse_opacity = 0;
+	dir = 4
+	},
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "Pf" = (
 /obj/machinery/conveyor/auto{
-	dir = 1;
+	dir = 8;
 	resistance_flags = 64;
 	tamperproof = 1
 	},
@@ -2033,10 +1940,6 @@
 /area/city/outskirtsfactory)
 "Pn" = (
 /turf/closed/indestructible/rock,
-/area/city/outskirtsfactory)
-"Pz" = (
-/obj/effect/decal/cleanable/oil/slippery,
-/turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "PC" = (
 /obj/effect/turf_decal/siding/green/corner{
@@ -2095,27 +1998,20 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "Ro" = (
-/obj/machinery/light/red,
+/obj/machinery/light{
+	bulb_colour = "#FF3232"
+	},
 /turf/open/floor/facility/dark,
-/area/city/outskirtsfactory)
-"RH" = (
-/obj/machinery/light/small/red{
-	dir = 8
-	},
-/obj/structure/sigsystem/connector{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red,
 /area/city/outskirtsfactory)
 "RK" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
-"RU" = (
-/obj/structure/sigsystem/deployer{
-	atom_path = "/mob/living/simple_animal/hostile/ordeal/grungeon_spawner"
+"RR" = (
+/obj/structure/sigsystem/tower/button{
+	signal_code = 26
 	},
-/turf/open/floor/mineral/plastitanium/red,
+/turf/closed/indestructible/syndicate,
 /area/city/outskirtsfactory)
 "Sc" = (
 /obj/structure/sigsystem/tower{
@@ -2125,8 +2021,9 @@
 /turf/closed/indestructible/rock,
 /area/city/outskirtsfactory)
 "Sh" = (
-/obj/machinery/light/red{
-	dir = 4
+/obj/machinery/light{
+	dir = 4;
+	bulb_colour = "#FF3232"
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/facility/dark,
@@ -2172,13 +2069,6 @@
 	},
 /obj/structure/sigsystem/activator,
 /turf/open/floor/pod/dark,
-/area/city/outskirtsfactory)
-"Tc" = (
-/obj/effect/turf_decal/siding/thinplating/light{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/oil/slippery,
-/turf/open/floor/facility,
 /area/city/outskirtsfactory)
 "Tj" = (
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -2319,8 +2209,9 @@
 /obj/structure/sigsystem/connector/split{
 	dir = 4
 	},
-/obj/machinery/light/red{
-	dir = 8
+/obj/machinery/light{
+	dir = 8;
+	bulb_colour = "#FF3232"
 	},
 /obj/structure/closet/crate,
 /obj/item/tresmetal,
@@ -2474,24 +2365,14 @@
 /turf/open/floor/pod/dark,
 /area/city/outskirtsfactory)
 "Xw" = (
-/obj/machinery/conveyor/auto{
-	dir = 4;
-	resistance_flags = 64;
-	tamperproof = 1
-	},
 /obj/structure/railing{
 	resistance_flags = 115;
 	name = "wing-grade railing";
 	desc = "Indestructible railing created in a vain attempt of fool-proofing the wing's workplace.";
 	mouse_opacity = 0;
-	dir = 8
-	},
-/turf/open/floor/mineral/plastitanium,
-/area/city/outskirtsfactory)
-"XC" = (
-/obj/structure/sigsystem/connector{
 	dir = 4
 	},
+/obj/item/tresmetal,
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "XW" = (
@@ -2573,8 +2454,9 @@
 /turf/open/floor/circuit,
 /area/city/outskirtsfactory)
 "Zr" = (
-/obj/machinery/light/small/red{
-	dir = 1
+/obj/machinery/light/small{
+	dir = 1;
+	bulb_colour = "#FF3232"
 	},
 /obj/structure/sigsystem/tower{
 	dir = 8;
@@ -2609,10 +2491,7 @@
 /area/city/outskirtsfactory)
 "ZP" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sigsystem/connector{
-	dir = 1;
-	happens_once = 1
-	},
+/mob/living/simple_animal/hostile/ordeal/green_bot,
 /turf/open/floor/mineral/plastitanium,
 /area/city/outskirtsfactory)
 "ZQ" = (
@@ -3850,10 +3729,10 @@ xE
 Uk
 RK
 UC
-RK
+ah
 xE
-Pn
-Pn
+xE
+xE
 xE
 Mx
 TT
@@ -3947,20 +3826,20 @@ xE
 RK
 WH
 UC
-FF
-xE
-xE
-xE
-xE
-Mx
-TT
-TT
-TT
-TT
-TT
-TT
-TT
-TT
+WH
+sJ
+RK
+dt
+sJ
+Pf
+iA
+wm
+wm
+wm
+wm
+wm
+wm
+wm
 xE
 xE
 xE
@@ -4044,20 +3923,20 @@ xE
 sJ
 GJ
 sJ
-Pb
-oS
+GJ
+sJ
+sJ
+sJ
 RK
-dt
-sn
-Go
-iA
-wm
-iA
-wm
-Xw
-Pf
-Pf
-Pf
+is
+RK
+sJ
+RK
+sJ
+UC
+ky
+ky
+ky
 lW
 gl
 Uh
@@ -4142,9 +4021,9 @@ Tt
 sJ
 sJ
 RK
-KU
 sJ
-RK
+sJ
+ZP
 RK
 is
 sJ
@@ -4236,20 +4115,20 @@ Pn
 Pn
 xE
 jH
-Pz
+sJ
 RK
 RK
-KU
-ZP
+sJ
+RK
 gU
 RK
 Go
 wh
-ef
+gE
 wh
 wh
-UC
-wh
+Pb
+Xw
 wh
 gE
 xE
@@ -4261,7 +4140,7 @@ xE
 xI
 mE
 tQ
-yr
+YV
 tQ
 et
 cX
@@ -5789,7 +5668,7 @@ ca
 tQ
 et
 tV
-xE
+RR
 It
 JD
 et
@@ -5858,14 +5737,14 @@ xE
 xE
 xE
 DY
-RH
-al
-al
-RH
-al
-bS
-bS
-bS
+nQ
+fT
+fT
+nQ
+fT
+xE
+xE
+xE
 Pn
 Pn
 Pn
@@ -5962,7 +5841,7 @@ sJ
 fT
 fT
 fT
-DP
+xE
 xE
 Pn
 Pn
@@ -6059,7 +5938,7 @@ sJ
 sJ
 sJ
 fT
-fz
+fT
 xE
 xE
 Pn
@@ -6156,7 +6035,7 @@ fT
 fT
 sJ
 sJ
-fz
+fT
 fT
 xE
 Za
@@ -6253,7 +6132,7 @@ sJ
 fT
 fT
 sJ
-pY
+sJ
 fT
 CZ
 DP
@@ -6278,7 +6157,7 @@ xE
 xE
 mL
 tQ
-lP
+tV
 xE
 Pn
 Pn
@@ -6350,7 +6229,7 @@ sJ
 sJ
 fT
 fT
-pY
+sJ
 sJ
 Ka
 DP
@@ -6447,7 +6326,7 @@ fT
 xE
 xE
 fT
-fz
+fT
 sJ
 fz
 qr
@@ -6544,7 +6423,7 @@ fT
 fT
 xE
 GE
-fz
+fT
 sJ
 fz
 bS
@@ -6641,7 +6520,7 @@ sJ
 fT
 fT
 sJ
-fz
+fT
 TW
 dl
 DP
@@ -6738,7 +6617,7 @@ sJ
 sJ
 fT
 sJ
-fz
+fT
 TW
 fT
 gS
@@ -6819,8 +6698,8 @@ Pn
 xE
 bZ
 Hi
-lJ
-bQ
+Hi
+GV
 eB
 fT
 rr
@@ -6835,7 +6714,7 @@ dU
 sJ
 fT
 sJ
-Lj
+fT
 BL
 zF
 Hm
@@ -6918,7 +6797,7 @@ YL
 Hi
 Hi
 Ic
-qO
+xE
 fT
 sJ
 fT
@@ -6932,7 +6811,7 @@ sJ
 sJ
 fT
 sJ
-Bh
+fT
 yM
 fT
 eH
@@ -7029,7 +6908,7 @@ sJ
 fT
 fT
 sJ
-Bh
+fT
 yM
 dl
 xE
@@ -7126,7 +7005,7 @@ fT
 fT
 xE
 GE
-Bh
+fT
 sJ
 fT
 xE
@@ -7223,7 +7102,7 @@ fT
 xE
 xE
 fT
-Bh
+fT
 sJ
 fT
 IF
@@ -7267,7 +7146,7 @@ Pn
 xE
 wF
 cw
-Tc
+cw
 pe
 cw
 cw
@@ -7320,7 +7199,7 @@ sJ
 sJ
 fT
 fT
-XC
+sJ
 sJ
 fT
 xE
@@ -7367,7 +7246,7 @@ YJ
 YJ
 Ar
 YJ
-nI
+YJ
 fA
 xE
 io
@@ -7417,7 +7296,7 @@ sJ
 fT
 fT
 sJ
-XC
+sJ
 fT
 CZ
 xE
@@ -7514,7 +7393,7 @@ fT
 fT
 sJ
 sJ
-Bh
+fT
 fT
 xE
 xE
@@ -7559,7 +7438,7 @@ xE
 LQ
 Ar
 YJ
-nI
+YJ
 YJ
 YJ
 iE
@@ -7611,7 +7490,7 @@ sJ
 sJ
 sJ
 fT
-Bh
+fT
 xE
 xE
 Pn
@@ -7708,7 +7587,7 @@ sJ
 fT
 fT
 fT
-xI
+xE
 xE
 Pn
 Pn
@@ -7797,15 +7676,15 @@ Pn
 xE
 xE
 xE
-RU
-Hg
-al
-al
-Hg
-al
-bS
-bS
-bS
+DY
+mV
+fT
+fT
+mV
+fT
+xE
+xE
+xE
 Pn
 Pn
 Pn

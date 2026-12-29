@@ -22,6 +22,9 @@
 		/obj/item/ego_weapon/city/index,
 		/obj/item/ego_weapon/city/awl,
 		/obj/item/ego_weapon/city/kurokumo,
+		/obj/item/ego_weapon/city/kurokumo/ink,
+		/obj/item/ego_weapon/city/kurokumo/lenticular,
+		/obj/item/ego_weapon/city/kurokumo/gloom,
 		/obj/item/ego_weapon/city/bladelineage,
 		/obj/item/ego_weapon/shield/middle_chain/younger,
 		/obj/item/clothing/suit/armor/ego_gear/city/middle_younger,
@@ -29,11 +32,13 @@
 	)
 
 	veryrareloot =	list(
-		/obj/item/clothing/suit/armor/ego_gear/city/blade_lineage_admin,
 		/obj/item/clothing/suit/armor/ego_gear/city/index_mess,
 		/obj/item/ego_weapon/city/index/proxy,
 		/obj/item/ego_weapon/city/index/proxy/spear,
 		/obj/item/ego_weapon/city/index/yan,
+		/obj/item/ego_weapon/city/kurokumo/batto,
+		/obj/item/ego_weapon/city/kurokumo/backstreets,
+		/obj/item/ego_weapon/city/kurokumo/rend,
 		/obj/item/ego_weapon/shield/middle_chain/big,
 		/obj/item/clothing/suit/armor/ego_gear/city/middle_big,
 		/obj/item/clothing/suit/armor/ego_gear/city/middle_big/big_sister,
@@ -56,6 +61,7 @@
 		/obj/item/ego_weapon/city/rats/scalpel,
 		/obj/item/ego_weapon/city/rats/brick,
 		/obj/item/ego_weapon/city/rats/pipe,
+		/obj/item/ego_weapon/ranged/pistol/rats,
 		/obj/item/ego_weapon/city/axegang,
 	)
 
@@ -66,6 +72,14 @@
 		/obj/item/ego_weapon/city/district23/pierre,
 		/obj/item/clothing/suit/armor/ego_gear/city/masquerade_cloak/masquerade_coat,
 		/obj/item/clothing/suit/armor/ego_gear/city/carnival_robes,
+		/obj/item/ego_weapon/city/smiling_faces,
+		/obj/item/ego_weapon/city/smiling_faces/pipe,
+		/obj/item/ego_weapon/city/smiling_faces/greatsword,
+		/obj/item/ego_weapon/city/smiling_faces/pipe/long,
+		/obj/item/ego_weapon/city/smiling_faces/pipe/heavy,
+		/obj/item/ego_weapon/city/musician,
+		/obj/item/ego_weapon/city/musician/bat,
+		/obj/item/ego_weapon/city/musician/hammer,
 	)
 
 	veryrareloot =	list(
@@ -73,7 +87,7 @@
 		/obj/item/ego_weapon/city/sweeper/sickle,
 		/obj/item/ego_weapon/city/sweeper/claw,
 		/obj/item/ego_weapon/city/carnival_spear,
-		/obj/item/clothing/suit/armor/ego_gear/city/masquerade_cloak
+		/obj/item/clothing/suit/armor/ego_gear/city/masquerade_cloak,
 	)
 
 //J-corp syndicate stuff, normally priced and most weapons are very gimmicky to use. Good for early game, bad for late. Has 1 more armor over weapons.

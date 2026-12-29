@@ -14,20 +14,20 @@
 	"Remember what was written in the employee manual? "Do NOT have personal feelings towards Abnormalities." At first, I didn't get what that was supposed to mean. Does it even make sense to develop any emotion toward those monsters in the first place? It's okay. They are monsters.  Between the two of us, we can call them that. 'Happy Teddy Bear' was the second Abnormality you took charge of. I guess you must’ve thought that not all Abnormalities are monstrous after seeing it. The figure of an old, abandoned teddy bear may have brought up old memories of yours. Teddy seemed to like your hugs. Yeah, it would actually produce more energy when you were around. And in no time, they put you in charge of Teddy. You probably felt some kind of responsibility for it, right? I started getting worried as you visited Teddy's unit more and more often. It felt as if you were visiting an orphanage for volunteer work.<br>
 	... It seems Teddy saw you as its new owner. Maybe you'd have been happy to hear that. But, you see, Teddy never wanted to be separate from its owner ever again.<br>
 	You probably always promised that you'd return. But it couldn't understand. I heard that you miraculously survived. And that they spent an hour trying to separate you from Teddy's embrace. Though others may forget about you. I will always remember you. May there be a miracle."}
-	
+
 //Reddit
 /obj/item/paper/fluff/lore/he/reddit
 	name = "T-05-41"
 	info = {"<h2><center>T-05-41</center></h2>	<br>
 	All-Around Helper	<br>
 	"A white cleaning robot with distinct red eyes that look like a pair of buttons. It always keeps its surroundings neat and tidy."<br>
-	
+
 	"It was originally a mass-produced helper robot intended for domestic use.<br>
 	The writing on its back says: "An innovative invention that can clean, cook, and even serve as light security using various tools attached to its limbs. Built to perform efficiently and quickly! Manufactured by XX Inc." "<br>
-	
+
 	"It recognizes a bad mood as a sign that the surroundings are dirty, and promptly enters cleaning mode. It will alert its status by stating lines such as "Contamination detected - Commencing cleaning."<br>
 	However, the limbs are equipped with sharp instruments instead of cleaning supplies. Rumor has it they were supposed to be used for cutting meat, but they were made to respond to the "clean" command by accident. There is no way to confirm whether this is true."<br>
-	
+
 	"It has determined that the screaming humans make after it cleans is a sign of a job well done, and a prompt to continue its cleaning."<br>
 
 	<h3><center>An Audio Record found within the Robot</center></h3><br>
@@ -256,11 +256,11 @@
 	"If the child and an employee reach a certain level of intimacy, he will give a small pebble to the employee he now considers his friend. The employee will feel happiness and vigor while in possession of the pebble. However, this pebble will do more than just good if the employee happens to enter any Containment Unit other than his."<br>
 
 	"If an employee in possession of one of the child’s pebbles (the sign of their strong friendship) dies, he will show deep grief and sorrow for their loss."<br>
-	
+
 	<h3><center>Excerpt from Employee (Redacted)'s Diary</center></h3><br>
 	X/X/XX<br>
 	I looked into the child's eyes for a while. I may have spaced out a little bit because his eyes were so dreamy. I wanted to pet him, but I remembered my coworkers telling me not to have personal feelings towards Abnormalities.<br>
-	
+
 	X/X/XX<br>
 	I told him my name. He repeated it with wide eyes as if he found out a big secret. Each time he called my name, it felt like it became something more than just a familiar thing I had been living with.<br>
 
@@ -346,8 +346,8 @@
 	Employee Yumi can no longer be in charge of this Abnormality. She claims that she is under constant surveillance, but this is a preposterous accusation and we believe that she has a severe delusional disorder. Most of what she says is nonsense, but to put it simply, she claims that someone keeps watching her, whether she's eating or going to the restroom. Also, whenever she sees something like a keyhole or a crack between a door, she will become hysterical and try to seal any hole that she sees. However what's more aggravating is that her mental corruption levels read normal, which makes it difficult for us to dispose of her by the system. Please replace her soon…<br>
 
 	Memo 3:<br>
-	Oh, the request we made before was resolved. Employee Yumi was found in her room. She covered all the holes in her room with duct tape, including the vent. She even stabbed her eyes out with a pen. The delusional disorder seems to have been resolved as well; she's not muttering nonsense anymore... However, I have to wonder why you would want to send a blind employee to the Containment Unit again. I don't know what Experiment D-004 is about, but I don't think it will do much good...}
-	
+	Oh, the request we made before was resolved. Employee Yumi was found in her room. She covered all the holes in her room with duct tape, including the vent. She even stabbed her eyes out with a pen. The delusional disorder seems to have been resolved as well; she's not muttering nonsense anymore... However, I have to wonder why you would want to send a blind employee to the Containment Unit again. I don't know what Experiment D-004 is about, but I don't think it will do much good..."}
+
 //You Must Become Strong
 /obj/item/paper/fluff/lore/he/you_strong
 	name = "T-09-140"
@@ -405,7 +405,7 @@
 	The subjects that emerged from the machine are capable of self-repair, despite their otherwise fragility. The more they repair, the stronger they get but the weaker their armor becomes. Reports agreed that the subjects could only repair a maximum of five times before shutting down. Tampering with the machine also appeared to have an effect, but this proved unreliable and should be avoided unless subduing the amalgamations becomes impossible.<br>
 
 	The word 'strong' has many connotations, and everyone's perception of 'strong' differs. Some believe that 'strength' is a matter of will, some believe that it is a matter of courage, and some believe that it is a matter of pure, raw power. While the machine has ideas of the lattermost definition, it ultimately believes that 'strength' means to comply. To comply is to become strong. To become strong is to be rewarded with power beyond comprehension. To have power beyond comprehension means to force others into line. And when everyone is strong, everyone will be happy knowing their place."}
-	
+
 //Nameless Fetus
 /obj/item/paper/fluff/lore/he/fetus
 	name = "O-01-15"
