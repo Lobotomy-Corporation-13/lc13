@@ -175,7 +175,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/drifting_fox/attacked_by(obj/item/I, mob/living/user)
 	..()
-	if(prob(30))
+	if(prob(30) && !IsContained() && stat != DEAD)
 		Dodge()
 
 /mob/living/simple_animal/hostile/abnormality/drifting_fox/proc/UmbrellaLoop()
@@ -192,6 +192,9 @@
 //Here's the dodge code. It's a fox so it's skittish, It's gonna dodge back and drop an umbrella at it's feet.
 // It dodges upon getting melee hit *sometimes* and *sometimes* on attack
 /mob/living/simple_animal/hostile/abnormality/drifting_fox/proc/Dodge()
+	if (stat == DEAD || IsContained())
+		return FALSE
+
 	//Spawn an umbrella here
 	if(length(spawned_mobs) < umbrella_spawn_limit)
 		var/mob/living/simple_animal/hostile/umbrella/newmob = new(get_turf(src))
@@ -200,9 +203,6 @@
 		newmob.friends += tag
 		newmob.GoToFox()
 		newmob.ranged_cooldown_time = rand(20,80)
-
-	if (stat == DEAD)
-		return FALSE
 
 	//Grab the direction we face away from,
 	var/dash_dir = turn(dir, 180)

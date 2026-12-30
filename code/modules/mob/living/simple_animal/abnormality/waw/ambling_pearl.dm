@@ -69,7 +69,7 @@
 
 /mob/living/simple_animal/hostile/abnormality/ambling_pearl/attacked_by(obj/item/I, mob/living/user)
 	..()
-	if(!user)
+	if(!user || IsContained() || stat == DEAD)
 		return
 	if(shell_stamina)
 		shell_stamina --

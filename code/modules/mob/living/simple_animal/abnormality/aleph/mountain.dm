@@ -151,7 +151,7 @@
 				StageChange(TRUE)
 
 /mob/living/simple_animal/hostile/abnormality/mountain/attacked_by(obj/item/I, mob/living/user)
-	if(LAZYLEN(patrol_path) && CanAttack(user)) // Basically, it will retaliate while patrolling without stopping or chasing after them
+	if(LAZYLEN(patrol_path) && CanAttack(user) && !IsContained() && stat != DEAD) // Basically, it will retaliate while patrolling without stopping or chasing after them
 		user.attack_animal(src)
 	return ..()
 
