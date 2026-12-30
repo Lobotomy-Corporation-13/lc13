@@ -942,7 +942,6 @@ Evilpeople organizations and smaller groups of people, including lesser ones, ra
 	cost = 85
 
 // | Thumb East |
-// Note: These weapons require ammo to use their gimmick, but it's not in the test range. We could add a vendor if we wanted? For now I don't see the need, but keep it in mind I guess
 /// Thumb East Soldato Rifle
 /datum/ego_datum/weapon/city/thumb_east
 	item_path = /obj/item/ego_weapon/city/thumb_east
@@ -1006,11 +1005,24 @@ Evilpeople organizations and smaller groups of people, including lesser ones, ra
 	cost = 90
 
 /* ------------------ The Ring ------------------*/
-/*
-????????
-(We have no Ring weapon sprites)
-(It'd be funny if we added the Beastbone Blade I think)
-*/
+
+// Different branches of the Ring have significantly distinct mechanics.
+// Or at least I imagine they would since we only have one implemented.
+
+// | Ring Corporists |
+/// Corporist Maestro's Artwork: Tibia
+/datum/ego_datum/weapon/city/ring_tibia
+	item_path = /obj/item/ego_weapon/city/ring/tibia
+	cost = 100
+	ego_tags = list(EGO_TAG_REACH, EGO_TAG_SPECIAL_RANGED, EGO_TAG_AOE_RADIAL, EGO_TAG_AOE_PIERCING, EGO_TAG_DOT)
+/// Corporist Apprentice's Artwork: Fascia
+// This one actually spawns the Ring Apprentice Armour! The weapon is tied to it.
+/datum/ego_datum/weapon/city/ring_fascia
+	item_path = /obj/item/ego_weapon/city/ring/fascia
+	dispense_path = /obj/item/clothing/suit/armor/ego_gear/city/ring_apprentice
+	cost = 90
+	ego_tags = list(EGO_TAG_MOBILITY, EGO_TAG_DOT)
+
 
 /* ------------------ The Pinky ------------------*/
 /*
