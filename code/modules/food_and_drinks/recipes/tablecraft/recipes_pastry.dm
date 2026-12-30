@@ -31,9 +31,9 @@
 	. = ..()
 
 	if(GLOB.map_config_global.maptype in list("city"))
-		reqs[/obj/item/reagent_containers/glass/beaker/jar/brain_supplement] = 1
+		reqs /obj/item/reagent_containers/glass/beaker/jar/brain_supplement = 1
 	else
-		reqs[/obj/item/organ/brain] = 1
+		reqs /obj/item/organ/brain = 1
 
 /datum/crafting_recipe/food/bscccake
 	name = "blackberry and strawberry chocolate cake"
