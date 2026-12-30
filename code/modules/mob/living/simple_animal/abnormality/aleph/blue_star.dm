@@ -32,6 +32,21 @@
 	chem_type = /datum/reagent/abnormality/sin/gloom
 	can_patrol = FALSE
 
+	generic_bubbles = alist(
+		1 = list("%PERSON stares with awe at %ABNO.", "I-its... beautyfull, isnt it?", "%PERSON Cant handle the beauty behind the Cyan heart of %ABNO", "%ABNO 's Heart beats in a symphony Calling for your soul.", "Sophie was right, Dylan. %PERSON understands!", "%PERSON Feels eager to thrown themselves into %ABNO"),
+		2 = list("%PERSON 's hands reaches for their own heart. Its beautyfull", "Our Blue Star was born in an abyss of despair and floats towards a new beginning", "You cant count the amount of legs, but they all seem so harmonious...", "%PERSON Feels eager to thrown themselves into %ABNO"),
+		3 = list("The Star hovers over %PERSON. Is it staring at you?", "%PERSON stares for too long at %ABNO..", "%PERSON Feels eager to thrown themselves into %ABNO"),
+		4 = list("In a moment of weakness, %PERSON wonders if they are 'infected'.", "The star shines with a soothing cyan blue...", "It cant be that bad, right? to find what is at the other side..."),
+		5 = list("%PERSON's heart Skips a beat.", "Often, some of our employees will be eager to throw themselves into Blue Star..", "Here and outside, theres fanatics everywhere.", "The star shines with a soothing cyan blue...", "In a moment of weakness, %PERSON wonders if they are 'infected'."),
+	)
+	work_bubbles = list(
+		ABNORMALITY_WORK_INSTINCT = list("%PERSON tries to stare at %ABNO 's void.", "'All i need to do is not look?'", "%PERSON seems unusually stressed, as cyan light covers them", "You dont want to be in the blacklist."),
+		ABNORMALITY_WORK_INSIGHT = list("%PERSON tries to count the amount of legs %ABNO haves.", "%PERSON feels imense pressure, as if something was looking at them.", "%PERSON thinks back to the stories of cultists %ABNO created", "its not wrong to have faith, but this is on another level.", "It seems you wont be seeking Penance this time."),
+		ABNORMALITY_WORK_ATTACHMENT = list("%PERSON Praises %ABNO.", "%PERSON Imediately starts levitating.", "%PERSON starts calling themselves a 'Martyr'", "'We are all Sinners.'", "'Our faith is never wrong'", "%PERSON hears a familiar Sound.", "'Please, %PERSON ! come with us!'"),
+		ABNORMALITY_WORK_REPRESSION = list("'was this a bad idea?'", "Its legs... theres so many of them.", "The space arround %ABNO Glows in a strong Cyan", "Just follow the guidelines, keep your head straight,and dont look at the void.", "Its heart is home to an eternal void", "%PERSON thinks they heard someone calling for them at the other side of the Cyan void"),
+	)
+
+
 	wander = FALSE
 	light_color = COLOR_BLUE_LIGHT
 	light_range = 36
