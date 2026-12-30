@@ -4458,7 +4458,7 @@
 #include "ModularLobotomy\chemistry\chemicals\ingredients.dm"
 #include "ModularLobotomy\chemistry\chemicals\medicine.dm"
 #include "ModularLobotomy\chemistry\containers\medipens.dm"
-#include "ModularLobotomy\chemistry\containers\Unusual_ingredients.dm"
+#include "ModularLobotomy\chemistry\containers\unusual_ingredients.dm"
 #include "ModularLobotomy\chemistry\reactions\adv_ingredients.dm"
 #include "ModularLobotomy\chemistry\reactions\drugs.dm"
 #include "ModularLobotomy\chemistry\reactions\medicine.dm"
