@@ -160,23 +160,87 @@
 	. = ..()
 	AddComponent(/datum/component/cognitohazard_visual, _cognitohazard_visual_effect=inflicted_effect, obvious=TRUE)
 
-/*-------------------------\
-|Ambient Danger Projectiles|
-\-------------------------*/
-/obj/effect/ambient_danger
+/*-----------\
+|Moving Point|
+\-----------/
+* Alternative to the Ambient Danger where its a entity that moves without a map
+*/
+/obj/effect/moving_point
 	icon_state = "impact_laser"
 	icon = 'icons/effects/effects.dmi'
 	density = FALSE
 	layer = ABOVE_MOB_LAYER
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	pass_flags = PASSTABLE | PASSGLASS | PASSGRILLE
+	movement_type = FLYING|PHASING
+	//By default the point will move in a hexagon with faces of 5
+	//For some ungodly reason using dir resets
+	var/move_dir = NORTH
+	var/speed = 1 SECONDS
+	var/steps = 0
+	var/max_steps = 20
+	var/move_cycle
+	//Steps before it turns, works on division 5 means every 5 steps will be turns
+	var/steps_till_turn = 5
+	//On default goes diagonally
+	var/turn_degree = 46
+
+
+/obj/effect/moving_point/Initialize(mapload, move_on_init = TRUE)
+	. = ..()
+	if(move_on_init)
+		StartMovement()
+
+/obj/effect/moving_point/Destroy()
+	DestroyTimer()
+	return ..()
+
+/obj/effect/moving_point/Move()
+	. = ..()
+	steps++
+	if(steps >= max_steps)
+		DestroyTimer()
+		qdel(src)
+		return
+	if(!QDELETED(src) && isturf(loc))
+		MovementEffect()
+
+/obj/effect/moving_point/proc/StartMovement()
+	MovePattern()
+
+/obj/effect/moving_point/proc/MovePattern()
+	if(QDELETED(src))
+		return
+	DestroyTimer()
+
+	if(step(src,move_dir,speed) && !move_cycle)
+		//A runtime occurs where a timer is being called by a qdeleted object despite DestroyTimer.
+		if(QDELETED(src))
+			return FALSE
+		move_cycle = addtimer(CALLBACK(src, PROC_REF(MovePattern)), speed, TIMER_STOPPABLE)
+		return TRUE
+
+/obj/effect/moving_point/proc/MovementEffect()
+	if(steps % steps_till_turn)
+		return
+	move_dir = turn(move_dir,turn_degree)
+	dir = move_dir
+
+/obj/effect/moving_point/proc/DestroyTimer()
+	if(move_cycle)
+		deltimer(move_cycle)
+		move_cycle = null
+
+/*-------------------------\
+|Ambient Danger Projectiles|
+\--------------------------/
+* A moving ball of pain that can use a MAP!
+*/
+/obj/effect/moving_point/ambient_danger
 	movement_type = FLYING
 	var/max_hits = 1
-	var/speed = 1 SECONDS
-	var/steps = 20
 	var/damage = 60
 	var/damage_type = RED_DAMAGE
-	var/move_cycle
 	var/list/ignore_faction = list()
 	/*
 	* Works on Turf Tags
@@ -190,62 +254,26 @@
 	*/
 	var/list/move_pattern = list()
 
-/obj/effect/ambient_danger/Initialize(mapload, list/ally_factions = list(), list/ordered_pattern = list(), move_on_init = TRUE)
+/obj/effect/moving_point/ambient_danger/Initialize(mapload, move_on_init = TRUE, list/ally_factions = list(), list/ordered_pattern = list())
 	if(length(ally_factions))
 		ignore_faction = ally_factions.Copy()
 	if(length(ordered_pattern))
 		move_pattern = ordered_pattern.Copy()
-	. = ..()
-	if(move_on_init)
-		StartMovement()
+	return ..()
 
-/obj/effect/ambient_danger/Move()
-	. = ..()
-	steps--
-	if(steps < 1)
-		DestroyTimer()
-		qdel(src)
-		return
-	if(!QDELETED(src) && isturf(loc))
-		MovementEffect()
-
-/obj/effect/ambient_danger/Crossed(atom/movable/AM)
+/obj/effect/moving_point/ambient_danger/Crossed(atom/movable/AM)
 	. = ..()
 	Suffer(AM)
 
-/obj/effect/ambient_danger/Bump(atom/A)
+/obj/effect/moving_point/ambient_danger/Bump(atom/A)
 	. = ..()
 	Suffer(A)
 
-/obj/effect/ambient_danger/Bumped(atom/movable/AM)
+/obj/effect/moving_point/ambient_danger/Bumped(atom/movable/AM)
 	. = ..()
 	Suffer(AM)
 
-/obj/effect/ambient_danger/Destroy()
-	DestroyTimer()
-	return ..()
-
-/obj/effect/ambient_danger/proc/StartMovement()
-	if(length(move_pattern))
-		MovePattern()
-
-/obj/effect/ambient_danger/proc/MovePattern()
-	if(QDELETED(src))
-		return
-	DestroyTimer()
-	var/our_turf_tag = "[x],[y]"
-	if(length(move_pattern))
-		if(our_turf_tag in move_pattern)
-			if(step(src,move_pattern[our_turf_tag],speed) && !move_cycle)
-				//A runtime occurs where a timer is being called by a qdeleted object despite DestroyTimer.
-				if(QDELETED(src))
-					return
-				move_cycle = addtimer(CALLBACK(src, PROC_REF(MovePattern)), speed, TIMER_STOPPABLE)
-				return
-	//We lost the pattern, go nuts.
-	walk_rand(src,speed,speed)
-
-/obj/effect/ambient_danger/proc/MovementEffect()
+/obj/effect/moving_point/ambient_danger/MovementEffect()
 	var/attack_tries = 5
 	/*
 	* Im apprehensive about this.
@@ -262,7 +290,26 @@
 		if(Suffer(pain_mobs))
 			break
 
-/obj/effect/ambient_danger/proc/Suffer(atom/A)
+/obj/effect/moving_point/ambient_danger/StartMovement()
+	if(length(move_pattern))
+		return ..()
+
+//Completely different from root
+/obj/effect/moving_point/ambient_danger/MovePattern()
+	if(QDELETED(src))
+		return
+	var/our_turf_tag = "[x],[y]"
+	if(length(move_pattern))
+		if(our_turf_tag in move_pattern)
+			dir = move_pattern[our_turf_tag]
+			//Run the old code but if it returns false just walk rand
+			. = ..()
+			if(.)
+				return
+	//We lost the pattern, go nuts.
+	walk_rand(src,speed,speed)
+
+/obj/effect/moving_point/ambient_danger/proc/Suffer(atom/A)
 	if(isliving(A))
 		var/mob/living/L = A
 		if(faction_check(L.faction, ignore_faction, FALSE) || !L.density)
@@ -273,11 +320,6 @@
 			steps = 0
 		return TRUE
 	return FALSE
-
-/obj/effect/ambient_danger/proc/DestroyTimer()
-	if(move_cycle)
-		deltimer(move_cycle)
-		move_cycle = null
 
 /*-------------\
 |Blood Splatter|
@@ -468,3 +510,42 @@
 
 /obj/effect/temp_visual/dir_setting/laevateinn_blast/Initialize(mapload, set_dir)
 	return ..(mapload, pick(GLOB.cardinals))
+
+/*------------------\
+|Rapid Splash Effect|
+\------------------*/
+/obj/effect/temp_visual/rapid_splash
+	duration = 1 SECONDS
+	invisibility = INVISIBILITY_ABSTRACT
+
+	var/splash_file = 'ModularLobotomy/_Lobotomyicons/tegu_effects.dmi'
+	var/splash_state = "bubbling_up"
+
+
+/obj/effect/temp_visual/rapid_splash/Destroy()
+	STOP_PROCESSING(SSfastprocess, src)
+	return ..()
+
+/obj/effect/temp_visual/rapid_splash/Initialize(mapload, new_file, new_state)
+	. = ..()
+	if(new_file)
+		splash_file = new_file
+	if(new_state)
+		splash_state = new_state
+	START_PROCESSING(SSfastprocess, src)
+
+/obj/effect/temp_visual/rapid_splash/process()
+	for(var/cycle = 1 to 3)
+		FlickOnAtom(loc,splash_file,splash_state, rand(5,10))
+
+/obj/effect/temp_visual/rapid_splash/proc/FlickOnAtom(atom/A, icon_file, icon_file_state, flicktime = 10)
+	if(!A)
+		return
+	var/image/effect_flick = image(icon_file,A,icon_file_state,CLOSED_FIREDOOR_LAYER)
+	effect_flick.pixel_x = rand(-25,25)
+	effect_flick.pixel_y = rand(-25,25)
+	effect_flick.color = "RED"
+	effect_flick.plane = GAME_PLANE
+	effect_flick.appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
+	flick_overlay_view(effect_flick, A, flicktime)
+	return effect_flick

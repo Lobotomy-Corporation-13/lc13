@@ -115,7 +115,7 @@
 		var/turf/deploy = get_step(our_turf, pop(directions))
 		if(deploy.density)
 			continue
-		var/obj/effect/ambient_danger/rca_pyg/P = new(deploy, faction, direction_pattern)
+		var/obj/effect/moving_point/ambient_danger/rca_pyg/P = new(deploy, TRUE, faction, direction_pattern)
 		if(!("neutral" in faction))
 			P.color = "red"
 	return direction_pattern
@@ -167,7 +167,7 @@
 
 	return return_list
 
-/obj/effect/ambient_danger/rca_pyg
+/obj/effect/moving_point/ambient_danger/rca_pyg
 	name = "pygmalion mote"
 	icon = 'icons/obj/projectiles.dmi'
 	icon_state = "bride_bolt"

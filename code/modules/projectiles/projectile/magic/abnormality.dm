@@ -501,3 +501,13 @@
 		var/mob/living/simple_animal/hostile/abnormality/yinglong/dragon = firer
 		dragon.flower_pins++
 	return ..()
+
+/*--\
+|RCE|
+\--*/
+/obj/projectile/boneshards
+	name = "shards of bone"
+	icon_state = "boneshards"
+	damage_type = RED_DAMAGE
+	damage = 30
+	speed = 5
