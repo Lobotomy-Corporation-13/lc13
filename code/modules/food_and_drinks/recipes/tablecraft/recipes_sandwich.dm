@@ -68,11 +68,18 @@
 /datum/crafting_recipe/food/brainburger
 	name = "Brain burger"
 	reqs = list(
-		/obj/item/organ/brain = 1,
 		/obj/item/food/bun = 1
 	)
 	result = /obj/item/food/burger/brain
 	subcategory = CAT_SANDWICH
+
+/datum/crafting_recipe/food/brainburger/New()
+	. = ..()
+
+	if(GLOB.map_config_global.maptype in list("city"))
+		reqs[/obj/item/reagent_containers/glass/beaker/jar/brain_supplement] = 1
+	else
+		reqs[/obj/item/organ/brain] = 1
 
 /datum/crafting_recipe/food/fishburger
 	name = "Fish burger"

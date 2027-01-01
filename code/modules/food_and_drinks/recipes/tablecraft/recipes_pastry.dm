@@ -22,11 +22,18 @@
 /datum/crafting_recipe/food/braincake
 	name = "Brain cake"
 	reqs = list(
-		/obj/item/organ/brain = 1,
 		/obj/item/food/cake/plain = 1
 	)
 	result = /obj/item/food/cake/brain
 	subcategory = CAT_PASTRY
+
+/datum/crafting_recipe/food/braincake/New()
+	. = ..()
+
+	if(GLOB.map_config_global.maptype in list("city"))
+		reqs[/obj/item/reagent_containers/glass/beaker/jar/brain_supplement] = 1
+	else
+		reqs[/obj/item/organ/brain] = 1
 
 /datum/crafting_recipe/food/bscccake
 	name = "blackberry and strawberry chocolate cake"
