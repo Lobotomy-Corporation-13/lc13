@@ -20,7 +20,8 @@ export const LCSpecimenPrefs = props => {
         <Section title="Specimen Preferences">
           Assign each specimen a priority. When you spawn as an LC
           Specimen you are given your highest-priority available pick.
-          Specimens set to Never are never assigned.
+          Only one specimen can be High; picking another moves the old
+          one to Medium. Specimens set to Never are never assigned.
         </Section>
         {cards.map(card => (
           <SpecimenCard

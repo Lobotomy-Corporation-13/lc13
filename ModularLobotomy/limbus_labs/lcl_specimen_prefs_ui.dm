@@ -107,7 +107,13 @@ GLOBAL_LIST_EMPTY(lcl_specimen_card_cache)
 			//means "this player has never seen this abno", which reconcile_lcl_prefs()
 			//deliberately fills in as MEDIUM - so deleting the key on NEVER made the
 			//choice flip straight back to MEDIUM the next time prefs were reconciled.
-			LAZYSET(prefs.lcl_abno_pref, path, clamp(lvl, 0, JP_HIGH))
+			lvl = clamp(lvl, 0, JP_HIGH)
+			//Only one specimen can be HIGH, so the old one drops to MEDIUM.
+			if(lvl == JP_HIGH)
+				for(var/other in prefs.lcl_abno_pref)
+					if(prefs.lcl_abno_pref[other] == JP_HIGH)
+						prefs.lcl_abno_pref[other] = JP_MEDIUM
+			LAZYSET(prefs.lcl_abno_pref, path, lvl)
 			. = TRUE
 	if(.)
 		prefs.save_preferences()

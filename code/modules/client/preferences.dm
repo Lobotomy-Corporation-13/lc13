@@ -1268,7 +1268,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 		if(C)
 			C.clear_character_previews()
 
-// Seeds any unset LCL specimen to a sane default level and prunes removed abnos.
+// Seeds any unset LCL specimen to a sane default level, prunes removed abnos and keeps only one HIGH.
 /datum/preferences/proc/reconcile_lcl_prefs()
 	var/list/all_abno = GLOB.low_security + GLOB.high_security
 	for(var/path in all_abno)
@@ -1277,6 +1277,14 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	for(var/path in lcl_abno_pref.Copy())
 		if(!(path in all_abno))
 			lcl_abno_pref -= path
+	//Older saves can hold several HIGH picks; the first one listed stays.
+	var/has_high = FALSE
+	for(var/path in all_abno)
+		if(lcl_abno_pref[path] != JP_HIGH)
+			continue
+		if(has_high)
+			lcl_abno_pref[path] = JP_MEDIUM
+		has_high = TRUE
 
 // Opens the TGUI specimen selector window for the given user.
 /datum/preferences/proc/open_lcl_specimen_ui(mob/user)
