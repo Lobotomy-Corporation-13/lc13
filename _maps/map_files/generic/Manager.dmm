@@ -304,7 +304,7 @@
 	dwidth = 3;
 	height = 5;
 	id = "epsilon_command";
-	name = "1F - Command";
+	name = "1F - Manager's Office";
 	roundstart_template = /datum/map_template/shuttle/epsilon/elevator;
 	width = 6;
 	dir = 4
@@ -1244,7 +1244,7 @@
 	dwidth = 3;
 	height = 5;
 	id = "epsilon_control";
-	name = "2F - Manager's Office";
+	name = "2F - Auxiliary Manager's Office";
 	width = 6
 	},
 /turf/open/floor/plasteel/elevatorshaft,
@@ -4327,7 +4327,7 @@
 	dwidth = 3;
 	height = 5;
 	id = "epsilon_control";
-	name = "2F - Control";
+	name = "Away Mission - Outskirts Factory";
 	roundstart_template = null;
 	width = 6
 	},
