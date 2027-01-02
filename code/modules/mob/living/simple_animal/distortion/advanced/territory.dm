@@ -136,6 +136,9 @@
 		return FALSE
 	if(istype(T, /turf/open/water) || isspaceturf(T))
 		return FALSE
+	for(var/obj/structure/fence/fence in T)
+		if(!istype(fence, /obj/structure/fence/door))
+			return FALSE
 	return TRUE
 
 //Checks if a turf is within the territory.
