@@ -12,6 +12,12 @@
 /obj/structure/closet/crate,
 /turf/open/floor/plasteel/dark,
 /area/city/fixers)
+"i" = (
+/obj/structure/chair{
+	dir = 1
+	},
+/turf/open/floor/plasteel/dark,
+/area/city/fixers)
 "m" = (
 /obj/structure/chair,
 /turf/open/floor/plasteel/dark,
@@ -112,7 +118,7 @@ u
 m
 J
 t
-m
+i
 s
 s
 "}
@@ -121,7 +127,7 @@ s
 m
 I
 I
-m
+i
 s
 s
 "}
@@ -130,7 +136,7 @@ s
 m
 I
 I
-m
+i
 s
 s
 "}

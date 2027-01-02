@@ -373,6 +373,14 @@ GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to emb
 	if(attack_speed && attack_speed != 1)
 		user.changeNext_move(CLICK_CD_MELEE * attack_speed)
 
+	if(ishuman(user))
+		var/mob/living/carbon/human/U = user
+		if(U.has_status_effect(/datum/status_effect/stacking/paralyze))
+			var/datum/status_effect/stacking/paralyze/P = U.has_status_effect(/datum/status_effect/stacking/paralyze)
+			var/paralyze_slowdown = P.stacks * 0.1 + 1
+			U.changeNext_move(CLICK_CD_MELEE * attack_speed * paralyze_slowdown)
+			return TRUE
+
 /obj/item/attack_hand(mob/user)
 	. = ..()
 	if(.)

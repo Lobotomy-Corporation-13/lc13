@@ -95,6 +95,12 @@
 			user.changeNext_move(CLICK_CD_MELEE * attack_speed*1.2)
 		return TRUE
 
+	if(user.has_status_effect(/datum/status_effect/stacking/paralyze))
+		var/datum/status_effect/stacking/paralyze/P = user.has_status_effect(/datum/status_effect/stacking/paralyze)
+		var/paralyze_slowdown = P.stacks * 0.1 + 1
+		user.changeNext_move(CLICK_CD_MELEE * attack_speed * paralyze_slowdown)
+		return TRUE
+
 	if(attack_speed)
 		user.changeNext_move(CLICK_CD_MELEE * attack_speed)
 	return TRUE

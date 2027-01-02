@@ -132,9 +132,6 @@
 //		/obj/item/ego_weapon/city/fixergreatsword = 20,
 //		/obj/item/ego_weapon/city/fixerhammer = 20,
 //		/obj/item/ego_weapon/city/zweibaton/protection = 20,
-		/obj/item/gps/fixer = 100,
-		/obj/item/pinpointer/coordinate = 20,
-		/obj/item/barrier_taperoll/police = 20,
 		/obj/item/storage/box/fishing = 20,
 		/obj/item/kitchen/knife/combat/survival = 100,
 		/obj/item/weldingtool/mini = 100,
@@ -145,6 +142,10 @@
 		/obj/item/reagent_containers/hypospray/medipen/purgeall = 9999,
 		/obj/item/krevive = 9999,
 		/obj/item/storage/backpack/duffelbag/med/surgery = 9999,
+		/obj/item/gps/fixer = 100,
+		/obj/item/pinpointer/coordinate = 20,
+		/obj/item/barrier_taperoll/police = 20,
+		/obj/item/stack/sheet/mineral/wood/fifty = 9999,
 
 		/*Imported Body modification batteries
 		/obj/item/body_modification_battery/imported = 100,

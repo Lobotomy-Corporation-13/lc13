@@ -40,13 +40,7 @@
 /obj/structure/closet/cabinet{
 	anchored = 1
 	},
-/obj/item/clothing/suit/armor/ego_gear/city/kurokumo/jacket{
-	attribute_requirements = list("Fortitude" = 60, "Prudence" = 60, "Temperance" = 60, "Justice" = 60)
-	},
-/obj/item/ego_weapon/city/kurokumo{
-	pixel_x = -4;
-	pixel_y = -4
-	},
+/obj/item/loadout_beacon/kurokumo,
 /turf/open/floor/facility/dark,
 /area/city/fixers)
 "j" = (
@@ -107,11 +101,7 @@
 /obj/structure/closet/cabinet{
 	anchored = 1
 	},
-/obj/item/clothing/suit/armor/ego_gear/city/kurokumo,
-/obj/item/ego_weapon/city/kurokumo{
-	pixel_y = 2;
-	pixel_x = 3
-	},
+/obj/item/loadout_beacon/kurokumo,
 /turf/open/floor/facility/dark,
 /area/city/fixers)
 "x" = (
@@ -227,12 +217,7 @@
 /obj/structure/closet/cabinet{
 	anchored = 1
 	},
-/obj/item/clothing/suit/armor/ego_gear/city/kurokumo/captain,
-/obj/item/ego_weapon/city/kurokumo{
-	name = "captain kurokumo blade";
-	force = 60;
-	attribute_requirements = list("Fortitude" = 80, "Prudence" = 80, "Temperance" = 60, "Justice" = 80)
-	},
+/obj/item/loadout_beacon/kurokumo/captain,
 /turf/open/floor/facility/dark,
 /area/city/fixers)
 "Y" = (

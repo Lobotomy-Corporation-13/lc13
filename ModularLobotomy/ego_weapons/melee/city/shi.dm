@@ -142,7 +142,29 @@
 	name = "shi association yokai blade"
 	desc = "A unique specialized assassin blade that is used by Shi Section 2. Created for highly armored targets, this one deals pale damage."
 	special = "Use this weapon in hand to immobilize yourself for 1 second, cut your HP by 25%, and deal 4x damage."
-	force = 18
+	force = 28
+	icon_state = "shi_yokai"
+	damtype = PALE_DAMAGE
+
+	multiplier = 4
+
+/obj/item/ego_weapon/city/shi_assassin/director/sakura
+	name = "shi association director sakura blade"
+	desc = "A blade that is used by Shi Section 2 directors. It's extremely sharp. Created for highly armored targets, this one deals white damage."
+	icon_state = "shi_sakura"
+	damtype = WHITE_DAMAGE
+
+/obj/item/ego_weapon/city/shi_assassin/director/serpent
+	name = "shi association director serpent blade"
+	desc = "A blade that is used by Shi Section 2 directors. It's extremely sharp. Created for highly armored targets, this one deals black damage."
+	icon_state = "shi_serpent"
+	damtype = BLACK_DAMAGE
+
+/obj/item/ego_weapon/city/shi_assassin/director/yokai
+	name = "shi association director yokai blade"
+	desc = "A blade that is used by Shi Section 2 directors. It's extremely sharp. Created for highly armored targets, this one deals pale damage."
+	special = "Use this weapon in hand to immobilize yourself for 1 second, cut your HP by 25%, and deal 4x damage."
+	force = 42
 	icon_state = "shi_yokai"
 	damtype = PALE_DAMAGE
 
