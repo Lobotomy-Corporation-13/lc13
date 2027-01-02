@@ -441,6 +441,13 @@
 	},
 /turf/open/floor/wood,
 /area/city/antag_base)
+"Hp" = (
+/obj/machinery/influence_console{
+	density = 0;
+	pixel_x = -17
+	},
+/turf/open/floor/wood,
+/area/city/antag_base)
 "JZ" = (
 /obj/structure/chair/office,
 /obj/effect/turf_decal/siding/wood{
@@ -751,7 +758,7 @@ pr
 Lt
 pr
 pr
-pr
+Hp
 jN
 jN
 jN
