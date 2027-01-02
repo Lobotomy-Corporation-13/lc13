@@ -210,6 +210,14 @@
 	port_id = "district4"
 	can_be_bought = FALSE
 
+/datum/map_template/shuttle/helixa
+	port_id = "helixa"
+	can_be_bought = FALSE
+
+/datum/map_template/shuttle/helixb
+	port_id = "helixb"
+	can_be_bought = FALSE
+
 // Shuttles start here:
 
 /datum/map_template/shuttle/manager/elevator
@@ -255,6 +263,14 @@
 /datum/map_template/shuttle/district4/elevator
 	suffix = "elevator"
 	name = "district 4 elevator"
+
+/datum/map_template/shuttle/helixa/elevator
+	suffix = "elevator"
+	name = "helixa elevator"
+
+/datum/map_template/shuttle/helixb/elevator
+	suffix = "elevator"
+	name = "helixb elevator"
 
 /datum/map_template/shuttle/emergency/backup
 	suffix = "backup"
