@@ -370,4 +370,39 @@
 	//Not in here? Must be untested!
 	return FALSE
 
+// Used for roundstart nonhumans, uses cyborg code
+/mob/living/carbon/human/proc/SimpleMobize(mob_type, new_name, transfer_after = TRUE)
+	if (notransform)
+		return
+	notransform = TRUE
+
+	regenerate_icons()
+	icon = null
+	invisibility = INVISIBILITY_MAXIMUM
+
+	var/mob/M = new mob_type(loc)
+
+	if(isliving(M))
+		var/mob/living/L = M
+		L.gender = gender
+
+	if(istext(new_name))
+		M.name = new_name
+		M.real_name = new_name
+	else
+		M.name = src.name
+		M.real_name = src.real_name
+
+	M.invisibility = 0
+
+	if(mind)
+		if(!transfer_after)
+			mind.active = FALSE
+		mind.transfer_to(M)
+	else if(transfer_after)
+		M.key = key
+
+	. = M
+	qdel(src)
+
 #undef TRANSFORMATION_DURATION
