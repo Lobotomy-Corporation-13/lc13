@@ -3,12 +3,6 @@
 	var/name
 	var/list/parts = list()
 	var/list/lines = list()
-	var/list/queue = list()
-
-/datum/lantern_faction/New()
-	. = ..()
-	for(var/i in 1 to length(parts))
-		queue += i
 
 /datum/lantern_faction/office
 	key = "office"
@@ -74,31 +68,34 @@
 	max_integrity = 50
 	custom_fire_overlay = "paper_onfire_overlay"
 	var/datum/lantern_faction/faction
-	var/list/held = list()
+	var/pieces = 1
 	var/complete = FALSE
 
-/obj/item/lantern_fragment/Initialize(mapload, datum/lantern_faction/new_faction, part)
+/obj/item/lantern_fragment/Initialize(mapload, datum/lantern_faction/new_faction)
 	. = ..()
 	if(!new_faction)
 		return INITIALIZE_HINT_QDEL
 	faction = new_faction
-	held += part
 	update_icon()
 
 /obj/item/lantern_fragment/update_overlays()
 	. = ..()
-	for(var/part in held)
-		. += "lantern_logo_[faction.key]_[part]"
+	for(var/i in 1 to pieces)
+		. += "lantern_logo_[faction.key]_[i]"
 
 /obj/item/lantern_fragment/examine(mob/user)
 	. = ..()
 	if(!in_range(user, src) && !isobserver(user))
 		. += span_warning("You're too far away to read it!")
 		return
+	if(pieces == 1)
+		. += span_notice("The scrap is too small to make sense of the writing.")
+		return
 	. += span_notice("It appears to have inscription on it's back...")
-	for(var/i in 1 to length(faction.parts))
-		if(i in held)
-			. += span_notice("\"[faction.parts[i]]\"")
+	for(var/i in 1 to pieces)
+		. += span_notice("\"[faction.parts[i]]\"")
+	if(complete)
+		. += span_nicegreen("If dropped near a certain someone, this could awaken them to the painful truth.")
 
 /obj/item/lantern_fragment/attackby(obj/item/I, mob/living/user, params)
 	if(!istype(I, /obj/item/lantern_fragment))
@@ -107,13 +104,20 @@
 	if(other.faction != faction)
 		to_chat(user, span_warning("The edges don't fit."))
 		return TRUE
-	held |= other.held
-	other.held.Cut()
-	qdel(other)
+	if(complete || other.complete)
+		to_chat(user, span_warning("The logo is already whole."))
+		return TRUE
+	var/moved = min(other.pieces, length(faction.parts) - pieces)
+	pieces += moved
+	other.pieces -= moved
 	to_chat(user, span_notice("You fit the pieces together."))
-	if(length(held) == length(faction.parts))
+	if(pieces == length(faction.parts))
 		Complete()
 	update_icon()
+	if(other.pieces)
+		other.update_icon()
+	else
+		qdel(other)
 	return TRUE
 
 /obj/item/lantern_fragment/proc/Complete()
@@ -121,9 +125,3 @@
 	name = "logo of [faction.name]"
 	desc = "A whole logo, pieced back together from burnt scraps. It no longer catches fire."
 	resistance_flags &= ~FLAMMABLE
-
-/obj/item/lantern_fragment/Destroy()
-	if(faction)
-		faction.queue |= held
-	faction = null
-	return ..()

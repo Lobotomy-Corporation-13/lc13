@@ -22,8 +22,8 @@ Also, it will spawn NPC husks, that while they are standing in light, they will 
 drop a fragment of a faction logo. For now, each logo is split into 7 parts. Once all 7 parts are collected, you can combine them to
 form a full logo.
 
-Dropping a full logo near the distortion will stun it, make the passive damage bearable and will allow for people to kill it.
-If 2 more full logos are given, it will undistort.
+Dropping a full logo near the distortion makes him take it in. Each one makes people gain awareness faster, and makes him take more damage.
+Once he holds one from all 3 factions, he will undistort.
 */
 
 /mob/living/simple_animal/hostile/distortion/advanced/lantern
@@ -31,8 +31,8 @@ If 2 more full logos are given, it will undistort.
 	desc = "A figure holding a lantern, his light is blinding."
 	icon = 'ModularLobotomy/_Lobotomyicons/32x32.dmi'
 	icon_state = "lantern"
-	maxHealth = 5000
-	health = 5000
+	maxHealth = 4000
+	health = 4000
 	fear_level = WAW_LEVEL
 	damage_coeff = list(RED_DAMAGE = 0.3, WHITE_DAMAGE = 0.4, BLACK_DAMAGE = 0.2, PALE_DAMAGE = 0.8)
 	melee_damage_lower = 0
@@ -54,7 +54,7 @@ If 2 more full logos are given, it will undistort.
 	gimmick_stage = 1
 	move_to_delay = 4
 	var/hidden = FALSE
-	// We save their base_resistances here, so if the people fail to give them all of their logos, we can return to these ones.
+	// We save their base_resistances here, so we can return to these ones once he is no longer hidden.
 	var/datum/dam_coeff/base_resistances
 	// all of the machine light sources within our territory
 	var/list/fixtures = list()
@@ -129,13 +129,18 @@ If 2 more full logos are given, it will undistort.
 	var/list/logos = list()
 	// how far away we check, to see is a logo is near us to pick up
 	var/take_range = 3
-	// how much time we have until burning all of the current logos we currently have, and to deliver more of them
-	var/reflect_time = 2 MINUTES
-	var/reflect_timer
-	var/resistance_step = 0.2
-	var/weakened_range = 1
-	var/weakened_light_range = 2
-	var/logo_damage_cut = 0.75
+	// how much faster people gain awareness per logo we hold
+	var/logo_awareness_gain = 10
+	// added to each of our damage coefficients per logo we hold
+	var/resistance_step = 1
+	// shown to everyone in the territory for the first, second and third logo we take
+	var/list/logo_messages = list(
+		"You dig up what should stay buried.",
+		"More traitors. I see you all.",
+		"I lost the way in favor of my own light...",
+	)
+	var/logo_message_time = 5 SECONDS
+	var/undistorting = FALSE
 	var/undistort_time = 10 SECONDS
 
 /mob/living/simple_animal/hostile/distortion/advanced/lantern/Initialize(mapload)
@@ -156,11 +161,10 @@ If 2 more full logos are given, it will undistort.
 		return
 	GatherPeople() // does a GLOB.human_list check, and adds people in the territory to a people_in_territory list.
 	FlickerFixtures() // checks a cooldown, and then flickers lights
-	if(!hidden) // while hidden, we do none of this
+	if(!hidden && !undistorting) // while hidden, we do none of this
 		Pulse() // deals a decent amount of damage to nearby humans
-		if(!length(logos)) // if we currently are not stunned
-			GainAwareness() // give humans in people_in_territory awareness, based on their light.
-			UpdateHunt() // if we are in a hunt, updated our movement speed to match the target
+		GainAwareness() // give humans in people_in_territory awareness, based on their light.
+		UpdateHunt() // if we are in a hunt, updated our movement speed to match the target
 		SpawnHusks() // spawn husks if they are off cooldown
 		TakeLogos() // if they have a logo near them, pick it up
 	UpdateScreens() // gives people in territory a spooky overlay, and the eye to show their awareness
@@ -207,7 +211,7 @@ If 2 more full logos are given, it will undistort.
 	territory.growth_rate = min(territory_growth_rate, growth_max * sqrt(max(1, territory.Size())))
 
 /mob/living/simple_animal/hostile/distortion/advanced/lantern/Move(atom/newloc)
-	if(length(logos))
+	if(undistorting)
 		return FALSE
 	if(territory && !territory.Contains(newloc))
 		return FALSE

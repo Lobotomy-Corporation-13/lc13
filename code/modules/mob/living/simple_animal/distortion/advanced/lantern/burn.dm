@@ -15,10 +15,8 @@
 	var/multiplier = 1
 	if(victim.is_blind() || !is_A_facing_B(victim, src))
 		multiplier = burn_look_away
-	multiplier *= (1 - logo_damage_cut) ** length(logos)
 	victim.deal_damage((burn_white - burn_white_falloff * (distance - 1)) * multiplier, WHITE_DAMAGE, src, attack_type = ATTACK_TYPE_SPECIAL)
-	if(!length(logos))
-		victim.deal_damage((burn_fire - burn_fire_falloff * (distance - 1)) * multiplier, FIRE, src, attack_type = ATTACK_TYPE_SPECIAL)
+	victim.deal_damage((burn_fire - burn_fire_falloff * (distance - 1)) * multiplier, FIRE, src, attack_type = ATTACK_TYPE_SPECIAL)
 	if(victim.stat == DEAD)
 		Ignite(victim)
 

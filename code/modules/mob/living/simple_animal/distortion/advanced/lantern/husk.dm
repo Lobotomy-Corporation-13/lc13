@@ -21,6 +21,7 @@
 	var/mob/living/carbon/body
 	var/light_threshold = 0.3
 	var/light_damage = 40
+	var/backlash_damage = 50
 	var/list/burn_states = list("lantern_husk", "lantern_husk_burn_2", "lantern_husk_burn_5", "lantern_husk_burn_7")
 
 /mob/living/simple_animal/hostile/lantern_husk/Initialize(mapload, mob/living/simple_animal/hostile/distortion/advanced/lantern/lantern, mob/living/carbon/dead)
@@ -33,9 +34,18 @@
 	if(body.mind)
 		body.mind.transfer_to(src, TRUE)
 		AddSpell(new /obj/effect/proc_holder/spell/targeted/night_vision)
+		var/datum/action/innate/view_role_rules/lantern_husk/rules = new
+		rules.Grant(src)
 
 /mob/living/simple_animal/hostile/lantern_husk/Move(atom/newloc)
 	if(owner && !owner.territory.Contains(newloc))
+		return FALSE
+	return ..()
+
+/mob/living/simple_animal/hostile/lantern_husk/AttackingTarget(atom/attacked_target)
+	if(istype(attacked_target, /mob/living/simple_animal/hostile/distortion/advanced/lantern))
+		to_chat(src, span_userdanger("The light sears you as you reach for it!"))
+		deal_damage(backlash_damage, RED_DAMAGE, attacked_target, attack_type = ATTACK_TYPE_SPECIAL)
 		return FALSE
 	return ..()
 
@@ -114,28 +124,17 @@
 /mob/living/simple_animal/hostile/lantern_husk/npc/UpdateBurn()
 	SetBurnStage(decay / decay_max)
 
-// Drops parts still in a faction's queue. Once every part has been made, it drops duplicates of random parts instead.
 /mob/living/simple_animal/hostile/lantern_husk/npc/proc/Burst()
-	if(!owner)
-		qdel(src)
-		return
-	var/list/waiting = list()
-	for(var/datum/lantern_faction/story in owner.factions)
-		if(length(story.queue))
-			waiting += story
-	if(length(waiting))
-		var/datum/lantern_faction/chosen = pick(waiting)
+	var/list/wanted = list()
+	if(owner)
+		for(var/datum/lantern_faction/story in owner.factions)
+			if(!owner.HoldsFaction(story))
+				wanted += story
+	if(length(wanted))
+		var/datum/lantern_faction/chosen = pick(wanted)
 		say(pick(chosen.lines))
-		for(var/i in 1 to min(rand(parts_min, parts_max), length(chosen.queue)))
-			var/part = pick(chosen.queue)
-			chosen.queue -= part
-			owner.Own(new /obj/item/lantern_fragment(get_turf(src), chosen, part))
-	else if(length(owner.factions))
-		var/datum/lantern_faction/duplicated = pick(owner.factions)
-		say(pick(duplicated.lines))
 		for(var/i in 1 to rand(parts_min, parts_max))
-			var/part = rand(1, length(duplicated.parts))
-			owner.Own(new /obj/item/lantern_fragment(get_turf(src), duplicated, part))
+			owner.Own(new /obj/item/lantern_fragment(get_turf(src), chosen))
 	qdel(src)
 
 /mob/living/simple_animal/hostile/distortion/advanced/lantern/proc/SpawnHusks()
@@ -151,3 +150,48 @@
 		return
 	Own(new /mob/living/simple_animal/hostile/lantern_husk/npc(T, src))
 	husk_spawn_cooldown = world.time + husk_spawn_cooldown_time
+
+/datum/action/innate/view_role_rules/lantern_husk
+	name = "View Husk Rules"
+	desc = "What happened to you, and how to play as a husk."
+	rules_title = "You are a Husk!"
+	accent_color = "#4972a1"
+	window_name = "lantern_husk_rules"
+	window_size = "620x560"
+
+// Styled after the antagonist info windows of /tg/station
+/datum/action/innate/view_role_rules/lantern_husk/get_rules_content()
+	return {"
+		<style>
+			body { background-color: #252525; color: #ffffff; font-family: Verdana, sans-serif; font-size: 12px; padding: 12px; }
+			h1 { color: #db2828; font-size: 20px; border-bottom: none; margin: 0 0 8px 0; padding: 0; }
+			h2 { color: #ffffff; font-size: 14px; border-bottom: 2px solid [accent_color]; padding-bottom: 4px; margin: 0 0 8px 0; }
+			.section { background-color: #2a2a2a; border-left: none; padding: 8px 12px; }
+		</style>
+		<p>You are the <span class='good'>same human as before</span>, only weakened by the distortion.</p>
+		<div class='section'>
+			<h2>Your Mind</h2>
+			<p><span class='highlight'>Your mind is unaltered.</span> You keep your memories, your loyalties and your goals.</p>
+		</div>
+		<div class='section'>
+			<h2>Rules</h2>
+			<ul>
+				<li>You do not serve the Distortion.</li>
+				<li>You have no reason to turn on the people you were working with.</li>
+			</ul>
+		</div>
+		<div class='section'>
+			<h2>Abilities and Weaknesses</h2>
+			<ul>
+				<li>You can claw at things, and you can see in the dark.</li>
+				<li><span class='warning'>Light burns you.</span> Stay in the dark.</li>
+				<li>You cannot leave the Distortion's territory.</li>
+				<li><span class='warning'>You cannot attack the Distortion.</span> Trying to hurts you instead.</li>
+			</ul>
+		</div>
+		<div class='section'>
+			<h2>Your Body</h2>
+			<p>Your body is held inside of you. If the husk dies, your body drops where it fell and you return to it,
+			still dead until someone revives you.</p>
+		</div>
+	"}
