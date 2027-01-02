@@ -21,19 +21,27 @@
 	select_icon_name = "disable"
 
 /obj/item/ammo_casing/energy/laser/red/shotgun
-	pellets = 3
+	pellets = 5
 	variance = 16
 
 /obj/item/ammo_casing/energy/laser/white/shotgun
-	pellets = 3
+	pellets = 5
 	variance = 16
 
 /obj/item/ammo_casing/energy/laser/black/shotgun
-	pellets = 3
+	pellets = 5
 	variance = 16
+
+/obj/item/ammo_casing/energy/laser/red/shotgun/heavy
+	fire_sound = 'sound/weapons/rabbitgun.ogg'
+	pellets = 10
+	variance = 64
 
 /obj/item/ammo_casing/energy/laser/red/beam
 	projectile_type = /obj/projectile/beam/laser/red
+
+/obj/item/ammo_casing/energy/laser/red/iff/sniper
+	projectile_type = /obj/projectile/beam/laser/iff/fast
 
 /obj/item/ammo_casing/energy/laser/red/heavy
 	projectile_type = /obj/projectile/beam/laser/heavylaser/red

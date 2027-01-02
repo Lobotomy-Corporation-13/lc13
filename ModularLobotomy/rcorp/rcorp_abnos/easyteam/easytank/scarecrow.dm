@@ -75,7 +75,7 @@
 /datum/action/cooldown/rca_hungering/proc/Hunger()
 	if (istype(owner, /mob/living/simple_animal/hostile/rcorp_abno/easy/scarecrow))
 		var/mob/living/simple_animal/hostile/rcorp_abno/easy/scarecrow/H = owner
-		if (H.target_hit)
+		if (H.target_hit && owner.client) //client check stops ghost aimbot, the AI wont use this ability anyways
 			addtimer(CALLBACK(src, PROC_REF(Hunger)), speed_duration)
 			H.target_hit = FALSE
 			to_chat(H, span_nicegreen("YOUR FEAST CONTINUES!"))

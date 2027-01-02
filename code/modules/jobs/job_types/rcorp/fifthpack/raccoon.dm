@@ -79,7 +79,7 @@
 	jobtype = /datum/job/raccoon
 
 	ears = /obj/item/radio/headset/headset_information
-	glasses = /obj/item/clothing/glasses/night
+	glasses = /obj/item/clothing/glasses/night/rabbit
 	uniform = /obj/item/clothing/under/suit/lobotomy/rabbit
 	shoes = /obj/item/clothing/shoes/combat
 	gloves = /obj/item/clothing/gloves/color/black

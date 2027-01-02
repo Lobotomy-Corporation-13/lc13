@@ -71,7 +71,7 @@
 
 /obj/effect/proc_holder/spell/pointed/rca_axe_throw
 	name = "Chain Axe throw"
-	desc = "Throw your axe, and any human hit by hit will be chained to you making them unable to run away."
+	desc = "Throw your axe, and any human hit by hit will be chained to you until line of sight is broken."
 	has_action = TRUE
 	action_icon = 'icons/mob/actions/actions_abnormality.dmi'
 	action_icon_state = "wood_axe"
@@ -115,12 +115,12 @@
 		QDEL_NULL(chain)
 	return ..()
 
-/obj/projectile/rca_chainedaxe/on_hit(atom/target, blocked = FALSE)
+/obj/projectile/rca_chainedaxe/on_hit(atom/trg, blocked = FALSE)
 	. = ..()
-	if(istype(target, /mob/living/carbon/human))
-		var/mob/living/carbon/human/H = target
+	if(istype(trg, /mob/living/carbon/human))
+		var/mob/living/carbon/human/H = trg
 		var/mob/living/simple_animal/hostile/rcorp_abno/easy/woodsman/W = firer
-		if(istype(W) && get_dist(get_turf(target), get_turf(firer)) < 12)
+		if(istype(W) && get_dist(get_turf(trg), get_turf(firer)) < 12)
 			W.begin_chain_pull(H)
 
 /datum/action/innate/rca_abnormality_attack/toggle/woodsman_flurry_toggle
@@ -143,7 +143,7 @@
 	initial_flurry_delay = flurry_delay
 	initial_flurry_pause = flurry_pause
 	initial_move_to_delay = move_to_delay
-	var/obj/effect/proc_holder/spell/pointed/axe_throw/AS = new /obj/effect/proc_holder/spell/pointed/axe_throw(src)
+	var/obj/effect/proc_holder/spell/pointed/axe_throw/AS = new /obj/effect/proc_holder/spell/pointed/rca_axe_throw(src)
 	AddSpell(AS)
 
 /mob/living/simple_animal/hostile/rcorp_abno/easy/woodsman/Destroy()

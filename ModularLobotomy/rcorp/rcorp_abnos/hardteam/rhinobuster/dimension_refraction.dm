@@ -27,7 +27,7 @@
 		|Refraction|: When the health of your target falls to 50% or lower you will refract all radio devices on their person.\
 		This will cause their radios to turn off, neither receiving nor sending communications until taken off and fixed. <br>\
 		<br>\
-		|Diffraction|: When the health of your target falls to 10% or lower you will diffract your target itself. \
+		|Diffraction|: When the health of your target falls into crit or lower you will diffract your target itself. \
 		This will cause one of the targets limbs (excluding the head) to separate from the body itself. \
 		As long as the targets health is below the threshold this effect will trigger for every instance of damage you perform. \
 		This effect does not apply if the target has lost all limbs. <br>\
@@ -68,10 +68,9 @@
 				to_chat(C,span_danger("You hear your radio crackle!!"))
 
 
-		//Dismember if under 10% HP
-		if(L.health<=L.maxHealth*0.1)
+		//Dismember if dead, for the themes and such
+		if(L.health<=HEALTH_THRESHOLD_DEAD)
 			//Lop off a random arm
-			new /obj/effect/temp_visual/smash_effect(get_turf(C))
 			var/obj/item/bodypart/arm = pick(C.get_bodypart(BODY_ZONE_R_ARM), C.get_bodypart(BODY_ZONE_L_ARM), C.get_bodypart(BODY_ZONE_L_LEG), C.get_bodypart(BODY_ZONE_L_LEG))
 
 			arm?.dismember() //not all limbs can be removed.

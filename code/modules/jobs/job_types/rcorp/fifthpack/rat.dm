@@ -1,5 +1,5 @@
 /datum/job/rat
-	title = "R-Corp Rat"
+	title = "R-Corp Rat Forlorn"
 	faction = "Station"
 	department_head = list("Rat Squad Leader", "Commander")
 	total_positions = 15
@@ -22,10 +22,38 @@
 								JUSTICE_ATTRIBUTE = 60
 								)
 	rank_title = "RAF"
-	job_important = "You take the role of a diverse operations unit. You also take the role of a healer. No one else has medical equipment aside from you."
+	job_important = "You take the role of a diverse operations unit. You also take the role of a healer. No one else has medical equipment aside from you and your unit."
 	job_notice = "You are a Rat armed with a shotgun, multiphase-knife, and micro-healthkit. Your role is whatever the mission needs at the moment."
 
-/datum/job/rat/after_spawn(mob/living/carbon/human/H, mob/M)
+
+/datum/job/rat/medic
+	title = "R-Corp Rat Corpsman"
+	faction = "Station"
+	department_head = list("Rat Squad Leader", "Commander")
+	total_positions = 2 //Lower amount than med reindeers due to the fact that every single rat is a pseudo medic already
+	spawn_positions = 2
+	supervisors = "the rat squad leader and the commander"
+	selection_color = "#d13711"
+
+	outfit = /datum/outfit/job/rat/medic
+	display_order = 10.5
+	maptype = "rcorp_fifth"
+
+	access = list()
+	minimal_access = list()
+	departments = DEPARTMENT_R_CORP | DEPARTMENT_MEDICAL
+
+	roundstart_attributes = list(
+								FORTITUDE_ATTRIBUTE = 40, //You can infinitely self heal with the MRCIP
+								PRUDENCE_ATTRIBUTE = 80, //They dont carry supplies to heal their own SP
+								TEMPERANCE_ATTRIBUTE = 60,
+								JUSTICE_ATTRIBUTE = 40 //Low justice because theyre smacking allies
+								)
+	rank_title = "CWO" //Between LT and SGT so the medic can scream at you as he whips you into shape
+	job_important = "You take the role of a specialized medical officer. You also act as a frontline 'comissar' for your troops. No one else has medical equipment aside from you and your unit."
+	job_notice = "You are a Rat armed with a 'disciplinary stick', 'revival' ampules and MRCIP. Your role is to maintain and encourage troops at the front to keep attrition going."
+
+/datum/job/rat/medic/after_spawn(mob/living/carbon/human/H, mob/M)
 	. = ..()
 	ADD_TRAIT(H, TRAIT_COMBATFEAR_IMMUNE, JOB_TRAIT)
 
@@ -34,6 +62,7 @@
 	var/datum/atom_hud/medsensor = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED]
 	secsensor.add_hud_to(H)
 	medsensor.add_hud_to(H)
+
 
 /datum/job/rcorp_captain/rat
 	title = "Rat Squad Leader"
@@ -74,7 +103,7 @@
 
 // Mostly uneditted outfit datums for gear that doesn't exist yet.
 /datum/outfit/job/rat
-	name = "R-Corp Rat"
+	name = "R-Corp Rat Forlorn"
 	jobtype = /datum/job/rat
 
 	ears = /obj/item/radio/headset/headset_welfare
@@ -94,12 +123,28 @@
 		/obj/item/grenade/r_corp/white,
 		/obj/item/storage/firstaid/revival = 1)
 
+//weapon sprite is placeholder
+/datum/outfit/job/rat/medic
+	name = "R-Corp Rat Corpsman"
+	jobtype = /datum/job/rat/medic
+
+	belt = /obj/item/reagent_containers/hypospray/emais/rcorp
+	suit_store = /obj/item/ego_weapon/city/ratcrop
+	backpack_contents = list(
+		/obj/item/healthanalyzer/advanced,
+		/obj/item/krevive = 2) //4 revives in total for the entire pack, plenty considering how many abnos can gib
 
 /datum/outfit/job/rat/leader
 	name = "Rat Squad Leader"
 	jobtype = /datum/job/rcorp_captain/rat
 
-	belt = /obj/item/ego_weapon/city/rabbit_blade
+	belt = /obj/item/ego_weapon/city/ratcrop
 	head = /obj/item/clothing/head/beret/tegu/rcorpofficer
 	mask = /obj/item/clothing/mask/gas/sechailer
 	ears = /obj/item/radio/headset/heads/headset_welfare
+	backpack_contents = list(
+		/obj/item/grenade/r_corp,
+		/obj/item/grenade/r_corp/black,
+		/obj/item/grenade/r_corp/white,
+		/obj/item/reagent_containers/hypospray/emais/rcorp,
+		/obj/item/storage/firstaid/revival = 1)

@@ -32,6 +32,7 @@
 		/obj/item/gun/energy/e_gun/rabbitdash/shotgun,
 		/obj/item/gun/energy/e_gun/rabbitdash/shotgun/white,
 		/obj/item/gun/energy/e_gun/rabbitdash/shotgun/black,
+		/obj/item/gun/energy/e_gun/rabbitdash/shotgun/heavy,
 //		/obj/item/gun/energy/e_gun/rabbitdash/laser,
 		/obj/item/gun/energy/e_gun/rabbitdash/pale,
 		/obj/item/gun/energy/e_gun/rabbit/minigun,

@@ -85,5 +85,6 @@
 	mask = /obj/item/clothing/mask/gas/sechailer
 	belt = /obj/item/ego_weapon/city/rabbit_blade/raven
 	suit_store = null
+	head = /obj/item/clothing/head/rabbit_helmet/roadrunnercap
 	suit = /obj/item/clothing/suit/armor/ego_gear/rabbit/roadrunnercap
 	ears = /obj/item/radio/headset/heads/headset_control
