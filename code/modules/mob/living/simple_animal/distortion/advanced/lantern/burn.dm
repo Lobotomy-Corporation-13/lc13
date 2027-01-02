@@ -21,6 +21,8 @@
 		Ignite(victim)
 
 /mob/living/simple_animal/hostile/distortion/advanced/lantern/proc/Ignite(mob/living/carbon/victim)
+	if(revive_cooldowns[victim.real_name] > world.time)
+		return
 	var/turf/T = get_turf(victim)
 	new /obj/effect/temp_visual/explosion(T)
 	playsound(T, 'sound/abnormalities/scorchedgirl/explosion.ogg', 100, FALSE, 10)

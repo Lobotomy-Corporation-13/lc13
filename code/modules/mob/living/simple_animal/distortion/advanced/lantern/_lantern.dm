@@ -125,6 +125,10 @@ Once he holds one from all 3 factions, he will undistort.
 	var/husk_spawn_cooldown = 0
 	// the delay before a new husk can spawn
 	var/husk_spawn_cooldown_time = 6 SECONDS
+	// world.time at which each person can be turned into a husk again, by real_name
+	var/list/revive_cooldowns = list()
+	// how long after their husk dies before we can bring them back again
+	var/revive_cooldown_time = 30 SECONDS
 	// current logos we are holding
 	var/list/logos = list()
 	// how far away we check, to see is a logo is near us to pick up

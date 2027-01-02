@@ -79,6 +79,8 @@
 		body = null
 		return
 	body.forceMove(get_turf(src))
+	if(owner)
+		owner.revive_cooldowns[body.real_name] = world.time + owner.revive_cooldown_time
 	if(mind)
 		mind.transfer_to(body, TRUE)
 	body = null
